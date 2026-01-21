@@ -1,10 +1,19 @@
 import * as React from 'react';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/auth-utils';
 
-export default function DashboardLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Check authentication - redirect to login if not authenticated
+  const session = await getSession();
+
+  if (!session) {
+    redirect('/');
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Simple header for now - will be enhanced with auth later */}

@@ -1,0 +1,43 @@
+# JEPX Shadow Trading POC - Progress Notes
+
+## Session 1 - 2025-01-21
+
+### Completed
+- Feature #1: App loads without errors - PASSING
+  - Landing page renders correctly at http://localhost:3000
+  - Title "JEPX Shadow Trading" displays prominently
+  - Description text visible
+  - "Sign in with Google" button properly styled
+  - Added SVG favicon to eliminate 404 console error
+  - Zero console errors in production
+
+### Current Status
+- 1/135 features passing (0.7%)
+- Feature #1 was blocking 134 other features - now unblocked
+
+### Project State
+- Development server runs successfully with `pnpm dev`
+- Dependencies installed via pnpm
+- Database schema defined in lib/db/schema.ts (PostgreSQL with Drizzle ORM)
+- Docker PostgreSQL container required (init.sh handles setup)
+- Better Auth configured for Google OAuth (credentials needed in .env)
+
+### Next Features to Work On
+Based on dependency chain:
+1. Feature #2: Landing page displays login button (depends on #1 - NOW UNBLOCKED)
+2. Feature #3: User can authenticate via Google OAuth (depends on #2)
+3. Feature #4: User can logout (depends on #3)
+4. Feature #9: Navigation sidebar displays correctly (depends on #3)
+
+### Notes for Next Session
+- The Google OAuth login button already exists in the landing page
+- Feature #2 should be quick to verify since button is already there
+- Auth routes at /api/auth/* need to be implemented for features #3 and #4
+- May need to configure Better Auth properly in lib/auth/ directory
+
+### Tech Stack Reference
+- Frontend: Next.js 15 (App Router), React 19, Tailwind CSS, shadcn/ui
+- Backend: Next.js API Routes
+- Database: PostgreSQL with Drizzle ORM
+- Auth: Better Auth with Google OAuth
+- AI: OpenRouter via Vercel AI SDK

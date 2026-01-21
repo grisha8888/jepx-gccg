@@ -1,5 +1,36 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-21 (Feature #4 - Parallel Agent)
+
+### Completed
+- Feature #4: User can logout - VERIFIED & PASSING
+  - Added logout button to dashboard header with proper icon
+  - Implemented handleLogout function using Better Auth's signOut
+  - Added loading state during logout (spinner + "Logging out...")
+  - User is redirected to landing page after logout
+  - Session is properly cleared
+  - Protected routes redirect to landing page after logout
+
+### Verification Details
+1. Log in as user (used dev mode bypass) - PASSED
+2. Click logout button in header - PASSED (button visible with icon)
+3. Verify redirect to landing page - PASSED (URL changes to /)
+4. Verify session is cleared - PASSED (dashboard shows landing page content)
+5. Verify protected routes are no longer accessible - PASSED (navigating to /dashboard redirects to /)
+
+### Files Modified
+- app/dashboard/layout.tsx - Added logout button, signOut import, Suspense wrapper
+
+### Screenshots
+- .playwright-mcp/.playwright-mcp/feature-4-logout-button-visible.png
+- .playwright-mcp/.playwright-mcp/feature-4-after-logout.png
+- .playwright-mcp/.playwright-mcp/feature-4-session-cleared-verification.png
+
+### Current Status
+- Feature #4 passing (8/135 features - 5.9%)
+
+---
+
 ## Session - 2026-01-21 18:45 (Feature #1 - Parallel Agent)
 
 ### Completed
@@ -360,3 +391,31 @@ Based on dependency chain:
 
 ## Session - 2026-01-21 18:50 - Testing Agent (Regression Test)
 [Testing] Feature #7 (API endpoints return 401 for unauthenticated requests) verified - still passing
+- /api/assets returns 401 Unauthorized
+- /api/strategies returns 401 Unauthorized
+- /api/simulations returns 401 Unauthorized
+- All 6 verification steps passed
+- Screenshot: .playwright-mcp/.playwright-mcp/regression-test-feature-7-fixed.png
+
+## Session - 2026-01-21 18:53 - Testing Agent (Regression Test)
+
+[Testing] Feature #7 (API endpoints return 401 for unauthenticated requests) verified - still passing
+- Cleared all cookies, localStorage, and sessionStorage
+- Tested /api/assets: returns 401 Unauthorized ✓
+- Tested /api/strategies: returns 401 Unauthorized ✓
+- Tested /api/simulations: returns 401 Unauthorized ✓
+- All 6 verification steps passed
+- Screenshot: .playwright-mcp/.playwright-mcp/regression-test-feature-7-session4.png
+
+### Verification Results
+- Step 1: Make request to /api/assets without auth - PASSED (401)
+- Step 2: Verify 401 response - PASSED
+- Step 3: Make request to /api/strategies without auth - PASSED (401)
+- Step 4: Verify 401 response - PASSED
+- Step 5: Make request to /api/simulations without auth - PASSED (401)
+- Step 6: Verify 401 response - PASSED
+
+### Notes
+- Console errors showing 401 are expected behavior (test-induced)
+- Feature continues to work correctly - no regression detected
+

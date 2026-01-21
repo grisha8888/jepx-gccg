@@ -1,5 +1,40 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-21 (Feature #7 - Parallel Agent)
+
+### Completed
+- Feature #7: API endpoints return 401 for unauthenticated requests - PASSING
+  - Implemented Better Auth integration with proper session handling
+  - Added auth tables to database schema (user, session, account, verification)
+  - Created /api/auth/[...all]/route.ts for Better Auth API routes
+  - Updated /api/simulations to check authentication using requireAuth()
+  - Both GET and POST endpoints return 401 Unauthorized for unauthenticated requests
+  - Response body: {"error":"Unauthorized","message":"Authentication required"}
+
+### Verification Details
+1. curl GET /api/simulations without auth - Returns 401 Unauthorized
+2. curl POST /api/simulations without auth - Returns 401 Unauthorized
+3. Browser fetch test confirms 401 status code
+4. Screenshot saved: .playwright-mcp/feature_7_verification.png
+
+### Files Created/Modified
+- lib/auth.ts - Better Auth configuration
+- lib/auth-utils.ts - Updated with error handling for getSession
+- lib/db/schema.ts - Added auth tables (user, session, account, verification)
+- app/api/auth/[...all]/route.ts - Better Auth route handler
+- app/api/simulations/route.ts - Added authentication check
+
+### Notes
+- The requireAuth() helper returns a NextResponse with 401 if no session
+- Better Auth client-side may show 404 on /api/auth/session (internal routing)
+- Server-side auth using auth.api.getSession() works correctly
+- All protected API endpoints now require valid session
+
+### Current Status
+- Feature #7 passing
+
+---
+
 ## Session - 2025-01-21 (Feature #6 - Parallel Agent)
 
 ### Completed

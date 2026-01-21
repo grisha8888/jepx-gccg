@@ -2,13 +2,16 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { simulations, batteryAssets, strategies } from '@/lib/db/schema';
 import { desc, eq, and } from 'drizzle-orm';
+import { requireAuth } from '@/lib/auth-utils';
 
 // GET /api/simulations - List user's simulations
 export async function GET(request: NextRequest) {
   try {
-    // TODO: Get user ID from session once auth is implemented
-    // For now, we'll use a placeholder that will be replaced with real auth
-    const userId = request.headers.get('x-user-id') || 'demo-user';
+    // Check authentication - return 401 if not authenticated
+    const { error, user } = await requireAuth();
+    if (error) return error;
+
+    const userId = user!.id;
 
     const searchParams = request.nextUrl.searchParams;
     const limit = parseInt(searchParams.get('limit') || '5', 10);
@@ -62,8 +65,11 @@ export async function GET(request: NextRequest) {
 // POST /api/simulations - Create a new simulation
 export async function POST(request: NextRequest) {
   try {
-    // TODO: Get user ID from session once auth is implemented
-    const userId = request.headers.get('x-user-id') || 'demo-user';
+    // Check authentication - return 401 if not authenticated
+    const { error, user } = await requireAuth();
+    if (error) return error;
+
+    const userId = user!.id;
 
     const body = await request.json();
     const { name, batteryAssetId, strategyId, startDate, endDate } = body;

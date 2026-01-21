@@ -4,8 +4,19 @@ import * as React from 'react';
 import { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Sidebar } from '@/components/dashboard/sidebar';
-import { signOut } from '@/lib/auth-client';
+import { signOut, useSession } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+// Helper function to get initials from name
+function getInitials(name: string | undefined | null): string {
+  if (!name) return 'U';
+  const parts = name.trim().split(' ');
+  if (parts.length === 1) {
+    return parts[0].charAt(0).toUpperCase();
+  }
+  return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+}
 
 function DashboardLayoutContent({
   children,
@@ -16,8 +27,12 @@ function DashboardLayoutContent({
   const [isLoading, setIsLoading] = React.useState(true);
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
+  const [userData, setUserData] = React.useState<{ name?: string; email?: string; image?: string } | null>(null);
   const router = useRouter();
   const searchParams = useSearchParams();
+
+  // Use the session hook for real-time session data
+  const { data: session } = useSession();
 
   // Handle logout
   const handleLogout = async () => {
@@ -40,6 +55,11 @@ function DashboardLayoutContent({
     // Skip auth check in dev mode for UI testing
     if (devMode) {
       setIsAuthenticated(true);
+      setUserData({
+        name: 'Dev User',
+        email: 'dev@example.com',
+        image: undefined,
+      });
       setIsLoading(false);
       return;
     }
@@ -51,6 +71,11 @@ function DashboardLayoutContent({
           const data = await response.json();
           if (data?.user) {
             setIsAuthenticated(true);
+            setUserData({
+              name: data.user.name,
+              email: data.user.email,
+              image: data.user.image,
+            });
           } else {
             router.push('/');
           }
@@ -65,6 +90,17 @@ function DashboardLayoutContent({
     }
     checkAuth();
   }, [router, devMode]);
+
+  // Update user data when session changes
+  React.useEffect(() => {
+    if (session?.user && !devMode) {
+      setUserData({
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image,
+      });
+    }
+  }, [session, devMode]);
 
   // Show loading state while checking auth
   if (isLoading) {
@@ -100,12 +136,22 @@ function DashboardLayoutContent({
             <div className="text-sm text-muted-foreground">
               Region: <span className="font-medium text-foreground">Kyushu</span>
             </div>
-            {/* User profile placeholder - will be implemented in feature #8 */}
-            <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary">
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
+            {/* User profile - Feature #8 */}
+            <div className="flex items-center gap-3">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={userData?.image || undefined} alt={userData?.name || 'User'} />
+                <AvatarFallback className="bg-primary/10 text-primary text-sm font-medium">
+                  {getInitials(userData?.name)}
+                </AvatarFallback>
+              </Avatar>
+              <div className="hidden sm:flex flex-col">
+                <span className="text-sm font-medium text-foreground leading-tight">
+                  {userData?.name || 'User'}
+                </span>
+                <span className="text-xs text-muted-foreground leading-tight">
+                  {userData?.email || ''}
+                </span>
+              </div>
             </div>
             {/* Logout button */}
             <Button

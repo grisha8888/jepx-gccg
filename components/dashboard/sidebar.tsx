@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -96,7 +96,14 @@ interface SidebarProps {
 
 export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [expandedItems, setExpandedItems] = React.useState<string[]>(['Market Data']);
+
+  // Preserve query params (like dev=true) when navigating
+  const getHref = (path: string) => {
+    const params = searchParams.toString();
+    return params ? `${path}?${params}` : path;
+  };
 
   const toggleExpand = (title: string) => {
     setExpandedItems((prev) =>
@@ -125,7 +132,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
       {/* Logo / Brand */}
       <div className="h-16 border-b border-border flex items-center px-4 shrink-0">
         {!collapsed && (
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href={getHref('/dashboard')} className="flex items-center gap-2">
             <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
@@ -191,7 +198,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
-                            href={child.href}
+                            href={getHref(child.href)}
                             className={cn(
                               'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors',
                               isActive(child.href)
@@ -210,7 +217,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
               ) : (
                 // Regular menu item
                 <Link
-                  href={item.href!}
+                  href={getHref(item.href!)}
                   className={cn(
                     'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
                     isActive(item.href!)

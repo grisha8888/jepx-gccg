@@ -1,5 +1,32 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2025-01-21 18:25 (Feature #2 - Parallel Agent)
+
+### Completed
+- Feature #2: Landing page displays login button - PASSING
+  - Navigated to landing page at http://localhost:3000
+  - Verified "Sign in with Google" button is visible and properly styled
+  - Confirmed button is clickable and navigates to /api/auth/signin
+  - Blue primary color, rounded corners, white text - matches design system
+  - No console errors on landing page
+  - Screenshot saved: .playwright-mcp/feature-2-landing-page.png
+
+### Verification Details
+1. Step 1: Navigate to landing page - PASSED
+2. Step 2: Verify Google Sign In button is visible - PASSED
+3. Step 3: Verify login button has proper styling - PASSED
+4. Step 4: Verify button is clickable - PASSED
+
+### Notes
+- Auth endpoint returns 404 (expected - Feature #3 not implemented yet)
+- Landing page code already had login button from initial setup
+- This feature was blocked by Feature #1, which is now passing
+
+### Current Status
+- 2/135 features passing (1.5%)
+
+---
+
 ## Session 2 - 2025-01-21 (Feature #21 - Parallel Agent)
 
 ### Completed
@@ -70,3 +97,13 @@ Based on dependency chain:
 - Database: PostgreSQL with Drizzle ORM
 - Auth: Better Auth with Google OAuth
 - AI: OpenRouter via Vercel AI SDK
+
+## Session - 2026-01-21 18:24 - Testing Agent
+
+[Testing] Feature #1 (App loads without errors) verified - still passing
+- Page loads at http://localhost:3000
+- Title 'JEPX Shadow Trading' displays correctly
+- Description text visible
+- Sign in with Google button styled correctly
+- Zero console errors
+- Screenshot saved to .playwright-mcp/regression-test-feature-1.png

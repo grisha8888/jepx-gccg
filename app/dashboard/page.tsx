@@ -2,43 +2,7 @@
 
 import * as React from 'react';
 import { RecentSimulations } from '@/components/dashboard/recent-simulations';
-
-// Mock data for testing - will be replaced with real API calls
-const mockSimulations = [
-  {
-    id: 1,
-    name: 'Kyushu January Test',
-    status: 'completed' as const,
-    netPnl: '125000',
-    startDate: '2024-01-01',
-    endDate: '2024-01-31',
-    createdAt: '2024-01-31T10:30:00Z',
-    batteryAssetName: 'Kyushu BESS 10MW',
-    strategyName: 'Simple Arbitrage',
-  },
-  {
-    id: 2,
-    name: 'Peak Shaving Strategy',
-    status: 'running' as const,
-    netPnl: null,
-    startDate: '2024-02-01',
-    endDate: '2024-02-15',
-    createdAt: '2024-02-15T08:00:00Z',
-    batteryAssetName: 'Tokyo BESS 5MW',
-    strategyName: 'Threshold Trading',
-  },
-  {
-    id: 3,
-    name: 'December Backtest',
-    status: 'completed' as const,
-    netPnl: '-45000',
-    startDate: '2023-12-01',
-    endDate: '2023-12-31',
-    createdAt: '2024-01-05T14:20:00Z',
-    batteryAssetName: 'Kansai BESS 8MW',
-    strategyName: 'AI Optimized',
-  },
-];
+import { KpiStats } from '@/components/dashboard/kpi-stats';
 
 interface Simulation {
   id: number;
@@ -92,6 +56,9 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid gap-6">
+        {/* KPI Stats Section */}
+        <KpiStats initialRegion="kyushu" />
+
         {/* Recent Simulations Section */}
         <RecentSimulations
           simulations={simulations}

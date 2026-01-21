@@ -1,5 +1,35 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-21 (Feature #15 - Parallel Agent)
+
+### Completed
+- Feature #15: Assets link navigates correctly - VERIFIED & PASSING
+  - Created /dashboard/assets page with Battery Assets list view
+  - Page shows title "Battery Assets" and description
+  - "Create New Asset" button visible and links to /dashboard/assets/new
+  - Displays loading, error, and empty states appropriately
+  - Updated sidebar to preserve query params when navigating
+  - Assets link properly highlighted (active state) in sidebar
+
+### Verification Steps (All Passed)
+1. Step 1: Log in as user - PASSED (using dev mode bypass)
+2. Step 2: Click Assets in sidebar - PASSED
+3. Step 3: Verify URL is /dashboard/assets - PASSED
+4. Step 4: Verify assets list page loads - PASSED
+
+### Files Modified/Created
+- app/dashboard/assets/page.tsx (new) - Assets list page
+- components/dashboard/sidebar.tsx - Preserve query params for navigation
+
+### Screenshots
+- .playwright-mcp/feature-15-assets-page-loaded.png
+- .playwright-mcp/feature-15-navigation-verified.png
+
+### Current Status
+- Feature #15 passing (10/135 features - 7.4%)
+
+---
+
 ## Session - 2026-01-21 (Feature #76 - Parallel Agent)
 
 ### Completed

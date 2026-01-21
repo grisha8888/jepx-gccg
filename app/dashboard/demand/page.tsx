@@ -3,25 +3,64 @@
 import * as React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+} from 'recharts';
 
 // EPCO regions for demand data (9 main regions)
 const EPCO_REGIONS = [
-  { value: 'hokkaido', label: 'Hokkaido' },
-  { value: 'tohoku', label: 'Tohoku' },
-  { value: 'tokyo', label: 'Tokyo' },
-  { value: 'chuubu', label: 'Chuubu' },
-  { value: 'hokuriku', label: 'Hokuriku' },
-  { value: 'kansai', label: 'Kansai' },
-  { value: 'chuugoku', label: 'Chuugoku' },
-  { value: 'shikoku', label: 'Shikoku' },
-  { value: 'kyushu', label: 'Kyushu' },
+  { value: 'hokkaido', label: 'Hokkaido', color: '#3b82f6' },
+  { value: 'tohoku', label: 'Tohoku', color: '#8b5cf6' },
+  { value: 'tokyo', label: 'Tokyo', color: '#ef4444' },
+  { value: 'chuubu', label: 'Chuubu', color: '#f97316' },
+  { value: 'hokuriku', label: 'Hokuriku', color: '#eab308' },
+  { value: 'kansai', label: 'Kansai', color: '#22c55e' },
+  { value: 'chuugoku', label: 'Chuugoku', color: '#14b8a6' },
+  { value: 'shikoku', label: 'Shikoku', color: '#06b6d4' },
+  { value: 'kyushu', label: 'Kyushu', color: '#ec4899' },
 ];
+
+interface DemandData {
+  datetime: string;
+  date: string;
+  hour: number;
+  [region: string]: string | number | null;
+}
+
+interface DemandStats {
+  peakDemand: number | null;
+  minDemand: number | null;
+  avgDemand: number | null;
+  peakHour: number | null;
+}
+
+interface HourlyProfile {
+  hour: number;
+  avgDemand: number;
+}
 
 export default function DemandPage() {
   const [selectedRegions, setSelectedRegions] = React.useState<string[]>(['kyushu']);
   const [showCorrelation, setShowCorrelation] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [demandData, setDemandData] = React.useState<DemandData[]>([]);
+  const [stats, setStats] = React.useState<DemandStats>({
+    peakDemand: null,
+    minDemand: null,
+    avgDemand: null,
+    peakHour: null,
+  });
+  const [hourlyProfile, setHourlyProfile] = React.useState<HourlyProfile[]>([]);
 
   // Default date range: last 30 days
   const today = new Date();
@@ -37,6 +76,75 @@ export default function DemandPage() {
         ? prev.filter((r) => r !== region)
         : [...prev, region]
     );
+  };
+
+  // Fetch demand data when filters change
+  React.useEffect(() => {
+    const fetchDemandData = async () => {
+      if (selectedRegions.length === 0) {
+        setDemandData([]);
+        setStats({ peakDemand: null, minDemand: null, avgDemand: null, peakHour: null });
+        setHourlyProfile([]);
+        return;
+      }
+
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const params = new URLSearchParams({
+          regions: selectedRegions.join(','),
+          startDate,
+          endDate,
+        });
+
+        const response = await fetch(`/api/demand?${params}`);
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || 'Failed to fetch demand data');
+        }
+
+        const result = await response.json();
+        setDemandData(result.data || []);
+        setStats(result.stats || { peakDemand: null, minDemand: null, avgDemand: null, peakHour: null });
+        setHourlyProfile(result.hourlyProfile || []);
+      } catch (err) {
+        console.error('Error fetching demand data:', err);
+        setError(err instanceof Error ? err.message : 'Failed to fetch demand data');
+        setDemandData([]);
+        setStats({ peakDemand: null, minDemand: null, avgDemand: null, peakHour: null });
+        setHourlyProfile([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchDemandData();
+  }, [selectedRegions, startDate, endDate]);
+
+  // Format the data for the chart
+  const chartData = React.useMemo(() => {
+    return demandData.map(d => ({
+      ...d,
+      displayDate: new Date(d.datetime).toLocaleString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+      }),
+    }));
+  }, [demandData]);
+
+  // Format demand value
+  const formatDemand = (value: number | null) => {
+    if (value === null) return '--';
+    return value.toLocaleString();
+  };
+
+  // Format hour for display
+  const formatHour = (hour: number | null) => {
+    if (hour === null) return '--';
+    return `${hour.toString().padStart(2, '0')}:00`;
   };
 
   return (
@@ -184,7 +292,7 @@ export default function DemandPage() {
               </svg>
               <p className="text-muted-foreground">{error}</p>
             </div>
-          ) : (
+          ) : chartData.length === 0 ? (
             <div className="h-80 bg-muted/30 rounded-lg flex items-center justify-center border border-dashed">
               <div className="text-center">
                 <svg
@@ -202,11 +310,64 @@ export default function DemandPage() {
                   <path d="M3 3v18h18" />
                   <path d="M7 16l4-8 4 8 4-4" />
                 </svg>
-                <p className="text-muted-foreground mb-2">Demand chart will display here</p>
+                <p className="text-muted-foreground mb-2">No demand data available</p>
                 <p className="text-sm text-muted-foreground">
                   Import demand data via CSV to see regional consumption patterns
                 </p>
               </div>
+            </div>
+          ) : (
+            <div className="h-80" data-testid="demand-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                  <XAxis
+                    dataKey="displayDate"
+                    tick={{ fontSize: 10 }}
+                    interval="preserveStartEnd"
+                    className="text-muted-foreground"
+                  />
+                  <YAxis
+                    tick={{ fontSize: 12 }}
+                    className="text-muted-foreground"
+                    label={{
+                      value: 'Demand (MW)',
+                      angle: -90,
+                      position: 'insideLeft',
+                      style: { textAnchor: 'middle' }
+                    }}
+                  />
+                  <Tooltip
+                    formatter={(value: number, name: string) => [
+                      `${value?.toLocaleString()} MW`,
+                      EPCO_REGIONS.find(r => r.value === name)?.label || name
+                    ]}
+                    labelFormatter={(label) => label}
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--background))',
+                      borderColor: 'hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Legend
+                    formatter={(value) => EPCO_REGIONS.find(r => r.value === value)?.label || value}
+                  />
+                  {selectedRegions.map((region) => {
+                    const regionConfig = EPCO_REGIONS.find(r => r.value === region);
+                    return (
+                      <Line
+                        key={region}
+                        type="monotone"
+                        dataKey={region}
+                        stroke={regionConfig?.color || '#666'}
+                        strokeWidth={2}
+                        dot={false}
+                        name={region}
+                      />
+                    );
+                  })}
+                </LineChart>
+              </ResponsiveContainer>
             </div>
           )}
         </CardContent>
@@ -219,7 +380,7 @@ export default function DemandPage() {
             <CardDescription>Peak Demand</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">--</div>
+            <div className="text-2xl font-bold text-red-600">{formatDemand(stats.peakDemand)}</div>
             <p className="text-xs text-muted-foreground">MW (Max across selected regions)</p>
           </CardContent>
         </Card>
@@ -228,7 +389,7 @@ export default function DemandPage() {
             <CardDescription>Average Demand</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{formatDemand(stats.avgDemand)}</div>
             <p className="text-xs text-muted-foreground">MW</p>
           </CardContent>
         </Card>
@@ -237,7 +398,7 @@ export default function DemandPage() {
             <CardDescription>Min Demand</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">--</div>
+            <div className="text-2xl font-bold text-green-600">{formatDemand(stats.minDemand)}</div>
             <p className="text-xs text-muted-foreground">MW (Valley period)</p>
           </CardContent>
         </Card>
@@ -246,7 +407,7 @@ export default function DemandPage() {
             <CardDescription>Peak Hour</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{formatHour(stats.peakHour)}</div>
             <p className="text-xs text-muted-foreground">Time of peak demand</p>
           </CardContent>
         </Card>
@@ -261,31 +422,71 @@ export default function DemandPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-60 bg-muted/30 rounded-lg flex items-center justify-center border border-dashed">
-            <div className="text-center">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="40"
-                height="40"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="mx-auto text-muted-foreground mb-3"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <p className="text-muted-foreground text-sm">
-                24-hour demand profile chart
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">
-                Shows hours 0-23 on X-axis, demand (MW) on Y-axis
-              </p>
+          {hourlyProfile.length === 0 ? (
+            <div className="h-60 bg-muted/30 rounded-lg flex items-center justify-center border border-dashed">
+              <div className="text-center">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="40"
+                  height="40"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="mx-auto text-muted-foreground mb-3"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <p className="text-muted-foreground text-sm">
+                  No data available for hourly profile
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  Import demand data to see the 24-hour demand pattern
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="h-60" data-testid="hourly-profile-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={hourlyProfile} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                  <XAxis
+                    dataKey="hour"
+                    tick={{ fontSize: 11 }}
+                    tickFormatter={(hour) => `${hour}:00`}
+                    className="text-muted-foreground"
+                  />
+                  <YAxis
+                    tick={{ fontSize: 12 }}
+                    className="text-muted-foreground"
+                    label={{
+                      value: 'Avg Demand (MW)',
+                      angle: -90,
+                      position: 'insideLeft',
+                      style: { textAnchor: 'middle' }
+                    }}
+                  />
+                  <Tooltip
+                    formatter={(value: number) => [`${value?.toLocaleString()} MW`, 'Avg Demand']}
+                    labelFormatter={(hour) => `Hour: ${hour}:00`}
+                    contentStyle={{
+                      backgroundColor: 'hsl(var(--background))',
+                      borderColor: 'hsl(var(--border))',
+                      borderRadius: '8px'
+                    }}
+                  />
+                  <Bar
+                    dataKey="avgDemand"
+                    fill="hsl(var(--primary))"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </CardContent>
       </Card>
 
@@ -312,13 +513,32 @@ export default function DemandPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td colSpan={2 + selectedRegions.length} className="text-center py-8 text-muted-foreground">
-                    No demand data available. Import data via CSV to see regional demand.
-                  </td>
-                </tr>
+                {demandData.length === 0 ? (
+                  <tr>
+                    <td colSpan={2 + selectedRegions.length} className="text-center py-8 text-muted-foreground">
+                      No demand data available. Import data via CSV to see regional demand.
+                    </td>
+                  </tr>
+                ) : (
+                  demandData.slice(0, 100).map((row, idx) => (
+                    <tr key={idx} className="border-b hover:bg-muted/50">
+                      <td className="py-3 px-4">{row.date}</td>
+                      <td className="text-right py-3 px-4">{formatHour(row.hour)}</td>
+                      {selectedRegions.map((region) => (
+                        <td key={region} className="text-right py-3 px-4 font-mono">
+                          {formatDemand(row[region] as number | null)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
+            {demandData.length > 100 && (
+              <p className="text-center py-4 text-sm text-muted-foreground">
+                Showing first 100 of {demandData.length} records
+              </p>
+            )}
           </div>
         </CardContent>
       </Card>

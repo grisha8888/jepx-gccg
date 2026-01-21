@@ -3,6 +3,18 @@
 import * as React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  Area,
+  ComposedChart,
+} from 'recharts';
 
 // EPCO regions for filtering
 const EPCO_REGIONS = [
@@ -18,11 +30,37 @@ const EPCO_REGIONS = [
   { value: 'kyushu', label: 'Kyushu' },
 ];
 
+interface DailyPriceData {
+  date: string;
+  avgPrice: number | null;
+  minPrice: number | null;
+  maxPrice: number | null;
+  totalVolume: number | null;
+}
+
+interface PeriodPriceData {
+  id: number;
+  datetime: string;
+  date: string;
+  periodId: number;
+  price: number | null;
+  volume: number | null;
+}
+
+interface PriceStats {
+  spread: number | null;
+  average: number | null;
+  min: number | null;
+  max: number | null;
+}
+
 export default function PricesPage() {
   const [selectedRegion, setSelectedRegion] = React.useState('kyushu');
   const [resolution, setResolution] = React.useState<'daily' | '30min'>('daily');
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [priceData, setPriceData] = React.useState<DailyPriceData[] | PeriodPriceData[]>([]);
+  const [stats, setStats] = React.useState<PriceStats>({ spread: null, average: null, min: null, max: null });
 
   // Default date range: last 30 days
   const today = new Date();
@@ -31,6 +69,118 @@ export default function PricesPage() {
 
   const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
   const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
+
+  // Fetch price data when filters change
+  React.useEffect(() => {
+    const fetchPriceData = async () => {
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const params = new URLSearchParams({
+          region: selectedRegion,
+          startDate,
+          endDate,
+          resolution,
+        });
+
+        const response = await fetch(`/api/prices/spot?${params}`);
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.message || 'Failed to fetch price data');
+        }
+
+        const result = await response.json();
+        setPriceData(result.data || []);
+
+        // Calculate stats from the data
+        if (result.data && result.data.length > 0) {
+          if (resolution === 'daily') {
+            const dailyData = result.data as DailyPriceData[];
+            const validPrices = dailyData.filter(d => d.avgPrice !== null);
+            if (validPrices.length > 0) {
+              const avgPrices = validPrices.map(d => d.avgPrice!);
+              const minPrices = validPrices.map(d => d.minPrice!);
+              const maxPrices = validPrices.map(d => d.maxPrice!);
+
+              const overallMin = Math.min(...minPrices);
+              const overallMax = Math.max(...maxPrices);
+              const overallAvg = avgPrices.reduce((a, b) => a + b, 0) / avgPrices.length;
+
+              setStats({
+                spread: overallMax - overallMin,
+                average: overallAvg,
+                min: overallMin,
+                max: overallMax,
+              });
+            } else {
+              setStats({ spread: null, average: null, min: null, max: null });
+            }
+          } else {
+            const periodData = result.data as PeriodPriceData[];
+            const validPrices = periodData.filter(d => d.price !== null).map(d => d.price!);
+            if (validPrices.length > 0) {
+              const min = Math.min(...validPrices);
+              const max = Math.max(...validPrices);
+              const avg = validPrices.reduce((a, b) => a + b, 0) / validPrices.length;
+
+              setStats({
+                spread: max - min,
+                average: avg,
+                min: min,
+                max: max,
+              });
+            } else {
+              setStats({ spread: null, average: null, min: null, max: null });
+            }
+          }
+        } else {
+          setStats({ spread: null, average: null, min: null, max: null });
+        }
+      } catch (err) {
+        console.error('Error fetching price data:', err);
+        setError(err instanceof Error ? err.message : 'Failed to fetch price data');
+        setPriceData([]);
+        setStats({ spread: null, average: null, min: null, max: null });
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchPriceData();
+  }, [selectedRegion, startDate, endDate, resolution]);
+
+  // Format the data for the chart
+  const chartData = React.useMemo(() => {
+    if (resolution === 'daily') {
+      return (priceData as DailyPriceData[]).map(d => ({
+        date: d.date,
+        avgPrice: d.avgPrice,
+        minPrice: d.minPrice,
+        maxPrice: d.maxPrice,
+        displayDate: new Date(d.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      }));
+    } else {
+      return (priceData as PeriodPriceData[]).map(d => ({
+        datetime: d.datetime,
+        price: d.price,
+        periodId: d.periodId,
+        displayDate: new Date(d.datetime).toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+      }));
+    }
+  }, [priceData, resolution]);
+
+  // Custom tooltip formatter
+  const formatPrice = (value: number | null) => {
+    if (value === null) return '--';
+    return `${value.toFixed(2)}`;
+  };
 
   return (
     <div className="space-y-6">
@@ -139,7 +289,7 @@ export default function PricesPage() {
         </CardContent>
       </Card>
 
-      {/* Price Chart Placeholder */}
+      {/* Price Chart */}
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">
@@ -174,7 +324,7 @@ export default function PricesPage() {
               </svg>
               <p className="text-muted-foreground">{error}</p>
             </div>
-          ) : (
+          ) : chartData.length === 0 ? (
             <div className="h-80 bg-muted/30 rounded-lg flex items-center justify-center border border-dashed">
               <div className="text-center">
                 <svg
@@ -192,11 +342,124 @@ export default function PricesPage() {
                   <path d="M3 3v18h18" />
                   <path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                <p className="text-muted-foreground mb-2">Price chart will display here</p>
+                <p className="text-muted-foreground mb-2">No price data available</p>
                 <p className="text-sm text-muted-foreground">
                   Import price data via CSV to see market trends
                 </p>
               </div>
+            </div>
+          ) : (
+            <div className="h-80" data-testid="price-chart">
+              <ResponsiveContainer width="100%" height="100%">
+                {resolution === 'daily' ? (
+                  <ComposedChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis
+                      dataKey="displayDate"
+                      tick={{ fontSize: 12 }}
+                      className="text-muted-foreground"
+                    />
+                    <YAxis
+                      tick={{ fontSize: 12 }}
+                      className="text-muted-foreground"
+                      label={{
+                        value: 'Price (JPY/kWh)',
+                        angle: -90,
+                        position: 'insideLeft',
+                        style: { textAnchor: 'middle' }
+                      }}
+                    />
+                    <Tooltip
+                      formatter={(value: number) => [`${value?.toFixed(2)} JPY/kWh`, '']}
+                      labelFormatter={(label) => `Date: ${label}`}
+                      contentStyle={{
+                        backgroundColor: 'hsl(var(--background))',
+                        borderColor: 'hsl(var(--border))',
+                        borderRadius: '8px'
+                      }}
+                    />
+                    <Legend />
+                    <Area
+                      type="monotone"
+                      dataKey="maxPrice"
+                      fill="hsl(var(--destructive) / 0.1)"
+                      stroke="none"
+                      name="Max"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="minPrice"
+                      fill="hsl(var(--background))"
+                      stroke="none"
+                      name="Min Band"
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="avgPrice"
+                      stroke="hsl(var(--primary))"
+                      strokeWidth={2}
+                      dot={false}
+                      name="Average"
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="minPrice"
+                      stroke="hsl(142.1 76.2% 36.3%)"
+                      strokeWidth={1}
+                      strokeDasharray="5 5"
+                      dot={false}
+                      name="Min"
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="maxPrice"
+                      stroke="hsl(var(--destructive))"
+                      strokeWidth={1}
+                      strokeDasharray="5 5"
+                      dot={false}
+                      name="Max"
+                    />
+                  </ComposedChart>
+                ) : (
+                  <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                    <XAxis
+                      dataKey="displayDate"
+                      tick={{ fontSize: 10 }}
+                      interval="preserveStartEnd"
+                      className="text-muted-foreground"
+                    />
+                    <YAxis
+                      tick={{ fontSize: 12 }}
+                      className="text-muted-foreground"
+                      label={{
+                        value: 'Price (JPY/kWh)',
+                        angle: -90,
+                        position: 'insideLeft',
+                        style: { textAnchor: 'middle' }
+                      }}
+                    />
+                    <Tooltip
+                      formatter={(value: number) => [`${value?.toFixed(2)} JPY/kWh`, 'Price']}
+                      labelFormatter={(label) => label}
+                      contentStyle={{
+                        backgroundColor: 'hsl(var(--background))',
+                        borderColor: 'hsl(var(--border))',
+                        borderRadius: '8px'
+                      }}
+                    />
+                    <Legend />
+                    <Line
+                      type="monotone"
+                      dataKey="price"
+                      stroke="hsl(var(--primary))"
+                      strokeWidth={1.5}
+                      dot={false}
+                      name="Price"
+                    />
+                  </LineChart>
+                )}
+              </ResponsiveContainer>
             </div>
           )}
         </CardContent>
@@ -206,10 +469,10 @@ export default function PricesPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Today's Spread</CardDescription>
+            <CardDescription>Price Spread</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{formatPrice(stats.spread)}</div>
             <p className="text-xs text-muted-foreground">JPY/kWh</p>
           </CardContent>
         </Card>
@@ -218,7 +481,7 @@ export default function PricesPage() {
             <CardDescription>Average Price</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{formatPrice(stats.average)}</div>
             <p className="text-xs text-muted-foreground">JPY/kWh</p>
           </CardContent>
         </Card>
@@ -227,7 +490,7 @@ export default function PricesPage() {
             <CardDescription>Min Price</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">--</div>
+            <div className="text-2xl font-bold text-green-600">{formatPrice(stats.min)}</div>
             <p className="text-xs text-muted-foreground">JPY/kWh</p>
           </CardContent>
         </Card>
@@ -236,13 +499,13 @@ export default function PricesPage() {
             <CardDescription>Max Price</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">--</div>
+            <div className="text-2xl font-bold text-red-600">{formatPrice(stats.max)}</div>
             <p className="text-xs text-muted-foreground">JPY/kWh</p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Data Table Placeholder */}
+      {/* Data Table */}
       <Card>
         <CardHeader>
           <CardTitle className="text-lg">Price Data</CardTitle>
@@ -256,19 +519,59 @@ export default function PricesPage() {
               <thead>
                 <tr className="border-b">
                   <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Period</th>
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Price (JPY/kWh)</th>
+                  {resolution === '30min' && (
+                    <th className="text-right py-3 px-4 font-medium text-muted-foreground">Period</th>
+                  )}
+                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">
+                    {resolution === 'daily' ? 'Avg Price' : 'Price'} (JPY/kWh)
+                  </th>
+                  {resolution === 'daily' && (
+                    <>
+                      <th className="text-right py-3 px-4 font-medium text-muted-foreground">Min (JPY/kWh)</th>
+                      <th className="text-right py-3 px-4 font-medium text-muted-foreground">Max (JPY/kWh)</th>
+                    </>
+                  )}
                   <th className="text-right py-3 px-4 font-medium text-muted-foreground">Volume (MWh)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td colSpan={4} className="text-center py-8 text-muted-foreground">
-                    No price data available. Import data via CSV to see prices.
-                  </td>
-                </tr>
+                {priceData.length === 0 ? (
+                  <tr>
+                    <td colSpan={resolution === 'daily' ? 5 : 4} className="text-center py-8 text-muted-foreground">
+                      No price data available. Import data via CSV to see prices.
+                    </td>
+                  </tr>
+                ) : resolution === 'daily' ? (
+                  (priceData as DailyPriceData[]).slice(0, 50).map((row, idx) => (
+                    <tr key={idx} className="border-b hover:bg-muted/50">
+                      <td className="py-3 px-4">{row.date}</td>
+                      <td className="text-right py-3 px-4 font-mono">{formatPrice(row.avgPrice)}</td>
+                      <td className="text-right py-3 px-4 font-mono text-green-600">{formatPrice(row.minPrice)}</td>
+                      <td className="text-right py-3 px-4 font-mono text-red-600">{formatPrice(row.maxPrice)}</td>
+                      <td className="text-right py-3 px-4 font-mono">
+                        {row.totalVolume?.toLocaleString() ?? '--'}
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  (priceData as PeriodPriceData[]).slice(0, 100).map((row, idx) => (
+                    <tr key={idx} className="border-b hover:bg-muted/50">
+                      <td className="py-3 px-4">{row.date}</td>
+                      <td className="text-right py-3 px-4">{row.periodId}</td>
+                      <td className="text-right py-3 px-4 font-mono">{formatPrice(row.price)}</td>
+                      <td className="text-right py-3 px-4 font-mono">
+                        {row.volume?.toLocaleString() ?? '--'}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
+            {priceData.length > (resolution === 'daily' ? 50 : 100) && (
+              <p className="text-center py-4 text-sm text-muted-foreground">
+                Showing first {resolution === 'daily' ? 50 : 100} of {priceData.length} records
+              </p>
+            )}
           </div>
         </CardContent>
       </Card>

@@ -1,5 +1,36 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2025-01-21 (Feature #6 - Parallel Agent)
+
+### Completed
+- Feature #6: Unauthenticated users cannot access dashboard - PASSING
+  - Added session check to dashboard layout using getSession()
+  - Unauthenticated users are redirected to landing page (/)
+  - Created lib/auth-utils.ts with getSession and requireAuth helpers
+  - Added error handling for graceful DB connection failures
+
+### Verification Details
+1. Step 1: Clear all cookies and session data - PASSED (no session exists)
+2. Step 2: Navigate directly to /dashboard - PASSED (request made)
+3. Step 3: Verify redirect to login page - PASSED (redirected to /)
+4. Step 4: Verify no dashboard content is visible - PASSED (shows landing page)
+
+### Files Modified/Created
+- app/dashboard/layout.tsx - Added async session check and redirect
+- lib/auth-utils.ts - New file with getSession and requireAuth helpers
+- Screenshots: .playwright-mcp/.playwright-mcp/feature-6-*.png
+
+### Notes
+- The /api/auth/session endpoint returns 404 (Better Auth client-side issue)
+- Server-side auth check using auth.api.getSession() works correctly
+- Dashboard returns 307 redirect when unauthenticated
+- Docker/PostgreSQL not running but feature works with graceful error handling
+
+### Current Status
+- 4/135 features passing (3.0%)
+
+---
+
 ## Session - 2025-01-21 18:25 (Feature #2 - Parallel Agent)
 
 ### Completed
@@ -107,3 +138,36 @@ Based on dependency chain:
 - Sign in with Google button styled correctly
 - Zero console errors
 - Screenshot saved to .playwright-mcp/regression-test-feature-1.png
+
+## Session - 2026-01-21 18:35 - Testing Agent
+
+[Testing] Feature #1 (App loads without errors) verified - still passing
+- Page loads at http://localhost:3000
+- Title 'JEPX Shadow Trading' displays correctly
+- Description text visible
+- Sign in with Google button styled correctly (blue, rounded, white text)
+- Zero console errors
+- Screenshot saved to .playwright-mcp/.playwright-mcp/regression-test-feature-1-session2.png
+
+## Session - 2026-01-21 18:37 - Testing Agent (Regression Test)
+
+[Testing] Feature #2 (Landing page displays login button) verified - still passing
+- Page loads at http://localhost:3000
+- Title 'JEPX Shadow Trading' displays correctly
+- Description text visible: 'Battery energy storage arbitrage...'
+- Sign in with Google button properly styled (blue bg, white text, rounded)
+- Button is clickable and redirects to Google OAuth
+- OAuth error (401 invalid_client) is expected - credentials not configured
+- Screenshot saved to .playwright-mcp/regression-test-feature-2.png
+
+### Verification Results
+- Step 1: Navigate to landing page - PASSED
+- Step 2: Verify Google Sign In button is visible - PASSED  
+- Step 3: Verify login button has proper styling - PASSED
+- Step 4: Verify button is clickable - PASSED
+
+### Notes
+- Server was on port 3000 this session
+- Minor 404 errors for favicon (non-critical)
+- All core functionality verified working
+

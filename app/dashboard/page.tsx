@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { RecentSimulations } from '@/components/dashboard/recent-simulations';
 import { KpiStats } from '@/components/dashboard/kpi-stats';
+import { AiChat } from '@/components/dashboard/ai-chat';
 
 interface Simulation {
   id: number;
@@ -55,16 +56,24 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-6">
-        {/* KPI Stats Section */}
-        <KpiStats initialRegion="kyushu" />
+      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Left Column - KPI Stats and Recent Simulations */}
+        <div className="space-y-6">
+          {/* KPI Stats Section */}
+          <KpiStats initialRegion="kyushu" />
 
-        {/* Recent Simulations Section */}
-        <RecentSimulations
-          simulations={simulations}
-          isLoading={isLoading}
-          error={error || undefined}
-        />
+          {/* Recent Simulations Section */}
+          <RecentSimulations
+            simulations={simulations}
+            isLoading={isLoading}
+            error={error || undefined}
+          />
+        </div>
+
+        {/* Right Column - AI Chat */}
+        <div className="lg:sticky lg:top-4">
+          <AiChat />
+        </div>
       </div>
     </div>
   );

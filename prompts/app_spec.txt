@@ -1,0 +1,544 @@
+<project_specification>
+  <project_name>JEPX Shadow Trading POC</project_name>
+
+  <overview>
+    A proof-of-concept shadow trading dashboard for battery energy storage system (BESS) arbitrage simulation in the Japan Electric Power Exchange (JEPX) wholesale electricity market. The system includes AI-powered analysis, forecasting, and natural language interaction to help GSSG Solar evaluate whether to bring electricity trading operations in-house vs. using third-party aggregators.
+  </overview>
+
+  <technology_stack>
+    <frontend>
+      <framework>Next.js 15 (App Router) with React 19</framework>
+      <styling>Tailwind CSS with shadcn/ui components</styling>
+      <charts>Recharts for data visualization</charts>
+      <state>React Query (TanStack Query) for server state</state>
+      <ai_chat>Vercel AI SDK useChat hook</ai_chat>
+    </frontend>
+    <backend>
+      <runtime>Next.js API Routes (Edge Runtime where applicable)</runtime>
+      <database>PostgreSQL with Drizzle ORM</database>
+      <auth>Better Auth with Google OAuth</auth>
+    </backend>
+    <ai>
+      <provider>OpenRouter via Vercel AI SDK</provider>
+      <model>anthropic/claude-3.5-sonnet (configurable)</model>
+      <features>Function calling / tool use for database queries</features>
+    </ai>
+    <communication>
+      <api>REST API with Next.js API routes</api>
+      <streaming>Server-Sent Events for AI chat responses</streaming>
+    </communication>
+    <additional_dependencies>
+      <package>recharts - charting library</package>
+      <package>date-fns - date utilities</package>
+      <package>csv-parse - CSV data import</package>
+      <package>react-markdown - rendering AI markdown responses</package>
+    </additional_dependencies>
+  </technology_stack>
+
+  <prerequisites>
+    <environment_setup>
+      <requirement>Node.js 20+ with pnpm package manager</requirement>
+      <requirement>Docker for PostgreSQL database</requirement>
+      <requirement>Google OAuth credentials for authentication</requirement>
+      <requirement>OpenRouter API key for AI features</requirement>
+    </environment_setup>
+    <starter_kit>
+      <base>leonvanzyl/agentic-coding-starter-kit</base>
+      <includes>Better Auth, Drizzle ORM, Vercel AI SDK, shadcn/ui, Tailwind CSS</includes>
+    </starter_kit>
+  </prerequisites>
+
+  <feature_count>135</feature_count>
+
+  <security_and_access_control>
+    <user_roles>
+      <role name="authenticated_user">
+        <permissions>
+          - Can view all market data (spot prices, demand, weather)
+          - Can create, edit, delete own battery assets
+          - Can create, edit, delete own trading strategies
+          - Can run simulations on own assets/strategies
+          - Can view own simulation results and AI explanations
+          - Can use AI chat assistant
+          - Can export own data
+        </permissions>
+        <protected_routes>
+          - /dashboard/* (authenticated users only)
+          - /api/* (authenticated API endpoints)
+        </protected_routes>
+      </role>
+    </user_roles>
+    <authentication>
+      <method>Google OAuth via Better Auth</method>
+      <session_timeout>7 days with refresh</session_timeout>
+      <protected_actions>All data mutations require authentication</protected_actions>
+    </authentication>
+    <data_isolation>
+      - Users can only see their own assets, strategies, and simulations
+      - Market data (prices, demand, weather) is shared read-only
+      - AI chat history is user-scoped
+    </data_isolation>
+  </security_and_access_control>
+
+  <core_features>
+    <authentication>
+      - Google OAuth login
+      - Session persistence across browser restarts
+      - Logout with session cleanup
+      - Protected route redirect to login
+      - User profile display in header
+    </authentication>
+
+    <dashboard>
+      - Main dashboard with KPI stat cards
+      - Today's spread indicator for selected region
+      - 30-day average spread display
+      - Average daily P&L estimate
+      - Best simulation ROI display
+      - Quick access to recent simulations
+      - Region selector (default Kyushu)
+    </dashboard>
+
+    <market_data_prices>
+      - View spot prices by date range
+      - Filter by EPCO region (all 9 regions)
+      - Toggle between daily and 30-min resolution
+      - Price chart with min/max/avg bands
+      - Spread calculation display
+      - Date range picker
+      - Price data table with sorting
+      - Export price data to CSV
+    </market_data_prices>
+
+    <market_data_demand>
+      - View regional demand data
+      - Hourly demand charts
+      - Compare multiple regions
+      - Demand vs price correlation view
+    </market_data_demand>
+
+    <market_data_weather>
+      - View temperature data by city
+      - Max/min temperature charts
+      - Weather impact on prices analysis
+      - Date range filtering
+    </market_data_weather>
+
+    <battery_assets>
+      - List all user's battery assets
+      - Create new battery asset with form
+      - Edit existing battery asset
+      - Delete battery asset with confirmation
+      - Asset form validation (power, energy, efficiency, etc.)
+      - Default values for common configurations
+      - Asset detail view with specifications
+      - Duplicate asset functionality
+      - Active/inactive status toggle
+    </battery_assets>
+
+    <trading_strategies>
+      - List all user's strategies
+      - Create new strategy with form
+      - Edit existing strategy
+      - Delete strategy with confirmation
+      - Strategy type selection (simple_arbitrage, threshold, ai_optimized)
+      - Configure charge/discharge periods
+      - Set minimum spread threshold
+      - Max cycles per day setting
+      - Strategy configuration JSON editor for advanced params
+      - Active/inactive status toggle
+    </trading_strategies>
+
+    <simulations>
+      - List all user's simulations with status
+      - Create new simulation (select asset, strategy, date range)
+      - Run simulation with progress indicator
+      - View simulation results summary
+      - View daily results breakdown
+      - View dispatch schedule visualization
+      - AI-generated simulation explanation
+      - P&L chart (cumulative and daily)
+      - Delete simulation with confirmation
+      - Re-run simulation with same parameters
+      - Compare two simulations side by side
+      - Export simulation results to CSV
+    </simulations>
+
+    <ai_chat_assistant>
+      - Chat interface on dashboard
+      - Context-aware conversations (simulation, general, analysis)
+      - Function calling to query database
+      - Get spot prices tool
+      - Find similar days tool
+      - Calculate arbitrage tool
+      - Get simulation results tool
+      - Get weather data tool
+      - Streaming responses
+      - Chat history persistence
+      - Clear chat functionality
+      - Suggested prompts for new users
+      - Copy response to clipboard
+    </ai_chat_assistant>
+
+    <ai_analysis>
+      - Auto-generate simulation explanation after completion
+      - Daily decision reasoning storage
+      - Price pattern analysis on demand
+      - Anomaly detection alerts (future enhancement marker)
+      - Strategy recommendations (future enhancement marker)
+    </ai_analysis>
+
+    <data_import>
+      - CSV import for spot prices
+      - CSV import for demand data
+      - CSV import for weather data
+      - Import validation and error reporting
+      - Duplicate detection on import
+      - Import progress indicator
+    </data_import>
+
+    <charts_and_visualization>
+      - Price line chart with multiple series
+      - Spread histogram
+      - P&L bar and line charts
+      - Dispatch schedule heatmap
+      - Daily profile chart (48 periods)
+      - Interactive tooltips
+      - Responsive chart sizing
+      - Dark mode support for charts
+    </charts_and_visualization>
+
+    <settings_and_preferences>
+      - Default EPCO region selection
+      - Default date range preference
+      - Theme toggle (light/dark)
+      - User profile settings
+    </settings_and_preferences>
+  </core_features>
+
+  <database_schema>
+    <tables>
+      <spot_prices>
+        - id (serial primary key)
+        - datetime (timestamp with timezone, unique)
+        - date (date, indexed)
+        - period_id (integer 1-48)
+        - system_price, hokkaido_price, tohoku_price, tokyo_price
+        - chuubu_price, hokuriku_price, kansai_price
+        - chuugoku_price, kyushu_price, shikoku_price (all decimal)
+        - contracted_volume (bigint)
+      </spot_prices>
+
+      <demand>
+        - id (serial primary key)
+        - datetime (timestamp with timezone, unique)
+        - date (date, indexed)
+        - hour (integer 0-23)
+        - hokkaido, tohoku, tokyo, chuubu, hokuriku
+        - kansai, chuugoku, shikoku, kyushu (all integer MW)
+      </demand>
+
+      <weather>
+        - id (serial primary key)
+        - date (date, unique)
+        - [city]_tmax, [city]_tmin for 9 cities (decimal)
+        - Cities: sapporo, sendai, tokyo, nagoya, kanazawa, osaka, hiroshima, matsuyama, fukuoka
+      </weather>
+
+      <battery_assets>
+        - id (serial primary key)
+        - user_id (text, foreign key to Better Auth users)
+        - name (varchar 100)
+        - epco_region (varchar 20)
+        - power_capacity_mw (decimal)
+        - energy_capacity_mwh (decimal)
+        - duration_hours (decimal)
+        - round_trip_efficiency (decimal 0-1)
+        - min_soc, max_soc (decimal 0-1)
+        - degradation_cost (decimal JPY/MWh)
+        - is_active (boolean)
+        - created_at, updated_at (timestamps)
+      </battery_assets>
+
+      <strategies>
+        - id (serial primary key)
+        - user_id (text, foreign key)
+        - name (varchar 100)
+        - description (text)
+        - strategy_type (varchar: simple_arbitrage, threshold, ai_optimized)
+        - min_spread_threshold (decimal)
+        - charge_start_period, charge_end_period (integer 1-48)
+        - discharge_start_period, discharge_end_period (integer 1-48)
+        - max_cycles_per_day (integer)
+        - config_json (json)
+        - is_active (boolean)
+        - created_at, updated_at (timestamps)
+      </strategies>
+
+      <simulations>
+        - id (serial primary key)
+        - user_id (text, foreign key)
+        - name (varchar 100)
+        - battery_asset_id (foreign key)
+        - strategy_id (foreign key)
+        - start_date, end_date (date)
+        - status (varchar: pending, running, completed, failed)
+        - total_revenue, total_cost, net_pnl (decimal)
+        - total_cycles (decimal)
+        - avg_daily_pnl (decimal)
+        - result_summary (json)
+        - ai_explanation (text)
+        - created_at, completed_at (timestamps)
+      </simulations>
+
+      <simulation_daily_results>
+        - id (serial primary key)
+        - simulation_id (foreign key, cascade delete)
+        - date (date)
+        - charge_revenue, discharge_revenue (decimal)
+        - degradation_cost, net_pnl (decimal)
+        - cycles_used (decimal)
+        - avg_charge_price, avg_discharge_price (decimal)
+        - peak_spread (decimal)
+        - dispatch_schedule (json - 48 period actions)
+        - ai_reasoning (text)
+        - unique constraint on (simulation_id, date)
+      </simulation_daily_results>
+
+      <ai_chats>
+        - id (serial primary key)
+        - user_id (text, foreign key)
+        - title (varchar 200)
+        - context (varchar: general, simulation, analysis)
+        - context_id (integer, optional link to simulation)
+        - created_at, updated_at (timestamps)
+      </ai_chats>
+
+      <ai_messages>
+        - id (serial primary key)
+        - chat_id (foreign key, cascade delete)
+        - role (varchar: user, assistant, system)
+        - content (text)
+        - tool_calls (json)
+        - created_at (timestamp)
+      </ai_messages>
+    </tables>
+  </database_schema>
+
+  <api_endpoints_summary>
+    <auth>
+      - GET /api/auth/session - Get current session
+      - POST /api/auth/signin/google - Google OAuth initiation
+      - POST /api/auth/signout - Sign out
+    </auth>
+
+    <prices>
+      - GET /api/prices/spot - Get spot prices (query: epco, startDate, endDate, resolution)
+      - GET /api/prices/daily-profile/[date] - Get 48-period profile for a day
+      - GET /api/prices/stats - Get price statistics for date range
+    </prices>
+
+    <demand>
+      - GET /api/demand - Get demand data (query: regions, startDate, endDate)
+    </demand>
+
+    <weather>
+      - GET /api/weather - Get weather data (query: cities, startDate, endDate)
+    </weather>
+
+    <assets>
+      - GET /api/assets - List user's battery assets
+      - POST /api/assets - Create new asset
+      - GET /api/assets/[id] - Get asset details
+      - PUT /api/assets/[id] - Update asset
+      - DELETE /api/assets/[id] - Delete asset
+    </assets>
+
+    <strategies>
+      - GET /api/strategies - List user's strategies
+      - POST /api/strategies - Create new strategy
+      - GET /api/strategies/[id] - Get strategy details
+      - PUT /api/strategies/[id] - Update strategy
+      - DELETE /api/strategies/[id] - Delete strategy
+    </strategies>
+
+    <simulations>
+      - GET /api/simulations - List user's simulations
+      - POST /api/simulations - Create and run simulation
+      - GET /api/simulations/[id] - Get simulation with results
+      - DELETE /api/simulations/[id] - Delete simulation
+      - GET /api/simulations/[id]/daily - Get daily results
+      - POST /api/simulations/[id]/rerun - Re-run simulation
+    </simulations>
+
+    <ai>
+      - POST /api/ai/chat - Chat with AI assistant (streaming)
+      - GET /api/ai/chats - List user's chat history
+      - GET /api/ai/chats/[id] - Get chat messages
+      - DELETE /api/ai/chats/[id] - Delete chat
+    </ai>
+
+    <import>
+      - POST /api/import/spot-prices - Import spot price CSV
+      - POST /api/import/demand - Import demand CSV
+      - POST /api/import/weather - Import weather CSV
+    </import>
+  </api_endpoints_summary>
+
+  <ui_layout>
+    <main_structure>
+      Sidebar navigation (collapsible) with main content area. Header shows user profile and region selector.
+    </main_structure>
+    <navigation>
+      - Dashboard (home)
+      - Market Data (submenu: Prices, Demand, Weather)
+      - Assets (battery configurations)
+      - Strategies (trading strategies)
+      - Simulations (backtests)
+      - Settings
+    </navigation>
+    <pages>
+      - / - Landing/login page
+      - /dashboard - Main dashboard with KPIs and AI chat
+      - /dashboard/prices - Price explorer
+      - /dashboard/demand - Demand data view
+      - /dashboard/weather - Weather data view
+      - /dashboard/assets - Asset list
+      - /dashboard/assets/new - Create asset form
+      - /dashboard/assets/[id] - Asset detail/edit
+      - /dashboard/strategies - Strategy list
+      - /dashboard/strategies/new - Create strategy form
+      - /dashboard/strategies/[id] - Strategy detail/edit
+      - /dashboard/simulations - Simulation list
+      - /dashboard/simulations/new - Create simulation form
+      - /dashboard/simulations/[id] - Simulation results with AI explanation
+      - /dashboard/settings - User settings
+    </pages>
+  </ui_layout>
+
+  <design_system>
+    <color_palette>
+      - Primary: Blue (trading/finance theme)
+      - Success: Green (profitable/positive)
+      - Danger: Red (losses/negative)
+      - Warning: Amber (alerts/thresholds)
+      - Neutral: Slate grays
+      - Charts: Distinct colors for each region
+    </color_palette>
+    <typography>
+      - Font: System font stack (Inter preferred)
+      - Monospace for numbers/prices
+      - Clear hierarchy with shadcn defaults
+    </typography>
+    <components>
+      - shadcn/ui components throughout
+      - Consistent card-based layouts
+      - Data tables with sorting and filtering
+      - Form validation with inline errors
+      - Toast notifications for actions
+      - Modal dialogs for confirmations
+    </components>
+  </design_system>
+
+  <implementation_steps>
+    <step number="1">
+      <title>Foundation Setup</title>
+      <tasks>
+        - Clone/setup from agentic-coding-starter-kit
+        - Configure PostgreSQL and environment variables
+        - Implement extended database schema with Drizzle
+        - Run migrations
+        - Verify Better Auth is working
+      </tasks>
+    </step>
+    <step number="2">
+      <title>Market Data Layer</title>
+      <tasks>
+        - Create spot prices, demand, weather tables
+        - Build CSV import scripts
+        - Create API routes for market data
+        - Build price explorer page with charts
+        - Add demand and weather views
+      </tasks>
+    </step>
+    <step number="3">
+      <title>Asset and Strategy Management</title>
+      <tasks>
+        - Create battery_assets CRUD
+        - Create strategies CRUD
+        - Build forms with validation
+        - Add list and detail pages
+      </tasks>
+    </step>
+    <step number="4">
+      <title>Simulation Engine</title>
+      <tasks>
+        - Implement core simulation logic
+        - Create simulation API routes
+        - Build simulation form and list pages
+        - Create results visualization (charts, tables)
+        - Add daily results breakdown
+      </tasks>
+    </step>
+    <step number="5">
+      <title>AI Integration</title>
+      <tasks>
+        - Set up OpenRouter/Vercel AI SDK
+        - Create AI tools (function calling)
+        - Build chat interface on dashboard
+        - Implement simulation explanation generator
+        - Add chat history persistence
+      </tasks>
+    </step>
+    <step number="6">
+      <title>Polish and Refinement</title>
+      <tasks>
+        - Add dark mode support
+        - Improve responsive design
+        - Add export functionality
+        - Performance optimization
+        - Error handling and loading states
+      </tasks>
+    </step>
+  </implementation_steps>
+
+  <success_criteria>
+    <functionality>
+      - Users can authenticate via Google OAuth
+      - Users can view historical JEPX price data for all regions
+      - Users can create and manage battery asset configurations
+      - Users can create and manage trading strategies
+      - Users can run backtests and view detailed results
+      - AI assistant can answer questions about prices and simulations
+      - AI generates explanations for simulation results
+    </functionality>
+    <user_experience>
+      - Dashboard loads in under 3 seconds
+      - Charts are interactive and responsive
+      - Forms have clear validation feedback
+      - Navigation is intuitive with clear hierarchy
+      - AI responses stream in real-time
+    </user_experience>
+    <technical_quality>
+      - All data persists in PostgreSQL (no mock data)
+      - API endpoints return proper error codes
+      - Protected routes redirect unauthenticated users
+      - No console errors in normal operation
+      - TypeScript types are properly defined
+    </technical_quality>
+    <design_polish>
+      - Consistent use of shadcn/ui components
+      - Proper spacing and alignment
+      - Responsive design works on tablet and desktop
+      - Dark mode functions correctly
+      - Loading and empty states are handled
+    </design_polish>
+    <ai_features>
+      - AI can query database via function calling
+      - AI explanations are coherent and insightful
+      - Chat maintains conversation context
+      - Similar day finder returns relevant results
+      - Arbitrage calculations are accurate
+    </ai_features>
+  </success_criteria>
+</project_specification>

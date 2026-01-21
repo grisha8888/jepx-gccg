@@ -1,8 +1,21 @@
-import { auth } from '@/lib/auth';
-import { toNextJsHandler } from 'better-auth/next-js';
 import { NextRequest, NextResponse } from 'next/server';
 
-const handler = toNextJsHandler(auth);
+// Lazy load auth to prevent initialization errors from crashing the server
+let handler: { GET?: (req: NextRequest) => Promise<Response>; POST?: (req: NextRequest) => Promise<Response> } | null = null;
+
+async function getHandler() {
+  if (!handler) {
+    try {
+      const { auth } = await import('@/lib/auth');
+      const { toNextJsHandler } = await import('better-auth/next-js');
+      handler = toNextJsHandler(auth);
+    } catch (error) {
+      console.error('Failed to initialize auth handler:', error);
+      return null;
+    }
+  }
+  return handler;
+}
 
 // Rewrite /session to /get-session for Better Auth client compatibility
 // Client v0.5.x calls /session but server only exposes /get-session
@@ -37,7 +50,21 @@ async function safeHandler(request: NextRequest, method: 'GET' | 'POST') {
   const rewrittenRequest = rewriteRequest(request);
 
   try {
-    const handlerFn = method === 'GET' ? handler.GET : handler.POST;
+    // Get handler with lazy initialization - may return null if auth fails to init
+    const authHandler = await getHandler();
+
+    // If auth failed to initialize (e.g., DB not available), return gracefully
+    if (!authHandler) {
+      if (isSessionRequest) {
+        return NextResponse.json({ session: null, user: null }, { status: 200 });
+      }
+      return NextResponse.json(
+        { error: 'Authentication service unavailable' },
+        { status: 503 }
+      );
+    }
+
+    const handlerFn = method === 'GET' ? authHandler.GET : authHandler.POST;
     if (!handlerFn) {
       return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
     }

@@ -1,5 +1,31 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-21 (Feature #16 - Parallel Agent)
+
+### Completed
+- Feature #16: Strategies link navigates correctly - VERIFIED & PASSING
+  - Verified Strategies link exists in sidebar with href="/dashboard/strategies"
+  - Strategies page (/dashboard/strategies) already created by parallel agent
+  - Page shows title "Trading Strategies" and description
+  - "Create New Strategy" button visible and links to /dashboard/strategies/new
+  - Strategies link properly highlighted (active state) in sidebar after navigation
+
+### Verification Steps (All Passed)
+1. Step 1: Log in as user - PASSED (using dev mode bypass)
+2. Step 2: Click Strategies in sidebar - PASSED
+3. Step 3: Verify URL is /dashboard/strategies - PASSED (navigated correctly)
+4. Step 4: Verify strategies list page loads - PASSED (title, button, and content visible)
+
+### Screenshots
+- .playwright-mcp/.playwright-mcp/feature-16-strategies-navigation.png
+- .playwright-mcp/.playwright-mcp/feature-16-final-verification.png
+
+### Current Status
+- Feature #16 passing (12/135 features - 8.9%)
+- This feature unblocks Feature #46 (Strategies list page loads)
+
+---
+
 ## Session - 2026-01-21 (Feature #15 - Parallel Agent)
 
 ### Completed

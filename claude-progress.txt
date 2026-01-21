@@ -1,5 +1,37 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-22 (Feature #14 - Parallel Agent)
+
+### Completed
+- Feature #14: Market Data Weather link navigates correctly - IMPLEMENTED & VERIFIED
+  - Created Weather page at /dashboard/weather/page.tsx
+  - Page includes all required elements from app_spec.txt:
+    - Date range picker (From/To date inputs)
+    - City selection for all 9 cities: Sapporo, Sendai, Tokyo, Nagoya, Kanazawa, Osaka, Hiroshima, Matsuyama, Fukuoka
+    - Temperature chart placeholder with proper empty state
+    - Stats cards: Max Temperature, Min Temperature, Average Temp, Temp Range
+    - Weather vs Price Analysis toggle
+    - Data table for daily max/min temperatures
+    - Export to CSV button
+  - Navigation from sidebar to Weather page works correctly
+  - Weather link highlighted as active when on the page
+
+### Verification Steps (All Passed)
+1. Step 1: Log in as user (dev mode bypass) - PASSED
+2. Step 2: Click Market Data in sidebar (already expanded) - PASSED
+3. Step 3: Click Weather link - PASSED
+4. Step 4: Verify URL is /dashboard/weather - PASSED
+5. Step 5: Verify weather page content loads - PASSED
+
+### Screenshots
+- .playwright-mcp/feature-14-weather-page.png
+- .playwright-mcp/feature-14-weather-navigation-complete.png
+
+### Current Status
+- Feature #14 passing (26/135 features - 19.3%)
+
+---
+
 ## Session - 2026-01-22 (Feature #30 - Parallel Agent)
 
 ### Completed
@@ -1790,4 +1822,38 @@ Based on dependency chain:
   This may be a separate bug to investigate, but the form itself loads correctly via direct navigation
 - No regression detected in the form itself - feature continues to work correctly
 - Current project status: 25/135 features passing (18.5%)
+
+
+## Session - 2026-01-21 23:22 - Testing Agent (Regression Test)
+
+[Testing] Feature #13 (Market Data Demand link navigates correctly) verified - still passing
+- Navigated to dashboard with dev mode bypass (?dev=true)
+- Market Data submenu was already expanded  
+- Clicked Demand link in sidebar
+- URL correctly changed to /dashboard/demand?dev=true
+- Demand page loaded with all expected content:
+  - "Regional Demand" heading
+  - Description: "View and compare regional electricity demand across EPCO areas"
+  - "Export to CSV" button
+  - Filters section (date range pickers)
+  - Show Price Correlation toggle (Disabled by default)
+  - Regions to Compare with all 9 EPCO region buttons
+  - Hourly Demand chart area with placeholder
+  - Statistics cards (Peak Demand, Average Demand, Min Demand, Peak Hour)
+  - Average Daily Profile chart placeholder
+  - Demand Data table with headers
+  - Demand link correctly highlighted as active in sidebar (blue background)
+- Screenshot saved: .playwright-mcp/.playwright-mcp/regression-test-feature-13-demand-page.png
+- No console errors detected
+
+### Verification Results
+- Step 1: Log in as user (dev mode bypass) - PASSED
+- Step 2: Click Market Data in sidebar to expand submenu - PASSED (already expanded)
+- Step 3: Click Demand link - PASSED
+- Step 4: Verify URL is /dashboard/demand - PASSED
+- Step 5: Verify demand page content loads - PASSED
+
+### Notes
+- No regression detected - feature continues to work correctly
+- Current project status: 26/135 features passing (19.3%)
 

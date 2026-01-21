@@ -13,6 +13,11 @@ export const auth = betterAuth({
       verification: schema.verification,
     },
   }),
+  emailAndPassword: {
+    enabled: true,
+    // For development testing only - allows auto-verification
+    autoSignIn: true,
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID || '',

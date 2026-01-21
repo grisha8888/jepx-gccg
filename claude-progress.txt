@@ -1,5 +1,30 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-21 18:45 (Feature #1 - Parallel Agent)
+
+### Completed
+- Feature #1: App loads without errors - VERIFIED & PASSING
+  - Navigated to http://localhost:3000
+  - Page renders without crashing
+  - Title "JEPX Shadow Trading" displays correctly
+  - Description text visible
+  - Sign in with Google button properly styled
+  - Zero console errors
+
+### Verification Details
+1. Navigate to http://localhost:3000 - PASSED
+2. Verify page renders without crashing - PASSED
+3. Check browser console for any errors - PASSED (zero errors)
+4. Verify main page content is visible - PASSED
+
+### Screenshots
+- .playwright-mcp/.playwright-mcp/feature-1-verification-final.png
+
+### Current Status
+- Feature #1 passing (6/135 features total - 4.4%)
+
+---
+
 ## Session - 2026-01-21 18:38 (Feature #3 - Parallel Agent)
 
 ### Completed
@@ -237,5 +262,49 @@ Based on dependency chain:
 ### Notes
 - Server was on port 3000 this session
 - Minor 404 errors for favicon (non-critical)
+- All core functionality verified working
+
+
+## Session - 2026-01-21 18:40 - Testing Agent (Regression Test)
+
+[Testing] Feature #6 (Unauthenticated users cannot access dashboard) verified - still passing
+- Cleared cookies, localStorage, and sessionStorage
+- Navigated directly to /dashboard
+- Correctly redirected to landing page (/)
+- No dashboard content visible - shows landing page with sign-in button
+- Screenshot saved: .playwright-mcp/.playwright-mcp/regression-test-feature-6.png
+
+### Verification Results
+- Step 1: Clear all cookies and session data - PASSED
+- Step 2: Navigate directly to /dashboard - PASSED
+- Step 3: Verify redirect to login page - PASSED
+- Step 4: Verify no dashboard content is visible - PASSED
+
+### Notes
+- 404 on /api/auth/session is expected (Better Auth client-side behavior when no session)
+- Redirect working correctly via server-side session check in dashboard layout
+
+## Session - 2026-01-21 18:45 - Testing Agent (Regression Test)
+
+[Testing] Feature #2 (Landing page displays login button) verified - still passing
+- Page loads at http://localhost:3000
+- Title 'JEPX Shadow Trading' displays correctly
+- Description text visible: 'Battery energy storage arbitrage...'
+- Sign in with Google button properly styled (blue bg, white text, rounded)
+- Button is clickable and redirects to Google OAuth
+- OAuth error (401 invalid_client) is expected - credentials not configured
+- Screenshot saved: .playwright-mcp/.playwright-mcp/regression-test-feature-2-session3.png
+
+### Verification Results
+- Step 1: Navigate to landing page - PASSED
+- Step 2: Verify Google Sign In button is visible - PASSED  
+- Step 3: Verify login button has proper styling - PASSED
+- Step 4: Verify button is clickable - PASSED
+
+### Notes
+- Hydration warning observed in development mode (React SSR/client mismatch with useSession)
+- This is a development-only warning, not a production issue
+- Caused by isPending state in useSession() having different initial values on server vs client
+- Does not affect user-facing functionality - page renders correctly after hydration
 - All core functionality verified working
 

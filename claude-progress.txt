@@ -1,5 +1,34 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session 2 - 2025-01-21 (Feature #21 - Parallel Agent)
+
+### Completed
+- Feature #21: Dashboard shows recent simulations - PASSING
+  - Created RecentSimulations component with loading/error/empty states
+  - Built /api/simulations endpoint for fetching user simulations
+  - Added dashboard page and layout with navigation header
+  - Implemented shadcn/ui components: Card, Badge, Button
+  - Added lib/utils.ts for cn() utility
+
+### Files Created
+- app/dashboard/page.tsx - Main dashboard page
+- app/dashboard/layout.tsx - Dashboard layout with nav
+- app/api/simulations/route.ts - Simulations API
+- components/dashboard/recent-simulations.tsx - Main component
+- components/ui/card.tsx, badge.tsx, button.tsx - UI components
+- lib/utils.ts - Utility functions
+
+### Verification
+- Dashboard loads at http://localhost:3001/dashboard
+- Empty state shows correctly when no simulations
+- Loading spinner displays during fetch
+- Error handling works gracefully
+
+### Current Status
+- 2/135 features passing (1.5%)
+
+---
+
 ## Session 1 - 2025-01-21
 
 ### Completed

@@ -1,0 +1,292 @@
+import { Message } from 'ai';
+
+// Use Node.js runtime to avoid postgres module issues with Edge runtime
+export const runtime = 'nodejs';
+
+// Context types
+type ChatContext = 'general' | 'simulation' | 'analysis';
+
+interface ContextData {
+  simulationName?: string;
+  batteryAssetName?: string;
+  strategyName?: string;
+  netPnl?: string;
+  status?: string;
+}
+
+// Context-specific system prompt additions
+function getContextSystemPrompt(context: ChatContext, contextData?: ContextData): string {
+  switch (context) {
+    case 'simulation':
+      const simInfo = contextData ? `
+**Current Simulation Context:**
+- Simulation: ${contextData.simulationName || 'Unknown'}
+- Battery Asset: ${contextData.batteryAssetName || 'Unknown'}
+- Strategy: ${contextData.strategyName || 'Unknown'}
+- Status: ${contextData.status || 'Unknown'}
+- Net P&L: ${contextData.netPnl ? `¥${Number(contextData.netPnl).toLocaleString()}` : 'Not calculated'}
+
+Focus your responses on explaining this simulation's performance, suggesting improvements, and comparing against typical market conditions.` : '';
+      return `
+
+**Context: Simulation Analysis Mode**
+You are helping the user understand a specific simulation's results.
+${simInfo}
+`;
+    case 'analysis':
+      return `
+
+**Context: Market Analysis Mode**
+You are helping the user analyze market data, price patterns, and trading opportunities.
+Focus on data-driven insights, pattern recognition, and actionable recommendations.
+`;
+    default:
+      return '';
+  }
+}
+
+// Fallback responses for when API key is not configured
+const FALLBACK_RESPONSES: { [key: string]: string } = {
+  jepx: `**JEPX (Japan Electric Power Exchange)** is Japan's wholesale electricity market where power producers and retailers trade electricity.
+
+Key facts:
+- **Trading Periods**: 48 periods per day (30-minute intervals)
+- **9 EPCO Regions**: Hokkaido, Tohoku, Tokyo, Chuubu, Hokuriku, Kansai, Chuugoku, Shikoku, Kyushu
+- **Price Unit**: JPY/kWh (Japanese Yen per kilowatt-hour)
+- **Market Type**: Day-ahead spot market with hourly price fluctuations
+
+For battery arbitrage, the goal is to **charge during low-price periods** (typically overnight or midday solar surplus) and **discharge during high-price periods** (usually evening peak demand).`,
+
+  spread: `**Price Spread** in JEPX refers to the difference between high and low prices within a day.
+
+A larger spread = more arbitrage opportunity for battery storage.
+
+Typical patterns:
+- **Morning valley**: Low prices around 4-6 AM
+- **Midday dip**: Low prices during peak solar generation (11 AM - 2 PM)
+- **Evening peak**: High prices around 5-8 PM when demand peaks
+
+The Kyushu region often has the largest spreads due to significant solar capacity.`,
+
+  charging: `**Best charging hours** for battery arbitrage typically vary by season and region:
+
+**General patterns:**
+- **Night (12 AM - 6 AM)**: Consistently low demand = low prices
+- **Midday solar surplus (11 AM - 2 PM)**: In regions with high solar penetration like Kyushu
+- **Weekends**: Generally lower prices than weekdays
+
+**Discharge timing:**
+- **Morning peak (7-9 AM)**: First demand spike
+- **Evening peak (5-8 PM)**: Highest prices of the day
+
+Monitor the spread between these periods to maximize arbitrage profit.`,
+
+  default: `I'm the JEPX Shadow Trading AI Assistant. I can help you understand:
+
+- **Market Data**: JEPX spot prices, regional demand patterns
+- **Battery Assets**: BESS configurations and specifications
+- **Trading Strategies**: Arbitrage opportunities
+- **Simulations**: Backtest results and P&L analysis
+
+*Note: AI API key is not configured. This is a simulated response for demonstration purposes. Configure OPENROUTER_API_KEY in .env for full AI capabilities.*
+
+What would you like to know about JEPX trading?`
+};
+
+// Context-specific fallback responses
+const CONTEXT_FALLBACK_RESPONSES: Record<ChatContext, { [key: string]: string }> = {
+  general: FALLBACK_RESPONSES,
+  simulation: {
+    performance: `**Analyzing Simulation Performance**
+
+This simulation's P&L is influenced by several factors:
+- **Spread Capture**: How well the strategy captured the daily price spread
+- **Cycle Efficiency**: Number of charge/discharge cycles and their timing
+- **Market Conditions**: Volatility and predictability of price patterns
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for detailed analysis.*`,
+    improve: `**Strategy Improvement Suggestions**
+
+To potentially improve returns:
+- **Adjust timing windows**: Fine-tune charge/discharge periods based on historical patterns
+- **Modify spread thresholds**: Lower thresholds capture more opportunities, higher thresholds ensure quality trades
+- **Consider seasonality**: Adjust strategy for summer/winter demand patterns
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for personalized recommendations.*`,
+    default: `**Simulation Analysis Mode**
+
+I can help you understand this simulation's performance:
+- Why certain days were profitable or not
+- How the strategy decisions were made
+- Comparison to market conditions
+- Suggestions for improvement
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for full AI capabilities.*`,
+  },
+  analysis: {
+    patterns: `**Market Pattern Analysis**
+
+Common JEPX price patterns include:
+- **Daily cycle**: Prices typically peak in morning (7-9 AM) and evening (5-8 PM)
+- **Weekly pattern**: Weekends generally have lower prices
+- **Seasonal trends**: Summer/winter have higher peaks due to cooling/heating demand
+- **Solar impact**: Midday dips common in Kyushu due to solar generation
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for real-time analysis.*`,
+    regions: `**Regional Price Comparison**
+
+Each EPCO region has unique characteristics:
+- **Kyushu**: Highest spreads due to solar curtailment
+- **Tokyo**: Most liquid market, moderate spreads
+- **Hokkaido**: Isolated grid, can have extreme prices
+- **Others**: Generally follow system price closely
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for current regional analysis.*`,
+    default: `**Market Analysis Mode**
+
+I can help you analyze:
+- Price patterns and trends
+- Regional price differences
+- Demand vs price correlations
+- Weather impacts on prices
+- Optimal trading opportunities
+
+*Note: AI API key is not configured. Configure OPENROUTER_API_KEY for full AI capabilities.*`,
+  },
+};
+
+function getFallbackResponse(userMessage: string, context: ChatContext = 'general'): string {
+  const lowerMessage = userMessage.toLowerCase();
+  const responses = CONTEXT_FALLBACK_RESPONSES[context] || FALLBACK_RESPONSES;
+
+  // General context fallbacks
+  if (context === 'general') {
+    if (lowerMessage.includes('jepx') || lowerMessage.includes('japan') || lowerMessage.includes('explain')) {
+      return FALLBACK_RESPONSES.jepx;
+    }
+    if (lowerMessage.includes('spread')) {
+      return FALLBACK_RESPONSES.spread;
+    }
+    if (lowerMessage.includes('charg') || lowerMessage.includes('hour') || lowerMessage.includes('best time')) {
+      return FALLBACK_RESPONSES.charging;
+    }
+    return FALLBACK_RESPONSES.default;
+  }
+
+  // Simulation context fallbacks
+  if (context === 'simulation') {
+    if (lowerMessage.includes('perform') || lowerMessage.includes('why') || lowerMessage.includes('explain')) {
+      return CONTEXT_FALLBACK_RESPONSES.simulation.performance;
+    }
+    if (lowerMessage.includes('improve') || lowerMessage.includes('better') || lowerMessage.includes('optimize')) {
+      return CONTEXT_FALLBACK_RESPONSES.simulation.improve;
+    }
+    return CONTEXT_FALLBACK_RESPONSES.simulation.default;
+  }
+
+  // Analysis context fallbacks
+  if (context === 'analysis') {
+    if (lowerMessage.includes('pattern') || lowerMessage.includes('trend') || lowerMessage.includes('typical')) {
+      return CONTEXT_FALLBACK_RESPONSES.analysis.patterns;
+    }
+    if (lowerMessage.includes('region') || lowerMessage.includes('best') || lowerMessage.includes('compare')) {
+      return CONTEXT_FALLBACK_RESPONSES.analysis.regions;
+    }
+    return CONTEXT_FALLBACK_RESPONSES.analysis.default;
+  }
+
+  return FALLBACK_RESPONSES.default;
+}
+
+export async function POST(req: Request) {
+  try {
+    console.log('AI Chat route called');
+    const body = await req.json();
+    console.log('Request body:', JSON.stringify(body));
+    const {
+      messages,
+      context = 'general',
+      contextId,
+      contextData
+    }: {
+      messages: Message[];
+      context?: ChatContext;
+      contextId?: number;
+      contextData?: ContextData;
+    } = body;
+
+    console.log('Chat context:', context, 'contextId:', contextId);
+
+    // Check if OpenRouter API key is configured
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    console.log('API Key present:', !!apiKey);
+
+    if (!apiKey) {
+      // Return fallback response in development mode
+      const lastUserMessage = messages.filter(m => m.role === 'user').pop();
+      const fallbackContent = getFallbackResponse(lastUserMessage?.content || '', context);
+      console.log('Using fallback response for context:', context);
+
+      // Create a streaming-like response for the fallback
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream({
+        start(controller) {
+          // Send the fallback content as data stream format
+          const dataLine = `0:"${fallbackContent.replace(/"/g, '\\"').replace(/\n/g, '\\n')}"\n`;
+          controller.enqueue(encoder.encode(dataLine));
+          controller.close();
+        }
+      });
+
+      return new Response(stream, {
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Vercel-AI-Data-Stream': 'v1',
+        },
+      });
+    }
+
+    // If API key is configured, use OpenRouter
+    const { streamText } = await import('ai');
+    const { openrouter, DEFAULT_MODEL, SYSTEM_PROMPT } = await import('@/lib/ai');
+
+    // Build context-aware system prompt
+    const contextPrompt = getContextSystemPrompt(context, contextData);
+    const fullSystemPrompt = SYSTEM_PROMPT + contextPrompt;
+    console.log('Using context-aware system prompt for context:', context);
+
+    // Stream the AI response using OpenRouter
+    const result = await streamText({
+      model: openrouter(DEFAULT_MODEL),
+      system: fullSystemPrompt,
+      messages,
+      maxTokens: 1024,
+    });
+
+    return result.toDataStreamResponse();
+  } catch (error) {
+    console.error('AI Chat Error:', error);
+
+    // Provide helpful error messages
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Error message:', errorMessage);
+
+    if (errorMessage.includes('API key')) {
+      return new Response(JSON.stringify({
+        error: 'API Configuration Error',
+        message: 'There is an issue with the AI API configuration. Please check your OPENROUTER_API_KEY.'
+      }), {
+        status: 503,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({
+      error: 'AI Error',
+      message: 'Failed to process your request. Please try again.'
+    }), {
+      status: 500,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+}

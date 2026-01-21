@@ -1,28 +1,84 @@
 'use client';
 
 import * as React from 'react';
+import { useChat } from 'ai/react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { MessageSquare, Send, Sparkles, Bot, User } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { MessageSquare, Send, Sparkles, Bot, User, AlertCircle, RefreshCw, BarChart3, LineChart, Zap } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 
-interface Message {
-  id: string;
-  role: 'user' | 'assistant';
-  content: string;
+// Context types for AI chat
+export type ChatContext = 'general' | 'simulation' | 'analysis';
+
+interface AiChatProps {
+  context?: ChatContext;
+  contextId?: number;
+  contextData?: {
+    simulationName?: string;
+    batteryAssetName?: string;
+    strategyName?: string;
+    netPnl?: string;
+    status?: string;
+  };
 }
 
-const SUGGESTED_PROMPTS = [
-  "What was yesterday's price spread in Kyushu?",
-  "Which hours are typically best for charging?",
-  "Explain my last simulation results",
-  "What's the average daily profit potential?",
-];
+// Suggested prompts vary by context
+const SUGGESTED_PROMPTS: Record<ChatContext, string[]> = {
+  general: [
+    "What was yesterday's price spread in Kyushu?",
+    "Which hours are typically best for charging?",
+    "Explain JEPX trading basics",
+    "What's the average daily profit potential?",
+  ],
+  simulation: [
+    "Explain why this simulation performed this way",
+    "What could improve this strategy's returns?",
+    "Compare this to typical market conditions",
+    "What were the key profit/loss days?",
+  ],
+  analysis: [
+    "What patterns do you see in recent prices?",
+    "Which regions have the best spreads today?",
+    "Analyze the demand vs price correlation",
+    "What's the weather impact on prices?",
+  ],
+};
 
-export function AiChat() {
-  const [messages, setMessages] = React.useState<Message[]>([]);
-  const [input, setInput] = React.useState('');
-  const [isLoading, setIsLoading] = React.useState(false);
+// Context display config
+const CONTEXT_CONFIG: Record<ChatContext, { label: string; icon: React.ElementType; color: string }> = {
+  general: { label: 'General', icon: MessageSquare, color: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' },
+  simulation: { label: 'Simulation', icon: BarChart3, color: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
+  analysis: { label: 'Analysis', icon: LineChart, color: 'bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200' },
+};
+
+export function AiChat({ context = 'general', contextId, contextData }: AiChatProps) {
+  const {
+    messages,
+    input,
+    handleInputChange,
+    handleSubmit,
+    isLoading,
+    error,
+    setInput,
+    reload,
+  } = useChat({
+    api: '/api/ai/chat',
+    body: {
+      context,
+      contextId,
+      contextData,
+    },
+    onError: (error) => {
+      console.error('Chat error:', error);
+    },
+  });
+
+  const contextConfig = CONTEXT_CONFIG[context];
+  const ContextIcon = contextConfig.icon;
+  const suggestedPrompts = SUGGESTED_PROMPTS[context];
+
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -33,32 +89,6 @@ export function AiChat() {
     scrollToBottom();
   }, [messages]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: 'user',
-      content: input.trim(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
-    setIsLoading(true);
-
-    // Simulate AI response (placeholder - actual API integration to come)
-    setTimeout(() => {
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: 'assistant',
-        content: 'AI chat functionality is being configured. This is a placeholder response demonstrating the chat interface.',
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
-      setIsLoading(false);
-    }, 1000);
-  };
-
   const handleSuggestedPrompt = (prompt: string) => {
     setInput(prompt);
   };
@@ -66,16 +96,41 @@ export function AiChat() {
   return (
     <Card className="flex flex-col h-[500px]">
       <CardHeader className="pb-3">
-        <div className="flex items-center gap-2">
-          <MessageSquare className="h-5 w-5 text-primary" />
-          <CardTitle className="text-lg">AI Assistant</CardTitle>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <MessageSquare className="h-5 w-5 text-primary" />
+            <CardTitle className="text-lg">AI Assistant</CardTitle>
+          </div>
+          <Badge variant="secondary" className={`flex items-center gap-1 ${contextConfig.color}`}>
+            <ContextIcon className="h-3 w-3" />
+            <span className="text-xs">{contextConfig.label}</span>
+          </Badge>
         </div>
         <CardDescription>
-          Ask questions about JEPX prices, simulations, or trading strategies
+          {context === 'simulation' && contextData?.simulationName
+            ? `Discussing: ${contextData.simulationName}`
+            : context === 'analysis'
+            ? 'Analyze market data and trading patterns'
+            : 'Ask questions about JEPX prices, simulations, or trading strategies'}
         </CardDescription>
       </CardHeader>
 
       <CardContent className="flex-1 overflow-y-auto space-y-4 pb-0">
+        {error && (
+          <div className="flex items-center gap-2 p-3 bg-destructive/10 text-destructive rounded-lg">
+            <AlertCircle className="h-4 w-4 flex-shrink-0" />
+            <div className="flex-1 text-sm">
+              <p className="font-medium">Connection Error</p>
+              <p className="text-xs opacity-80">
+                {error.message || 'Failed to connect to AI. Please check your configuration.'}
+              </p>
+            </div>
+            <Button variant="ghost" size="sm" onClick={() => reload()}>
+              <RefreshCw className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
+
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground">
             <Bot className="h-12 w-12 mb-4 opacity-50" />
@@ -88,7 +143,7 @@ export function AiChat() {
                 Suggested prompts
               </p>
               <div className="grid gap-2">
-                {SUGGESTED_PROMPTS.map((prompt, index) => (
+                {suggestedPrompts.map((prompt, index) => (
                   <Button
                     key={index}
                     variant="outline"
@@ -119,11 +174,17 @@ export function AiChat() {
                 <div
                   className={`rounded-lg px-4 py-2 max-w-[80%] ${
                     message.role === 'assistant'
-                      ? 'bg-muted text-muted-foreground'
+                      ? 'bg-muted text-foreground'
                       : 'bg-primary text-primary-foreground'
                   }`}
                 >
-                  <p className="text-sm">{message.content}</p>
+                  {message.role === 'assistant' ? (
+                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <ReactMarkdown>{message.content}</ReactMarkdown>
+                    </div>
+                  ) : (
+                    <p className="text-sm">{message.content}</p>
+                  )}
                 </div>
                 {message.role === 'user' && (
                   <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center">
@@ -156,7 +217,7 @@ export function AiChat() {
           <Input
             placeholder="Ask about prices, strategies, or simulations..."
             value={input}
-            onChange={(e) => setInput(e.target.value)}
+            onChange={handleInputChange}
             disabled={isLoading}
             className="flex-1"
           />

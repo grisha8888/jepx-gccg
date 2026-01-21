@@ -2,18 +2,24 @@
 
 import { signIn, useSession } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function Home() {
   const { data: session, isPending } = useSession();
   const router = useRouter();
+  const [mounted, setMounted] = useState(false);
+
+  // Ensure consistent rendering between server and client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     // Redirect authenticated users to dashboard
-    if (session?.user) {
+    if (mounted && session?.user) {
       router.push('/dashboard');
     }
-  }, [session, router]);
+  }, [session, router, mounted]);
 
   const handleGoogleSignIn = async () => {
     try {
@@ -26,16 +32,9 @@ export default function Home() {
     }
   };
 
-  if (isPending) {
-    return (
-      <main className="flex min-h-screen flex-col items-center justify-center p-24">
-        <div className="text-center space-y-6">
-          <h1 className="text-4xl font-bold">JEPX Shadow Trading</h1>
-          <p className="text-muted-foreground">Loading...</p>
-        </div>
-      </main>
-    );
-  }
+  // Show loading state only after mount to avoid hydration mismatch
+  // Server and client both render the full content initially
+  const isLoading = mounted && isPending;
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24">
@@ -48,9 +47,10 @@ export default function Home() {
         <div className="mt-8">
           <button
             onClick={handleGoogleSignIn}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
+            disabled={isLoading}
+            className="inline-flex items-center justify-center rounded-md bg-primary px-8 py-3 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 disabled:opacity-50"
           >
-            Sign in with Google
+            {isLoading ? 'Loading...' : 'Sign in with Google'}
           </button>
         </div>
       </div>

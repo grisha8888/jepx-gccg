@@ -3148,3 +3148,85 @@ Session inactivity tracking was already implemented in the codebase with:
 - Feature #134 marked as passing
 - 43/135 features passing (31.9%)
 
+
+## Session - 2026-01-22 10:03 - Testing Agent (Regression Test)
+
+[Testing] Feature #13 (Market Data Demand link navigates correctly) verified - still passing
+
+### Verification Results
+- Step 1: Log in as user - PASSED (dev mode bypass)
+- Step 2: Click Market Data in sidebar - PASSED (submenu expanded showing Prices, Demand, Weather)
+- Step 3: Click Demand link - PASSED
+- Step 4: Verify URL is /dashboard/demand - PASSED (URL: http://localhost:3001/dashboard/demand?dev=true)
+- Step 5: Verify demand page content loads - PASSED (page title 'Regional Demand', filters, charts, data table all visible)
+
+### Notes
+- Initial false alarm caused by corrupted webpack build and Fast Refresh issues
+- After clean server restart on port 3001, feature works perfectly
+- Market Data submenu renders correctly with all three child links (Prices, Demand, Weather)
+- Navigation to Demand page successful with all content loading
+- No console errors
+- Demand link shows active/selected state in sidebar
+
+### Screenshot
+- .playwright-mcp/feature-13-verified-demand-page.png - Demand page loaded successfully
+
+### No regression detected - feature continues to work correctly
+- Current project status: 43/135 features passing (31.9%)
+
+
+## Session - 2026-01-22 10:05 (Feature #13 - Single Feature Agent)
+
+### Feature #13: Market Data Demand link navigates correctly - VERIFIED & COMPLETED
+
+#### Summary
+Feature #13 was previously implemented but was incorrectly marked as in-progress in the database. This session verified the feature is fully functional and marked it as passing.
+
+#### Implementation Details (Already Existed)
+- Demand page fully implemented at /app/dashboard/demand/page.tsx
+- Complete demand data visualization with:
+  - Regional demand view for all 9 EPCO regions
+  - Hourly demand charts with multi-region comparison
+  - Date range filtering (default: last 30 days)
+  - Price correlation toggle
+  - Statistics cards (Peak/Avg/Min Demand, Peak Hour)
+  - Average daily profile chart
+  - Demand data table
+  - Export to CSV functionality
+
+#### Verification Steps (All Passed)
+1. Step 1: Log in as user - PASSED (dev mode bypass)
+2. Step 2: Click Market Data in sidebar - PASSED (submenu visible)
+3. Step 3: Click Demand link - PASSED (navigated to /dashboard/demand)
+4. Step 4: Verify URL is /dashboard/demand - PASSED
+5. Step 5: Verify demand page content loads - PASSED
+
+#### All Feature Requirements Verified
+✅ "Regional Demand" heading visible
+✅ Description "View and compare regional electricity demand across EPCO areas" visible
+✅ Filters section with date range and region selection loads
+✅ All 9 EPCO regions displayed as selectable buttons
+✅ Kyushu selected by default (highlighted)
+✅ Hourly Demand chart section visible
+✅ Stats cards visible (Peak/Avg/Min Demand, Peak Hour)
+✅ Average Daily Profile section visible
+✅ Demand Data table visible
+✅ Demand link highlighted in sidebar (active state)
+✅ Export to CSV button visible
+
+#### Screenshot
+- .playwright-mcp/feature-13-demand-page-verified.png
+
+#### Technical Notes
+- No code changes required - feature was already fully implemented
+- Database state corrected: marked as passing instead of in-progress
+- All UI elements render correctly
+- No console errors
+
+#### Current Status
+- Feature #13: PASSED
+- Total Progress: 44/135 features passing (32.6%)
+- Commit: [pending]
+
+---
+

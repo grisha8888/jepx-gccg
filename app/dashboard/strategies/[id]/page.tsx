@@ -78,9 +78,28 @@ interface FormErrors {
 export default function StrategyDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const { toast } = useToast();
   const [strategy, setStrategy] = React.useState<Strategy | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [isEditing, setIsEditing] = React.useState(false);
+  const [isSaving, setIsSaving] = React.useState(false);
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [formData, setFormData] = React.useState<FormData>({
+    name: '',
+    description: '',
+    strategyType: '',
+    minSpreadThreshold: '',
+    chargeStartPeriod: '',
+    chargeEndPeriod: '',
+    dischargeStartPeriod: '',
+    dischargeEndPeriod: '',
+    maxCyclesPerDay: '',
+  });
+  const [errors, setErrors] = React.useState<FormErrors>({});
+
+  // Check if we're in dev mode
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
 
   React.useEffect(() => {
     async function fetchStrategy() {

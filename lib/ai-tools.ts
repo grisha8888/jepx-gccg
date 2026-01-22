@@ -941,3 +941,223 @@ export function formatSimulationResultsForAI(
 
   return lines.join('\n');
 }
+
+/**
+ * Generate AI-powered explanation for a simulation
+ *
+ * This function creates a comprehensive analysis of simulation results
+ * including insights on performance, strategy effectiveness, and recommendations.
+ */
+export async function generateSimulationExplanation(
+  simulationId: number,
+  userId: string
+): Promise<{ success: boolean; explanation?: string; error?: string }> {
+  try {
+    // Fetch simulation data
+    const [simulation] = await db
+      .select({
+        id: simulations.id,
+        name: simulations.name,
+        status: simulations.status,
+        startDate: simulations.startDate,
+        endDate: simulations.endDate,
+        totalRevenue: simulations.totalRevenue,
+        totalCost: simulations.totalCost,
+        netPnl: simulations.netPnl,
+        totalCycles: simulations.totalCycles,
+        avgDailyPnl: simulations.avgDailyPnl,
+        resultSummary: simulations.resultSummary,
+        batteryAssetId: simulations.batteryAssetId,
+        strategyId: simulations.strategyId,
+      })
+      .from(simulations)
+      .where(and(eq(simulations.id, simulationId), eq(simulations.userId, userId)))
+      .limit(1);
+
+    if (!simulation) {
+      return { success: false, error: 'Simulation not found' };
+    }
+
+    if (simulation.status !== 'completed') {
+      return { success: false, error: 'Simulation must be completed to generate explanation' };
+    }
+
+    // Fetch asset details
+    const [asset] = await db
+      .select({
+        name: batteryAssets.name,
+        epcoRegion: batteryAssets.epcoRegion,
+        powerCapacityMw: batteryAssets.powerCapacityMw,
+        energyCapacityMwh: batteryAssets.energyCapacityMwh,
+        durationHours: batteryAssets.durationHours,
+        roundTripEfficiency: batteryAssets.roundTripEfficiency,
+        minSoc: batteryAssets.minSoc,
+        maxSoc: batteryAssets.maxSoc,
+      })
+      .from(batteryAssets)
+      .where(eq(batteryAssets.id, simulation.batteryAssetId))
+      .limit(1);
+
+    if (!asset) {
+      return { success: false, error: 'Battery asset not found' };
+    }
+
+    // Fetch strategy details
+    const [strategy] = await db
+      .select({
+        name: strategies.name,
+        description: strategies.description,
+        strategyType: strategies.strategyType,
+        minSpreadThreshold: strategies.minSpreadThreshold,
+        chargeStartPeriod: strategies.chargeStartPeriod,
+        chargeEndPeriod: strategies.chargeEndPeriod,
+        dischargeStartPeriod: strategies.dischargeStartPeriod,
+        dischargeEndPeriod: strategies.dischargeEndPeriod,
+        maxCyclesPerDay: strategies.maxCyclesPerDay,
+      })
+      .from(strategies)
+      .where(eq(strategies.id, simulation.strategyId))
+      .limit(1);
+
+    if (!strategy) {
+      return { success: false, error: 'Strategy not found' };
+    }
+
+    // Fetch daily results
+    const dailyResults = await db
+      .select()
+      .from(simulationDailyResults)
+      .where(eq(simulationDailyResults.simulationId, simulationId))
+      .orderBy(asc(simulationDailyResults.date));
+
+    // Parse numeric values
+    const netPnl = parseFloat(simulation.netPnl?.toString() || '0');
+    const totalRevenue = parseFloat(simulation.totalRevenue?.toString() || '0');
+    const totalCost = parseFloat(simulation.totalCost?.toString() || '0');
+    const avgDailyPnl = parseFloat(simulation.avgDailyPnl?.toString() || '0');
+    const totalCycles = parseFloat(simulation.totalCycles?.toString() || '0');
+
+    // Calculate additional metrics
+    const profitableDays = dailyResults.filter((d) => parseFloat(d.netPnl?.toString() || '0') > 0).length;
+    const lossDays = dailyResults.filter((d) => parseFloat(d.netPnl?.toString() || '0') < 0).length;
+    const avgSpread =
+      dailyResults.length > 0
+        ? dailyResults.reduce((sum, d) => sum + parseFloat(d.peakSpread?.toString() || '0'), 0) /
+          dailyResults.length
+        : 0;
+
+    // Find best and worst days
+    const bestDay = dailyResults.reduce((best, day) => {
+      const pnl = parseFloat(day.netPnl?.toString() || '0');
+      const bestPnl = parseFloat(best.netPnl?.toString() || '0');
+      return pnl > bestPnl ? day : best;
+    }, dailyResults[0]);
+
+    const worstDay = dailyResults.reduce((worst, day) => {
+      const pnl = parseFloat(day.netPnl?.toString() || '0');
+      const worstPnl = parseFloat(worst.netPnl?.toString() || '0');
+      return pnl < worstPnl ? day : worst;
+    }, dailyResults[0]);
+
+    // Build context for AI
+    const context = {
+      simulation: {
+        name: simulation.name,
+        startDate: simulation.startDate,
+        endDate: simulation.endDate,
+        daysSimulated: dailyResults.length,
+        netPnl,
+        totalRevenue,
+        totalCost,
+        avgDailyPnl,
+        totalCycles,
+        profitableDays,
+        lossDays,
+        avgSpread,
+      },
+      asset: {
+        name: asset.name,
+        region: asset.epcoRegion,
+        powerCapacityMw: parseFloat(asset.powerCapacityMw?.toString() || '0'),
+        energyCapacityMwh: parseFloat(asset.energyCapacityMwh?.toString() || '0'),
+        durationHours: parseFloat(asset.durationHours?.toString() || '0'),
+        efficiency: parseFloat(asset.roundTripEfficiency?.toString() || '0'),
+        socRange: `${(parseFloat(asset.minSoc?.toString() || '0') * 100).toFixed(0)}% - ${(parseFloat(asset.maxSoc?.toString() || '0') * 100).toFixed(0)}%`,
+      },
+      strategy: {
+        name: strategy.name,
+        type: strategy.strategyType,
+        minSpreadThreshold: parseFloat(strategy.minSpreadThreshold?.toString() || '0'),
+        chargeWindow: `Periods ${strategy.chargeStartPeriod}-${strategy.chargeEndPeriod}`,
+        dischargeWindow: `Periods ${strategy.dischargeStartPeriod}-${strategy.dischargeEndPeriod}`,
+        maxCyclesPerDay: strategy.maxCyclesPerDay,
+      },
+      bestDay: bestDay
+        ? {
+            date: bestDay.date,
+            pnl: parseFloat(bestDay.netPnl?.toString() || '0'),
+            spread: parseFloat(bestDay.peakSpread?.toString() || '0'),
+            cycles: parseFloat(bestDay.cyclesUsed?.toString() || '0'),
+          }
+        : null,
+      worstDay: worstDay
+        ? {
+            date: worstDay.date,
+            pnl: parseFloat(worstDay.netPnl?.toString() || '0'),
+            spread: parseFloat(worstDay.peakSpread?.toString() || '0'),
+            cycles: parseFloat(worstDay.cyclesUsed?.toString() || '0'),
+          }
+        : null,
+    };
+
+    // Import OpenAI for generating explanation
+    const { openrouter } = await import('@/lib/ai');
+
+    // Create prompt for AI
+    const prompt = `Analyze this JEPX BESS arbitrage simulation and provide a comprehensive explanation:
+
+## Simulation Context
+${JSON.stringify(context, null, 2)}
+
+## Instructions
+Provide a clear, insightful analysis that covers:
+
+1. **Overall Performance**: Summary of profitability and key metrics
+2. **Strategy Effectiveness**: How well the strategy performed based on the configuration
+3. **Asset Utilization**: Battery usage patterns and cycle efficiency
+4. **Key Insights**: What drove profitability or losses (price spreads, efficiency, etc.)
+5. **Recommendations**: Specific suggestions to improve performance
+
+Format the response with markdown, using headings, bullet points, and emphasis for readability.
+Be specific with numbers and provide actionable insights.
+Keep the analysis concise but comprehensive (aim for 300-500 words).`;
+
+    // Generate explanation using AI
+    const response = await openrouter.chat.completions.create({
+      model: process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet',
+      messages: [
+        {
+          role: 'system',
+          content:
+            'You are an expert energy trading analyst specializing in JEPX (Japan Electric Power Exchange) battery arbitrage. Provide clear, data-driven insights with specific numbers and actionable recommendations.',
+        },
+        {
+          role: 'user',
+          content: prompt,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 1500,
+    });
+
+    const explanation = response.choices[0]?.message?.content || 'Unable to generate explanation';
+
+    return { success: true, explanation };
+  } catch (error) {
+    console.error('Error generating simulation explanation:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error occurred',
+    };
+  }
+}

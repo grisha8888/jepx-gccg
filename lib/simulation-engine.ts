@@ -2,6 +2,7 @@ import { db } from '@/lib/db';
 import { spotPrices, simulations, simulationDailyResults, batteryAssets, strategies } from '@/lib/db/schema';
 import { eq, and, between, asc } from 'drizzle-orm';
 import type { BatteryAsset, Strategy, Simulation } from '@/lib/db/schema';
+import { generateSimulationExplanation } from '@/lib/ai-tools';
 
 // Map EPCO region names to column names in spot_prices table
 const regionToPriceColumn: Record<string, keyof typeof spotPrices.$inferSelect> = {
@@ -374,6 +375,21 @@ export async function executeAndSaveSimulation(simulationId: number): Promise<Si
       })
       .where(eq(simulations.id, simulationId))
       .returning();
+
+    // Generate AI explanation (fire and forget - don't block completion)
+    generateSimulationExplanation(simulationId, simulation.userId)
+      .then(({ success, explanation }) => {
+        if (success && explanation) {
+          // Update simulation with AI explanation
+          db.update(simulations)
+            .set({ aiExplanation: explanation })
+            .where(eq(simulations.id, simulationId))
+            .catch((err) => console.error('Failed to save AI explanation:', err));
+        } else {
+          console.warn('Failed to generate AI explanation for simulation', simulationId);
+        }
+      })
+      .catch((err) => console.error('Error generating AI explanation:', err));
 
     return updatedSimulation;
   } catch (error) {

@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Switch } from '@/components/ui/switch';
 import { BatteryAsset } from '@/lib/db/schema';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -29,6 +30,7 @@ export default function AssetDetailPage() {
   const [error, setError] = React.useState<string | null>(null);
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
+  const [isTogglingActive, setIsTogglingActive] = React.useState(false);
 
   const assetId = params?.id as string;
 
@@ -202,6 +204,45 @@ export default function AssetDetailPage() {
     }
   };
 
+  const handleToggleActive = async () => {
+    if (!asset) return;
+
+    setIsTogglingActive(true);
+    const newActiveState = !asset.isActive;
+
+    try {
+      const response = await fetch(`/api/assets/${assetId}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(isDevMode ? { 'x-dev-mode': 'true' } : {}),
+        },
+        body: JSON.stringify({ isActive: newActiveState }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to update asset status');
+      }
+
+      const data = await response.json();
+      setAsset(data.asset);
+
+      toast({
+        title: 'Asset updated',
+        description: `"${asset.name}" is now ${newActiveState ? 'active' : 'inactive'}.`,
+      });
+    } catch (err) {
+      toast({
+        title: 'Update failed',
+        description: err instanceof Error ? err.message : 'An error occurred while updating the asset',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsTogglingActive(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -237,6 +278,16 @@ export default function AssetDetailPage() {
               >
                 {asset.isActive ? 'Active' : 'Inactive'}
               </span>
+              <div className="flex items-center gap-2 ml-2">
+                <span className="text-sm text-muted-foreground">
+                  {asset.isActive ? 'Active' : 'Inactive'}
+                </span>
+                <Switch
+                  checked={asset.isActive}
+                  onCheckedChange={handleToggleActive}
+                  disabled={isTogglingActive}
+                />
+              </div>
             </div>
             <p className="text-muted-foreground">{regionLabel} Region</p>
           </div>

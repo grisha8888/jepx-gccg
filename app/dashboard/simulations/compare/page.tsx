@@ -368,15 +368,17 @@ export default function CompareSimulationsPage() {
           <CardContent>
             <ResponsiveContainer width="100%" height={350}>
               <BarChart data={comparisonData}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis
                   dataKey="date"
                   angle={-45}
                   textAnchor="end"
                   height={80}
                   interval="preserveStartEnd"
+                  className="text-muted-foreground"
+                  stroke="hsl(var(--muted-foreground))"
                 />
-                <YAxis />
+                <YAxis className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
                 <Tooltip />
                 <Legend />
                 <Bar dataKey="sim1Pnl" name={sim1.name} fill="hsl(var(--primary))" opacity={0.8} />
@@ -399,15 +401,17 @@ export default function CompareSimulationsPage() {
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={comparisonData}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis
                   dataKey="date"
                   angle={-45}
                   textAnchor="end"
                   height={80}
                   interval="preserveStartEnd"
+                  className="text-muted-foreground"
+                  stroke="hsl(var(--muted-foreground))"
                 />
-                <YAxis />
+                <YAxis className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
                 <Tooltip />
                 <Legend />
                 <Bar

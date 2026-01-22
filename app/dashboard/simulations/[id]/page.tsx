@@ -562,16 +562,18 @@ export default function SimulationDetailPage() {
           <CardContent>
             <ResponsiveContainer width="100%" height={300}>
               <ComposedChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" />
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                 <XAxis
                   dataKey="date"
                   angle={-45}
                   textAnchor="end"
                   height={80}
                   interval="preserveStartEnd"
+                  className="text-muted-foreground"
+                  stroke="hsl(var(--muted-foreground))"
                 />
-                <YAxis yAxisId="left" />
-                <YAxis yAxisId="right" orientation="right" />
+                <YAxis yAxisId="left" className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
+                <YAxis yAxisId="right" orientation="right" className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
                 <Tooltip />
                 <Legend />
                 <Bar yAxisId="left" dataKey="netPnl" name="Daily P&L" fill="hsl(var(--primary))" opacity={0.6} />

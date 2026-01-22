@@ -290,7 +290,7 @@ export async function POST(req: Request) {
     // If API key is configured, use OpenRouter
     const { streamText } = await import('ai');
     const { openrouter, DEFAULT_MODEL, SYSTEM_PROMPT } = await import('@/lib/ai');
-    const { getSpotPrices, formatPriceDataForAI, findSimilarDays, formatSimilarDaysForAI, calculateArbitrage, formatArbitrageForAI } = await import('@/lib/ai-tools');
+    const { getSpotPrices, formatPriceDataForAI, findSimilarDays, formatSimilarDaysForAI, calculateArbitrage, formatArbitrageForAI, getSimulationResults, formatSimulationResultsForAI } = await import('@/lib/ai-tools');
     const { z } = await import('zod');
 
     // Build context-aware system prompt
@@ -359,6 +359,22 @@ export async function POST(req: Request) {
               return formatArbitrageForAI(result.opportunity);
             }
             return result.error || 'Failed to calculate arbitrage opportunity';
+          },
+        },
+        get_simulation_results: {
+          description: 'Get simulation results and backtest performance data. Use this when users ask about their simulations, backtest results, P&L performance, or want to analyze specific simulation outcomes.',
+          parameters: z.object({
+            simulationId: z.number().optional().describe('Specific simulation ID to retrieve. If not provided, returns recent simulations.'),
+            userId: z.string().optional().describe('User ID to filter simulations. Defaults to current user.'),
+            limit: z.number().optional().default(5).describe('Maximum number of simulations to return (default: 5).'),
+          }),
+          execute: async (params: any) => {
+            console.log('Executing get_simulation_results with params:', params);
+            const result = await getSimulationResults(params);
+            if (result.success && result.simulations && result.summary) {
+              return formatSimulationResultsForAI(result.simulations, result.dailyResults || {}, result.summary);
+            }
+            return result.error || 'Failed to retrieve simulation results';
           },
         },
       },

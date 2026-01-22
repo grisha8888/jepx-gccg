@@ -14,6 +14,10 @@ export async function GET(request: NextRequest) {
 
     const userId = user!.id;
 
+    // DEBUG: Log userId for security testing
+    console.log('[SECURITY DEBUG] /api/simulations - userId:', userId);
+    console.log('[SECURITY DEBUG] /api/simulations - headers:', Object.fromEntries(request.headers.entries()));
+
     const searchParams = request.nextUrl.searchParams;
     const limit = parseInt(searchParams.get('limit') || '5', 10);
     const offset = parseInt(searchParams.get('offset') || '0', 10);

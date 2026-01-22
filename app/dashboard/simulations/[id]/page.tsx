@@ -29,7 +29,17 @@ function getStatusBadge(status: string) {
     case 'completed':
       return <Badge className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200">Completed</Badge>;
     case 'running':
-      return <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200">Running</Badge>;
+      return (
+        <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 animate-pulse">
+          <span className="inline-flex items-center gap-1">
+            <svg className="animate-spin h-3 w-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            Running
+          </span>
+        </Badge>
+      );
     case 'pending':
       return <Badge className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">Pending</Badge>;
     case 'failed':
@@ -130,12 +140,23 @@ export default function SimulationDetailPage() {
   const [isRerunning, setIsRerunning] = React.useState(false);
 
   React.useEffect(() => {
+    let intervalId: NodeJS.Timeout | null = null;
+
     async function fetchSimulation() {
       try {
         const response = await fetch(`/api/simulations/${simulationId}`);
         if (response.ok) {
           const data = await response.json();
           setSimulation(data.simulation);
+
+          // If simulation is running, poll for updates every 2 seconds
+          if (data.simulation.status === 'running' && !intervalId) {
+            intervalId = setInterval(fetchSimulation, 2000);
+          } else if (data.simulation.status !== 'running' && intervalId) {
+            // Stop polling when simulation completes or fails
+            clearInterval(intervalId);
+            intervalId = null;
+          }
         } else if (response.status === 401) {
           setError('Please log in to view simulation results');
         } else if (response.status === 404) {
@@ -149,7 +170,15 @@ export default function SimulationDetailPage() {
         setIsLoading(false);
       }
     }
+
     fetchSimulation();
+
+    // Cleanup interval on unmount
+    return () => {
+      if (intervalId) {
+        clearInterval(intervalId);
+      }
+    };
   }, [simulationId]);
 
   const handleDelete = async () => {

@@ -1,5 +1,5 @@
 import { db } from '@/lib/db';
-import { spotPrices } from '@/lib/db/schema';
+import { spotPrices, simulations, simulationDailyResults, batteryAssets, strategies } from '@/lib/db/schema';
 import { desc, asc, sql, and, gte, lte, eq } from 'drizzle-orm';
 
 /**
@@ -682,6 +682,262 @@ export function formatArbitrageForAI(opp: ArbitrageOpportunity): string {
   lines.push(`2. **Discharge** during period ${opp.bestDischargePeriod} (${opp.bestDischargeTime}) at ¥${opp.maxPrice.toFixed(2)}/kWh`);
   lines.push('');
   lines.push('*Note: Actual profits may vary based on battery efficiency, degradation costs, and market conditions.*');
+
+  return lines.join('\n');
+}
+
+/**
+ * AI Tool: Get Simulation Results
+ *
+ * This tool allows the AI to retrieve and analyze simulation results
+ * to answer user questions about backtest performance.
+ */
+
+export interface GetSimulationResultsParams {
+  simulationId?: number; // Specific simulation ID
+  userId?: string; // User ID to filter simulations
+  limit?: number; // Maximum number of simulations to return
+}
+
+export interface SimulationResultData {
+  id: number;
+  name: string;
+  status: string;
+  startDate: string;
+  endDate: string;
+  totalRevenue?: number;
+  totalCost?: number;
+  netPnl?: number;
+  totalCycles?: number;
+  avgDailyPnl?: number;
+  batteryAssetName?: string;
+  strategyName?: string;
+  completedAt?: string;
+}
+
+export interface SimulationDailyData {
+  date: string;
+  chargeRevenue?: number;
+  dischargeRevenue?: number;
+  degradationCost?: number;
+  netPnl?: number;
+  cyclesUsed?: number;
+  avgChargePrice?: number;
+  avgDischargePrice?: number;
+  peakSpread?: number;
+}
+
+/**
+ * Get simulation results from the database
+ */
+export async function getSimulationResults(params: GetSimulationResultsParams = {}): Promise<{
+  success: boolean;
+  simulations?: SimulationResultData[];
+  dailyResults?: Record<number, SimulationDailyData[]>;
+  error?: string;
+  summary?: {
+    count: number;
+    totalRevenue?: number;
+    totalCost?: number;
+    totalNetPnl?: number;
+    avgNetPnl?: number;
+  };
+}> {
+  try {
+    const {
+      simulationId,
+      userId = 'dev-test-user-001', // Default to dev user
+      limit = 5,
+    } = params;
+
+    console.log('getSimulationResults called with:', { simulationId, userId, limit });
+
+    // Build query conditions
+    const conditions = [eq(simulations.userId, userId)];
+
+    if (simulationId) {
+      conditions.push(eq(simulations.id, simulationId));
+    }
+
+    const whereClause = and(...conditions);
+
+    // Query simulations with related asset and strategy names
+    const results = await db
+      .select({
+        id: simulations.id,
+        name: simulations.name,
+        status: simulations.status,
+        startDate: simulations.startDate,
+        endDate: simulations.endDate,
+        totalRevenue: simulations.totalRevenue,
+        totalCost: simulations.totalCost,
+        netPnl: simulations.netPnl,
+        totalCycles: simulations.totalCycles,
+        avgDailyPnl: simulations.avgDailyPnl,
+        completedAt: simulations.completedAt,
+        batteryAssetName: batteryAssets.name,
+        strategyName: strategies.name,
+      })
+      .from(simulations)
+      .leftJoin(batteryAssets, eq(simulations.batteryAssetId, batteryAssets.id))
+      .leftJoin(strategies, eq(simulations.strategyId, strategies.id))
+      .where(whereClause)
+      .orderBy(desc(simulations.createdAt))
+      .limit(simulationId ? 1 : limit);
+
+    if (results.length === 0) {
+      return {
+        success: true,
+        simulations: [],
+        dailyResults: {},
+        error: simulationId
+          ? `No simulation found with ID ${simulationId}`
+          : 'No simulations found for this user',
+      };
+    }
+
+    // Format simulation data - convert decimal strings to numbers
+    const formattedSims: SimulationResultData[] = results.map((r) => ({
+      id: r.id,
+      name: r.name,
+      status: r.status,
+      startDate: r.startDate,
+      endDate: r.endDate,
+      totalRevenue: r.totalRevenue !== null ? Number(r.totalRevenue) : undefined,
+      totalCost: r.totalCost !== null ? Number(r.totalCost) : undefined,
+      netPnl: r.netPnl !== null ? Number(r.netPnl) : undefined,
+      totalCycles: r.totalCycles !== null ? Number(r.totalCycles) : undefined,
+      avgDailyPnl: r.avgDailyPnl !== null ? Number(r.avgDailyPnl) : undefined,
+      completedAt: r.completedAt ? r.completedAt.toISOString() : undefined,
+      batteryAssetName: r.batteryAssetName || undefined,
+      strategyName: r.strategyName || undefined,
+    }));
+
+    // Get daily results for all simulations
+    const simIds = formattedSims.map((s) => s.id);
+    const dailyData = await db
+      .select()
+      .from(simulationDailyResults)
+      .where(sql`simulation_id = ANY(${simIds})`)
+      .orderBy(desc(simulationDailyResults.date));
+
+    // Format daily results - convert decimal strings to numbers
+    const dailyResultsMap: Record<number, SimulationDailyData[]> = {};
+    dailyData.forEach((d) => {
+      if (!dailyResultsMap[d.simulationId]) {
+        dailyResultsMap[d.simulationId] = [];
+      }
+      dailyResultsMap[d.simulationId].push({
+        date: d.date,
+        chargeRevenue: d.chargeRevenue !== null ? Number(d.chargeRevenue) : undefined,
+        dischargeRevenue: d.dischargeRevenue !== null ? Number(d.dischargeRevenue) : undefined,
+        degradationCost: d.degradationCost !== null ? Number(d.degradationCost) : undefined,
+        netPnl: d.netPnl !== null ? Number(d.netPnl) : undefined,
+        cyclesUsed: d.cyclesUsed !== null ? Number(d.cyclesUsed) : undefined,
+        avgChargePrice: d.avgChargePrice !== null ? Number(d.avgChargePrice) : undefined,
+        avgDischargePrice: d.avgDischargePrice !== null ? Number(d.avgDischargePrice) : undefined,
+        peakSpread: d.peakSpread !== null ? Number(d.peakSpread) : undefined,
+      });
+    });
+
+    // Calculate summary statistics
+    const completedSims = formattedSims.filter((s) => s.status === 'completed' && s.netPnl !== undefined);
+    const summary = {
+      count: formattedSims.length,
+      totalRevenue: completedSims.reduce((sum, s) => sum + (s.totalRevenue || 0), 0),
+      totalCost: completedSims.reduce((sum, s) => sum + (s.totalCost || 0), 0),
+      totalNetPnl: completedSims.reduce((sum, s) => sum + (s.netPnl || 0), 0),
+      avgNetPnl:
+        completedSims.length > 0
+          ? completedSims.reduce((sum, s) => sum + (s.netPnl || 0), 0) / completedSims.length
+          : undefined,
+    };
+
+    return {
+      success: true,
+      simulations: formattedSims,
+      dailyResults: dailyResultsMap,
+      summary,
+    };
+  } catch (error) {
+    console.error('Error in getSimulationResults:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error occurred',
+    };
+  }
+}
+
+/**
+ * Helper function to format simulation results for natural language responses
+ */
+export function formatSimulationResultsForAI(
+  simulations: SimulationResultData[],
+  dailyResults: Record<number, SimulationDailyData[]>,
+  summary: any
+): string {
+  if (simulations.length === 0) {
+    return 'No simulation results found.';
+  }
+
+  const lines: string[] = [];
+
+  // Summary line
+  lines.push(`**Simulation Results Summary**:`);
+  lines.push(`- **Total Simulations**: ${summary.count}`);
+  if (summary.totalNetPnl !== undefined) {
+    lines.push(`- **Total P&L**: ¥${summary.totalNetPnl.toFixed(2).toLocaleString()}`);
+    lines.push(`- **Average P&L per Simulation**: ¥${summary.avgNetPnl.toFixed(2).toLocaleString()}`);
+  }
+
+  // Individual simulation details
+  lines.push(`\n**Simulation Details** (showing ${simulations.length} simulation${simulations.length > 1 ? 's' : ''}):`);
+
+  simulations.forEach((sim, i) => {
+    lines.push(`\n${i + 1}. **${sim.name}** (ID: ${sim.id})`);
+    lines.push(`   - Status: ${sim.status}`);
+    lines.push(`   - Period: ${sim.startDate} to ${sim.endDate}`);
+    if (sim.batteryAssetName) {
+      lines.push(`   - Battery Asset: ${sim.batteryAssetName}`);
+    }
+    if (sim.strategyName) {
+      lines.push(`   - Strategy: ${sim.strategyName}`);
+    }
+    if (sim.netPnl !== undefined) {
+      const pnl = sim.netPnl;
+      const prefix = pnl >= 0 ? '+' : '';
+      lines.push(`   - Net P&L: ${prefix}¥${pnl.toFixed(2).toLocaleString()}`);
+    }
+    if (sim.totalRevenue !== undefined) {
+      lines.push(`   - Total Revenue: ¥${sim.totalRevenue.toFixed(2).toLocaleString()}`);
+    }
+    if (sim.totalCost !== undefined) {
+      lines.push(`   - Total Cost: ¥${sim.totalCost.toFixed(2).toLocaleString()}`);
+    }
+    if (sim.totalCycles !== undefined) {
+      lines.push(`   - Total Cycles: ${sim.totalCycles.toFixed(1)}`);
+    }
+    if (sim.avgDailyPnl !== undefined) {
+      lines.push(`   - Avg Daily P&L: ¥${sim.avgDailyPnl.toFixed(2).toLocaleString()}`);
+    }
+
+    // Show recent daily results if available
+    const simDailyResults = dailyResults[sim.id];
+    if (simDailyResults && simDailyResults.length > 0) {
+      const recentDays = simDailyResults.slice(0, 3);
+      lines.push(`   - Recent Daily Performance (last 3 days):`);
+      recentDays.forEach((day) => {
+        const pnl = day.netPnl !== undefined ? day.netPnl : 0;
+        const prefix = pnl >= 0 ? '+' : '';
+        lines.push(
+          `     • ${day.date}: ${prefix}¥${pnl.toFixed(2)} ` +
+            `(Revenue: ¥${(day.dischargeRevenue || 0).toFixed(2)}, ` +
+            `Cost: ¥${((day.chargeRevenue || 0) + (day.degradationCost || 0)).toFixed(2)}, ` +
+            `Cycles: ${day.cyclesUsed || 0})`
+        );
+      });
+    }
+  });
 
   return lines.join('\n');
 }

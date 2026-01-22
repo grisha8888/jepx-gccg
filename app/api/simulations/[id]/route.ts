@@ -20,6 +20,10 @@ export async function GET(
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format'); // Check if CSV export is requested
 
+    // DEBUG: Log userId for security testing
+    console.log('[SECURITY DEBUG] /api/simulations/[id] - userId:', userId, 'simulationId:', simulationId);
+    console.log('[SECURITY DEBUG] /api/simulations/[id] - headers:', Object.fromEntries(request.headers.entries()));
+
     if (isNaN(simulationId)) {
       return NextResponse.json(
         { error: 'Invalid simulation ID' },

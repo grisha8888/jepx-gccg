@@ -15706,3 +15706,156 @@ Test Results:
 
 Feature #100 Status: PASSED ✅
 
+
+=== FEATURE #107 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22
+Feature: #107 - Data tables scroll horizontally on mobile
+Status: PASSED ✅
+
+Summary:
+Feature #107 verifies that data tables have horizontal scroll capability on mobile
+devices (viewport width 375px), allowing users to access all columns when tables
+are wider than the screen.
+
+Verification Steps Completed:
+✅ Step 1: Set viewport to 375px width (mobile)
+   - Resized browser to 375x667px
+   - Page adapted to mobile layout
+   
+✅ Step 2: Navigate to price data table
+   - Loaded http://localhost:3000/dashboard/prices?dev=true
+   - Table displayed with 5 columns: Date, Avg Price, Min, Max, Volume
+   - Table contains 31 rows of price data
+   
+✅ Step 3: Verify table is within scrollable container
+   - Found container div with className="overflow-x-auto"
+   - Container has overflow-x: auto CSS property
+   - Container width: 277px (visible area)
+   - Table width: 480px (full content)
+   - Scrollable: YES (480 > 277)
+   
+✅ Step 4: Verify can scroll horizontally
+   - Scrolled to position 200px (middle)
+   - Max scroll available: 203px
+   - Scrolled to end position (203px)
+   - Scrolled back to start (0px)
+   - All scroll positions working correctly
+   
+✅ Step 5: Verify all columns accessible
+   - First column (Date) visible at scroll position 0
+   - Last column (Volume) visible at scroll position 203px
+   - All 5 columns accessible through horizontal scroll
+   - User can see full data set on mobile
+
+Technical Verification:
+- Implementation: app/dashboard/prices/page.tsx:761
+- Container: <div className="overflow-x-auto">
+- CSS: overflow-x: auto enables horizontal scrolling
+- Also found in: simulations, weather, demand, import pages
+- Consistent implementation across all data tables
+
+UI/UX Verification:
+✅ Horizontal scroll works smoothly on mobile
+✅ All table columns remain accessible
+✅ Zero JavaScript console errors
+✅ Table structure maintained on mobile viewport
+✅ Responsive design prevents horizontal page scroll
+✅ Only table container scrolls, not entire page
+
+Test Screenshots:
+- feature-107-desktop-view.png - Desktop width reference
+- feature-107-mobile-initial.png - Mobile view, start position
+- feature-107-mobile-scrolled.png - Mobile view, scrolled to middle
+- feature-107-mobile-end.png - Mobile view, scrolled to end
+- feature-107-mobile-back-to-start.png - Mobile view, back to start
+
+Feature Requirements Met:
+From app_spec.txt Responsive Design features:
+✅ Data tables scroll horizontally on mobile
+  - overflow-x-auto container enables scroll
+  - Table width (480px) > container width (277px) on mobile
+  - All columns accessible through horizontal scroll
+  - Works on 375px viewport width
+
+Status: PASSED ✅
+
+Feature #107 shows NO REGRESSION. The horizontal scroll functionality for data
+tables on mobile devices is fully implemented and working correctly.
+
+Progress Update:
+- Feature tested: #107 - Data tables scroll horizontally on mobile
+- Result: Still passing - no regression found
+- Progress: 132/135 features passing (97.8%)
+
+[Testing] Session complete - Feature #107 verified and still passing
+
+=== FEATURE #7 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22
+Feature: #7 - API endpoints return 401 for unauthenticated requests
+Result: PASSED (No regression detected)
+
+Verification Summary:
+Successfully verified that all protected API endpoints correctly reject 
+unauthenticated requests with 401 Unauthorized responses.
+
+Endpoints Tested:
+- /api/assets - 401 Unauthorized
+- /api/strategies - 401 Unauthorized  
+- /api/simulations - 401 Unauthorized
+- /api/dashboard/stats - 401 Unauthorized
+
+Additional Verification:
+- /api/demand - 200 (public endpoint, correct)
+- /api/weather - 200 (public endpoint, correct)
+
+All protected routes use requireAuth() middleware correctly.
+No regression detected.
+
+Feature #7 Status: PASSED
+[Testing] Session complete - Feature #7 verified and still passing
+
+=== REGRESSION TESTING SESSION SUMMARY ===
+Date: 2026-01-22
+Session Goal: Verify previously-passing features still work correctly
+
+Feature Tested: #107 - Data tables scroll horizontally on mobile
+Result: PASSED ✅ (No regression detected)
+
+Testing Methodology:
+- Browser automation with Playwright
+- Mobile viewport simulation (375x667px)
+- Horizontal scroll verification
+- Code inspection
+- Screenshot documentation
+- Console error checking
+
+Key Findings:
+✅ Feature #107 is working correctly
+✅ Horizontal scroll implemented via overflow-x-auto
+✅ All 5 table columns accessible on mobile
+✅ Smooth scroll behavior (0 to 203px range)
+✅ Zero JavaScript console errors
+✅ Consistent implementation across all data table pages
+
+Technical Implementation:
+- File: app/dashboard/prices/page.tsx:761
+- Container: <div className="overflow-x-auto">
+- Table width: 480px
+- Container width on mobile: 277px
+- Scroll range: 203px
+
+Screenshots Captured:
+1. feature-107-desktop-view.png
+2. feature-107-mobile-initial.png
+3. feature-107-mobile-scrolled.png
+4. feature-107-mobile-end.png
+5. feature-107-mobile-back-to-start.png
+
+Progress Update:
+- Before: 131/135 features passing (97.0%)
+- After: 132/135 features passing (97.8%)
+- Feature #107: VERIFIED PASSING ✅
+
+Conclusion: Feature #107 shows NO REGRESSION. The horizontal scroll 
+functionality for data tables on mobile devices is fully operational.
+

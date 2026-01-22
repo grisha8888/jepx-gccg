@@ -142,11 +142,18 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-8 space-y-6">
+        {/* Login Card */}
+        <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
+          {/* Welcome Text */}
+          <div className="text-center space-y-1">
+            <h2 className="text-2xl font-semibold text-slate-900 dark:text-slate-50">Welcome back</h2>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Sign in to your account to continue</p>
+          </div>
+
           {/* Email/Password Login Form */}
-          <form onSubmit={handleEmailSignIn} className="space-y-4">
+          <form onSubmit={handleEmailSignIn} className="space-y-5">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email" className="text-sm font-medium text-slate-700 dark:text-slate-300">Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -164,12 +171,17 @@ export default function Home() {
                 required
               />
               {emailError && (
-                <p className="text-sm text-destructive">{emailError}</p>
+                <p className="text-sm text-destructive flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  </svg>
+                  {emailError}
+                </p>
               )}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-sm font-medium text-slate-700 dark:text-slate-300">Password</Label>
               <Input
                 id="password"
                 type="password"
@@ -187,59 +199,69 @@ export default function Home() {
                 required
               />
               {passwordError && (
-                <p className="text-sm text-destructive">{passwordError}</p>
+                <p className="text-sm text-destructive flex items-center gap-1">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                  </svg>
+                  {passwordError}
+                </p>
               )}
             </div>
 
             {/* Generic login error message */}
             {loginError && (
-              <div className="rounded-md bg-destructive/15 p-3">
-                <p className="text-sm font-medium text-destructive">{loginError}</p>
+              <div className="rounded-lg bg-destructive/10 border border-destructive/20 p-4">
+                <p className="text-sm font-medium text-destructive flex items-center gap-2">
+                  <svg className="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                  </svg>
+                  {loginError}
+                </p>
               </div>
             )}
 
             <Button
               type="submit"
-              className="w-full"
+              className="w-full h-11 text-base font-medium shadow-sm hover:shadow-md transition-shadow"
               disabled={isLoadingEmail || isLoadingGoogle || isLoading}
             >
-              {isLoadingEmail ? 'Signing in...' : 'Sign In'}
+              {isLoadingEmail ? (
+                <span className="flex items-center gap-2">
+                  <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  Signing in...
+                </span>
+              ) : (
+                'Sign In'
+              )}
             </Button>
           </form>
 
-          {/* Separator - TEMPORARILY DISABLED
-              Hidden while Google OAuth button is disabled.
-          */}
-          <div className="relative hidden">
-            <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">
-                Or continue with
-              </span>
-            </div>
-          </div>
+        </div>
 
-          {/* Google Sign In - TEMPORARILY DISABLED
-              Button hidden to focus UI on email/password login.
-              Functionality preserved for future use.
-          */}
-          <div className="hidden">
-            <Button
-              onClick={handleGoogleSignIn}
-              disabled={isLoadingGoogle || isLoadingEmail || isLoading}
-              variant="outline"
-              className="w-full"
-            >
-              {isLoadingGoogle ? 'Loading...' : 'Sign in with Google'}
-            </Button>
+        {/* Test Account Info */}
+        <div className="mt-6 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
+            <svg className="w-4 h-4 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+            </svg>
+            <span className="text-sm text-slate-700 dark:text-slate-300">
+              Test account: <span className="font-mono font-medium">test@nocodegdn.com</span> / <span className="font-mono font-medium">123123123</span>
+            </span>
           </div>
         </div>
 
-        <p className="text-center text-xs text-muted-foreground">
-          Test account: test@nocodegdn.com / 123123123
-        </p>
+        {/* Footer */}
+        <footer className="mt-8 text-center">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            © 2024 JEPX Shadow Trading. All rights reserved.
+          </p>
+          <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+            GSSG Solar - Proof of Concept
+          </p>
+        </footer>
       </div>
     </main>
   );

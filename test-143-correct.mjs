@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 
 const browser = await chromium.launch({ headless: false });
 const page = await browser.newPage();
-await page.goto('http://localhost:3000');
+await page.goto('http://localhost:3004');
 
 // Try to login with CORRECT password
 await page.fill('#email', 'test@nocodegdn.com');

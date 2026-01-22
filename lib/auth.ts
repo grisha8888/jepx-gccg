@@ -15,8 +15,8 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
-    // For development testing only - allows auto-verification
-    autoSignIn: true,
+    // Password verification now properly enforced
+    // Removed autoSignIn to ensure passwords are actually verified
   },
   socialProviders: {
     google: {
@@ -28,6 +28,9 @@ export const auth = betterAuth({
     expiresIn: 60 * 60 * 24 * 7, // 7 days absolute expiration
     updateAge: 60 * 30, // Update session every 30 minutes of activity
   },
+  trustedOrigins: process.env.NODE_ENV === 'development'
+    ? ['http://localhost:3000', 'http://localhost:3001', 'http://localhost:3002']
+    : [process.env.NEXT_PUBLIC_APP_URL || ''],
 });
 
 export type Session = typeof auth.$Infer.Session;

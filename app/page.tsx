@@ -15,6 +15,8 @@ export default function Home() {
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [passwordError, setPasswordError] = useState('');
   const [isLoadingEmail, setIsLoadingEmail] = useState(false);
   const [isLoadingGoogle, setIsLoadingGoogle] = useState(false);
 
@@ -62,19 +64,43 @@ export default function Home() {
     }
   };
 
+  const validateForm = (): boolean => {
+    let isValid = true;
+
+    // Clear previous errors
+    setEmailError('');
+    setPasswordError('');
+
+    // Validate email
+    if (!email.trim()) {
+      setEmailError('Email is required');
+      isValid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setEmailError('Please enter a valid email address');
+      isValid = false;
+    }
+
+    // Validate password
+    if (!password) {
+      setPasswordError('Password is required');
+      isValid = false;
+    } else if (password.length < 6) {
+      setPasswordError('Password must be at least 6 characters');
+      isValid = false;
+    }
+
+    return isValid;
+  };
+
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsLoadingEmail(true);
 
-    if (!email || !password) {
-      toast({
-        variant: 'destructive',
-        title: 'Validation error',
-        description: 'Please enter both email and password.',
-      });
-      setIsLoadingEmail(false);
+    // Validate form before submission
+    if (!validateForm()) {
       return;
     }
+
+    setIsLoadingEmail(true);
 
     // First try to sign in
     const signInResult = await authClient.signIn.email({
@@ -142,11 +168,19 @@ export default function Home() {
                 type="email"
                 placeholder="test@nocodegdn.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) setEmailError('');
+                }}
+                className={emailError ? 'border-destructive' : ''}
                 disabled={isLoadingEmail || isLoadingGoogle || isLoading}
                 autoComplete="email"
+                aria-invalid={!!emailError}
                 required
               />
+              {emailError && (
+                <p className="text-sm text-destructive">{emailError}</p>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -156,11 +190,19 @@ export default function Home() {
                 type="password"
                 placeholder="Enter your password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (passwordError) setPasswordError('');
+                }}
+                className={passwordError ? 'border-destructive' : ''}
                 disabled={isLoadingEmail || isLoadingGoogle || isLoading}
                 autoComplete="current-password"
+                aria-invalid={!!passwordError}
                 required
               />
+              {passwordError && (
+                <p className="text-sm text-destructive">{passwordError}</p>
+              )}
             </div>
 
             <Button
@@ -195,7 +237,7 @@ export default function Home() {
         </div>
 
         <p className="text-center text-xs text-muted-foreground">
-          Test account: test@nocodegdn.com (any password will work)
+          Test account: test@nocodegdn.com / 123123123
         </p>
       </div>
     </main>

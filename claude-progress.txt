@@ -1,5 +1,47 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-22 09:50 - Feature #41 Verification
+
+### Feature #41: View battery asset detail - PASSED ✅
+
+**Description:** User can view detailed information about an asset
+
+**Verification Steps Completed:**
+1. ✅ Step 1: Create an asset or ensure one exists - Multiple assets already exist (IDs: 4, 5, 6, 7)
+2. ✅ Step 2: Navigate to assets list (/dashboard/assets?dev=true)
+3. ✅ Step 3: Click on "View Details" button for an asset
+4. ✅ Step 4: Verify URL is /dashboard/assets/[id] - Confirmed URL is /dashboard/assets/7?dev=true
+5. ✅ Step 5: Verify all asset specifications are displayed
+
+**Verified UI Elements:**
+- Asset name displayed as h1 heading
+- Active/Inactive status badge (green "Active" badge)
+- Region displayed below name ("Kyushu Region")
+- Back button (arrow icon) to return to assets list
+- Edit button in top-right corner
+
+**Verified Specification Cards:**
+1. **Capacity Card:** Power Capacity (MW), Energy Capacity (MWh), Duration (hours)
+2. **Performance Card:** Round Trip Efficiency (%), Min SOC (%), Max SOC (%)
+3. **Costs Card:** Degradation Cost (¥/MWh)
+4. **Information Card:** Asset ID, Created timestamp, Last Updated timestamp
+
+**Action Footer:**
+- "Use this asset in simulations to test trading strategies" message
+- "Run Simulation" button linking to /dashboard/simulations/new
+
+**Screenshots:**
+- .playwright-mcp/feature-41-asset-detail-view.png
+- .playwright-mcp/feature-41-verified.png
+
+**Console Errors:** None detected
+
+**Status:** Feature marked as passing
+
+### Current Progress: 40/135 features passing (29.6%)
+
+---
+
 ## Session - 2026-01-22 - Feature #103 Implementation
 
 ### Feature #103: Error toast on API failure - PASSED ✅

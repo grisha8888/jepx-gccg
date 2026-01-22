@@ -62,6 +62,7 @@ interface FormData {
   dischargeStartPeriod: string;
   dischargeEndPeriod: string;
   maxCyclesPerDay: string;
+  configJson: string;
 }
 
 interface FormErrors {
@@ -73,6 +74,7 @@ interface FormErrors {
   dischargeStartPeriod?: string;
   dischargeEndPeriod?: string;
   maxCyclesPerDay?: string;
+  configJson?: string;
 }
 
 export default function StrategyDetailPage() {
@@ -95,10 +97,13 @@ export default function StrategyDetailPage() {
     dischargeStartPeriod: '',
     dischargeEndPeriod: '',
     maxCyclesPerDay: '',
+    configJson: '',
   });
+  const [showAdvancedConfig, setShowAdvancedConfig] = React.useState(false);
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
+  const [isTogglingActive, setIsTogglingActive] = React.useState(false);
 
   // Check if we're in dev mode
   const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
@@ -150,6 +155,15 @@ export default function StrategyDetailPage() {
       newErrors.maxCyclesPerDay = 'Must be between 1 and 10';
     }
 
+    // Validate JSON if provided
+    if (formData.configJson.trim()) {
+      try {
+        JSON.parse(formData.configJson);
+      } catch (e) {
+        newErrors.configJson = 'Invalid JSON format';
+      }
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -166,6 +180,7 @@ export default function StrategyDetailPage() {
         dischargeStartPeriod: strategy.dischargeStartPeriod?.toString() || '',
         dischargeEndPeriod: strategy.dischargeEndPeriod?.toString() || '',
         maxCyclesPerDay: strategy.maxCyclesPerDay.toString(),
+        configJson: strategy.configJson ? JSON.stringify(strategy.configJson, null, 2) : '',
       });
       setIsEditing(true);
       setErrors({});
@@ -176,6 +191,7 @@ export default function StrategyDetailPage() {
     setIsEditing(false);
     setErrors({});
     setSubmitError(null);
+    setShowAdvancedConfig(false);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -225,6 +241,15 @@ export default function StrategyDetailPage() {
       }
       if (formData.dischargeEndPeriod) {
         updateData.dischargeEndPeriod = parseInt(formData.dischargeEndPeriod);
+      }
+      if (formData.configJson.trim()) {
+        try {
+          updateData.configJson = JSON.parse(formData.configJson);
+        } catch (e) {
+          // JSON validation already happened in validateForm()
+        }
+      } else {
+        updateData.configJson = null;
       }
 
       const response = await fetch(`/api/strategies/${params.id}`, {
@@ -299,6 +324,41 @@ export default function StrategyDetailPage() {
     }
   };
 
+  const handleToggleActive = async () => {
+    setIsTogglingActive(true);
+    try {
+      const response = await fetch(`/api/strategies/${params.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
+        },
+        body: JSON.stringify({ isActive: !strategy?.isActive }),
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to update strategy status');
+      }
+
+      const result = await response.json();
+      setStrategy(result.strategy);
+      toast({
+        title: 'Status updated',
+        description: `Strategy is now ${result.strategy.isActive ? 'active' : 'inactive'}.`,
+      });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to update strategy status';
+      toast({
+        title: 'Update failed',
+        description: errorMessage,
+        variant: 'destructive',
+      });
+    } finally {
+      setIsTogglingActive(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -363,13 +423,31 @@ export default function StrategyDetailPage() {
         <div className="flex items-center gap-2">
           {!isEditing ? (
             <>
-              <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                strategy.isActive
-                  ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-                  : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-              }`}>
-                {strategy.isActive ? 'Active' : 'Inactive'}
-              </span>
+              <Button
+                onClick={handleToggleActive}
+                variant="outline"
+                size="sm"
+                disabled={isTogglingActive}
+                className={`${
+                  strategy.isActive
+                    ? 'border-green-500 text-green-700 hover:bg-green-50 dark:border-green-600 dark:text-green-400 dark:hover:bg-green-950'
+                    : 'border-gray-400 text-gray-600 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-400 dark:hover:bg-gray-900'
+                }`}
+              >
+                {isTogglingActive ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
+                    Updating...
+                  </>
+                ) : (
+                  <>
+                    <div className={`w-2 h-2 rounded-full mr-2 ${
+                      strategy.isActive ? 'bg-green-500' : 'bg-gray-400'
+                    }`}></div>
+                    {strategy.isActive ? 'Active' : 'Inactive'}
+                  </>
+                )}
+              </Button>
               <Button onClick={handleEditClick} variant="default" size="sm">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
                   <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
@@ -532,6 +610,71 @@ export default function StrategyDetailPage() {
               </CardContent>
             </Card>
           </div>
+
+          {/* Advanced Configuration (JSON Editor) */}
+          <Card>
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>Advanced Configuration</CardTitle>
+                  <CardDescription>Custom strategy parameters (JSON format)</CardDescription>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAdvancedConfig(!showAdvancedConfig)}
+                >
+                  {showAdvancedConfig ? (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                        <polyline points="18 15 12 9 6 15" />
+                      </svg>
+                      Hide
+                    </>
+                  ) : (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                      Show
+                    </>
+                  )}
+                </Button>
+              </div>
+            </CardHeader>
+            {showAdvancedConfig && (
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="configJson">JSON Configuration</Label>
+                  <Textarea
+                    id="configJson"
+                    name="configJson"
+                    value={formData.configJson}
+                    onChange={handleInputChange}
+                    rows={10}
+                    className={`font-mono text-sm ${errors.configJson ? 'border-destructive' : ''}`}
+                    placeholder='{"customParam": "value", "anotherParam": 123}'
+                  />
+                  {errors.configJson && <p className="text-sm text-destructive mt-1">{errors.configJson}</p>}
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Enter custom configuration parameters in JSON format. This allows for advanced strategy customization beyond the standard parameters.
+                  </p>
+                </div>
+                <div className="p-3 bg-muted rounded-md">
+                  <p className="text-sm font-medium mb-1">Example JSON:</p>
+                  <pre className="text-xs font-mono text-muted-foreground">
+{`{
+  "customEfficiencyCurve": [0.95, 0.92, 0.88],
+  "priceForecastWeight": 0.3,
+  "riskTolerance": "medium",
+  "maxPositionSize": 0.8
+}`}
+                  </pre>
+                </div>
+              </CardContent>
+            )}
+          </Card>
         </form>
       )}
 

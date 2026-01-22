@@ -96,13 +96,34 @@ The Assets link in the sidebar continues to work correctly:
 - ✅ All network requests succeed
 - ✅ UI fully functional
 
-**Current Progress:** 81/135 features passing (60.0%)
+**Current Progress:** 86/135 features passing (63.7%)
 
 ---
 
 ## Test Environment
 
 - **Browser:** Playwright (Chromium)
-- **Server:** Development server running on port 3000
+- **Server:** Development server running on port 3002
 - **Authentication:** Dev mode authentication (dev@example.com)
-- **URL Pattern:** http://localhost:3000/dashboard/assets?dev=true
+- **URL Pattern:** http://localhost:3002/dashboard/assets?dev=true
+
+---
+
+## Regression Test Session - 2026-01-22 13:33
+
+**Test Type:** Regression verification of previously passing feature
+**Previous Test:** 2026-01-22 13:06
+**Result:** Feature still working correctly - NO REGRESSION
+
+### Additional Verification
+
+- ✅ Re-verified all original verification steps
+- ✅ Server on port 3002 (changed from 3000)
+- ✅ All assets still displaying correctly
+- ✅ Navigation smooth and error-free
+- ✅ Sidebar active state working
+- ✅ Screenshots captured in test-results/
+
+**Screenshots:**
+- `test-results/feature-15-dashboard-page.png` - Before navigation
+- `test-results/feature-15-assets-page.png` - After navigation

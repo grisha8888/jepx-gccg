@@ -44,10 +44,17 @@ features.slice(0, 50).forEach((f, i) => {
   console.log(`  [${i}] ${f.substring(0, 100)}`);
 });
 
-// Search specifically for number 50
-console.log('\n\n=== Searching for "50" ===');
+// Search specifically for number 50, 52, 53
+console.log('\n\n=== Searching for "52" ===');
 for (const text of readable) {
-  if (text.includes('50') && text.length > 10) {
+  if (text.includes('52') && text.length > 10) {
+    console.log(text);
+  }
+}
+
+console.log('\n\n=== Searching for "53" ===');
+for (const text of readable) {
+  if (text.includes('53') && text.length > 10) {
     console.log(text);
   }
 }

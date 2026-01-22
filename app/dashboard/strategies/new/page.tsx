@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
   SelectContent,
@@ -26,6 +27,7 @@ interface FormData {
   dischargeStartPeriod: string;
   dischargeEndPeriod: string;
   maxCyclesPerDay: string;
+  configJson: string;
 }
 
 interface FormErrors {
@@ -37,6 +39,7 @@ interface FormErrors {
   dischargeStartPeriod?: string;
   dischargeEndPeriod?: string;
   maxCyclesPerDay?: string;
+  configJson?: string;
 }
 
 export default function NewStrategyPage() {
@@ -54,8 +57,10 @@ export default function NewStrategyPage() {
     dischargeStartPeriod: '25',
     dischargeEndPeriod: '36',
     maxCyclesPerDay: '2',
+    configJson: '',
   });
   const [errors, setErrors] = React.useState<FormErrors>({});
+  const [showAdvancedConfig, setShowAdvancedConfig] = React.useState(false);
 
   // Check if we're in dev mode (URL has dev=true)
   const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
@@ -101,6 +106,15 @@ export default function NewStrategyPage() {
       newErrors.maxCyclesPerDay = 'Must be between 1 and 10';
     }
 
+    // Validate JSON if provided
+    if (formData.configJson.trim()) {
+      try {
+        JSON.parse(formData.configJson);
+      } catch (e) {
+        newErrors.configJson = 'Invalid JSON format';
+      }
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -132,23 +146,34 @@ export default function NewStrategyPage() {
     setIsSubmitting(true);
 
     try {
+      const requestBody: any = {
+        name: formData.name.trim(),
+        description: formData.description.trim() || null,
+        strategyType: formData.strategyType,
+        minSpreadThreshold: parseFloat(formData.minSpreadThreshold),
+        chargeStartPeriod: parseInt(formData.chargeStartPeriod),
+        chargeEndPeriod: parseInt(formData.chargeEndPeriod),
+        dischargeStartPeriod: parseInt(formData.dischargeStartPeriod),
+        dischargeEndPeriod: parseInt(formData.dischargeEndPeriod),
+        maxCyclesPerDay: parseInt(formData.maxCyclesPerDay),
+      };
+
+      // Only include configJson if provided
+      if (formData.configJson.trim()) {
+        try {
+          requestBody.configJson = JSON.parse(formData.configJson);
+        } catch (e) {
+          // JSON validation already happened in validateForm()
+        }
+      }
+
       const response = await fetch('/api/strategies', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           ...(isDevMode && { 'x-dev-mode': 'true' }),
         },
-        body: JSON.stringify({
-          name: formData.name.trim(),
-          description: formData.description.trim() || null,
-          strategyType: formData.strategyType,
-          minSpreadThreshold: parseFloat(formData.minSpreadThreshold),
-          chargeStartPeriod: parseInt(formData.chargeStartPeriod),
-          chargeEndPeriod: parseInt(formData.chargeEndPeriod),
-          dischargeStartPeriod: parseInt(formData.dischargeStartPeriod),
-          dischargeEndPeriod: parseInt(formData.dischargeEndPeriod),
-          maxCyclesPerDay: parseInt(formData.maxCyclesPerDay),
-        }),
+        body: JSON.stringify(requestBody),
       });
 
       if (!response.ok) {
@@ -398,6 +423,69 @@ export default function NewStrategyPage() {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* Advanced Configuration (JSON Editor) */}
+            <div className="border-t pt-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-medium">Advanced Configuration</h3>
+                  <p className="text-sm text-muted-foreground">Custom strategy parameters (optional)</p>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setShowAdvancedConfig(!showAdvancedConfig)}
+                >
+                  {showAdvancedConfig ? (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                        <polyline points="18 15 12 9 6 15" />
+                      </svg>
+                      Hide
+                    </>
+                  ) : (
+                    <>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                      Show
+                    </>
+                  )}
+                </Button>
+              </div>
+              {showAdvancedConfig && (
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="configJson">JSON Configuration</Label>
+                    <Textarea
+                      id="configJson"
+                      name="configJson"
+                      value={formData.configJson}
+                      onChange={handleInputChange}
+                      rows={10}
+                      className={`font-mono text-sm ${errors.configJson ? 'border-destructive' : ''}`}
+                      placeholder='{"customParam": "value", "anotherParam": 123}'
+                    />
+                    {errors.configJson && <p className="text-sm text-destructive mt-1">{errors.configJson}</p>}
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter custom configuration parameters in JSON format. This allows for advanced strategy customization beyond the standard parameters.
+                    </p>
+                  </div>
+                  <div className="p-3 bg-muted rounded-md">
+                    <p className="text-sm font-medium mb-1">Example JSON:</p>
+                    <pre className="text-xs font-mono text-muted-foreground">
+{`{
+  "customEfficiencyCurve": [0.95, 0.92, 0.88],
+  "priceForecastWeight": 0.3,
+  "riskTolerance": "medium",
+  "maxPositionSize": 0.8
+}`}
+                    </pre>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Form Actions */}

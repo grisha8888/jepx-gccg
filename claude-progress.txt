@@ -8429,3 +8429,132 @@ File: app/dashboard/strategies/[id]/page.tsx
 
 Current Progress: 85/135 features passing (63.0%)
 
+
+=== FEATURE #7 REGRESSION TEST COMPLETE ===
+
+Date: 2026-01-22
+Feature: #7 - API endpoints return 401 for unauthenticated requests
+Result: PASSED ✅
+
+## Summary
+
+Feature #7 continues to work correctly. All specified protected API endpoints properly reject unauthenticated requests with 401 status codes.
+
+## Test Results
+
+### Step 1 & 2: /api/assets without auth
+✅ VERIFIED - Returns 401 Unauthorized
+Response: {"error":"Unauthorized","message":"Authentication required"}
+
+### Step 3 & 4: /api/strategies without auth
+✅ VERIFIED - Returns 401 Unauthorized
+Response: {"error":"Unauthorized","message":"Authentication required"}
+
+### Step 5 & 6: /api/simulations without auth
+✅ VERIFIED - Returns 401 Unauthorized
+Response: {"error":"Unauthorized","message":"Authentication required"}
+
+## Technical Verification
+
+- ✅ All protected endpoints require authentication
+- ✅ Returns proper 401 status code
+- ✅ Returns clear error message: "Authentication required"
+- ✅ No sensitive data exposed without authentication
+- ✅ Consistent behavior across all protected endpoints
+
+## Screenshots
+
+- test-results/feature-7-api-assets-401.png - Shows 401 response
+- test-results/feature-7-verification-summary.png - Summary documentation
+
+## Additional Findings
+
+During testing, discovered that /api/weather and /api/demand endpoints are NOT protected and return data without authentication. This may be intentional (public data) but should be reviewed for security implications. This is outside the scope of Feature #7.
+
+## Conclusion
+
+**NO REGRESSION DETECTED** ✅
+
+Feature #7 continues to work correctly. All protected API endpoints properly reject unauthenticated requests.
+
+Current Progress: 86/135 features passing (63.7%)
+
+[Testing] Session complete - verified feature #7 (no regression)
+[Testing] Regression test for Feature #15 complete - NO REGRESSION DETECTED
+
+Feature #15: Assets link navigates correctly
+✅ Log in as user (dev mode)
+✅ Click Assets link in sidebar
+✅ Verify URL is /dashboard/assets?dev=true
+✅ Verify assets list page loads with all assets
+✅ Zero console errors
+✅ All verification steps passed
+
+Evidence: feature-15-regression-test-summary.md, screenshots in test-results/
+
+Current Progress: 86/135 features passing (63.7%)
+
+=== REGRESSION TESTING SESSION COMPLETE ===
+Date: 2026-01-22
+Feature Tested: #15 - Assets link navigates correctly
+Result: PASSED ✅ (No regression detected)
+
+## Summary
+
+Successfully verified Feature #15: Assets link navigates correctly
+
+### Test Environment:
+- Server: http://localhost:3002 (Next.js dev server)
+- Browser: Playwright automation
+- Database: PostgreSQL (jepx_shadow_trading)
+
+### Verification Results:
+
+All verification steps completed successfully:
+
+1. ✅ Navigate to dashboard
+   - Dev mode authentication: /dashboard?dev=true
+   - Dashboard page loaded correctly
+
+2. ✅ Click Assets link in sidebar
+   - Clicked Assets navigation link
+   - Navigation triggered smoothly
+   - Zero JavaScript errors
+
+3. ✅ Verify URL change
+   - URL changed to /dashboard/assets?dev=true
+   - Query parameters preserved correctly
+   - Navigation history updated
+
+4. ✅ Verify assets list page
+   - Page title: "Battery Assets"
+   - Page description: "Manage your battery energy storage system configurations"
+   - 15+ assets displayed in grid
+   - Each asset shows: name, status, region, power capacity, energy capacity, efficiency
+   - "Create New Asset" button present
+   - Search functionality available
+   - Assets link marked as active in sidebar
+
+### Technical Verification:
+
+- ✅ Browser console: Zero errors
+- ✅ Network requests: All successful
+- ✅ Page structure: Correct and complete
+- ✅ Navigation: Smooth and proper
+- ✅ UI elements: All functional
+
+### Evidence:
+- Screenshots: test-results/feature-15-*.png (2 screenshots)
+- Summary document: feature-15-regression-test-summary.md
+- Session summary: feature-15-regression-session-summary.md
+- Progress notes updated in claude-progress.txt
+
+### Conclusion:
+
+**NO REGRESSION DETECTED** ✅
+
+Feature #15 continues to work correctly. The Assets link in the sidebar properly navigates to the assets list page with correct URL routing, proper page load, all assets displayed, zero console errors, and smooth user experience.
+
+Current Progress: 86/135 features passing (63.7%)
+
+[Testing] Session complete - verified feature #15 (no regression)

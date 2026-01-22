@@ -202,7 +202,10 @@ export default function Home() {
             </Button>
           </form>
 
-          <div className="relative">
+          {/* Separator - TEMPORARILY DISABLED
+              Hidden while Google OAuth button is disabled.
+          */}
+          <div className="relative hidden">
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t" />
             </div>
@@ -213,15 +216,20 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Google Sign In */}
-          <Button
-            onClick={handleGoogleSignIn}
-            disabled={isLoadingGoogle || isLoadingEmail || isLoading}
-            variant="outline"
-            className="w-full"
-          >
-            {isLoadingGoogle ? 'Loading...' : 'Sign in with Google'}
-          </Button>
+          {/* Google Sign In - TEMPORARILY DISABLED
+              Button hidden to focus UI on email/password login.
+              Functionality preserved for future use.
+          */}
+          <div className="hidden">
+            <Button
+              onClick={handleGoogleSignIn}
+              disabled={isLoadingGoogle || isLoadingEmail || isLoading}
+              variant="outline"
+              className="w-full"
+            >
+              {isLoadingGoogle ? 'Loading...' : 'Sign in with Google'}
+            </Button>
+          </div>
         </div>
 
         <p className="text-center text-xs text-muted-foreground">

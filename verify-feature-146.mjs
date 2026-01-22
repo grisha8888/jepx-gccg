@@ -38,14 +38,12 @@ async function verifyFeature146() {
     // Wait for error message
     await page.waitForTimeout(1000);
 
-    // Check for error message
-    const errorBox1 = await page.locator('.bg-destructive\\/15').isVisible();
-    const errorText1 = await page.locator('.bg-destructive\\/15 p.text-destructive').textContent();
+    // Check for error message - using text content instead of CSS selector with /
+    const errorText1 = await page.locator('text=Invalid email or password').isVisible();
 
-    console.log(`Error visible: ${errorBox1}`);
-    console.log(`Error message: "${errorText1}"`);
+    console.log(`Error visible: ${errorText1}`);
 
-    if (errorBox1 && errorText1 === 'Invalid email or password') {
+    if (errorText1) {
       console.log('✓ Test 1 PASSED: Generic error message displayed\n');
     } else {
       console.log('✗ Test 1 FAILED: Expected generic error message\n');
@@ -60,10 +58,10 @@ async function verifyFeature146() {
     await page.fill('input#email', 'test@nocodegdn.com');
     await page.waitForTimeout(100);
 
-    const errorBox2 = await page.locator('.bg-destructive\\/15').isVisible();
-    console.log(`Error still visible after typing: ${errorBox2}`);
+    const errorStillVisible = await page.locator('text=Invalid email or password').isVisible();
+    console.log(`Error still visible after typing: ${errorStillVisible}`);
 
-    if (!errorBox2) {
+    if (!errorStillVisible) {
       console.log('✓ Test 2 PASSED: Error cleared when user typed\n');
     } else {
       console.log('✗ Test 2 FAILED: Error should have cleared\n');
@@ -81,13 +79,11 @@ async function verifyFeature146() {
     // Wait for error message
     await page.waitForTimeout(1000);
 
-    const errorBox3 = await page.locator('.bg-destructive\\/15').isVisible();
-    const errorText3 = await page.locator('.bg-destructive\\/15 p.text-destructive').textContent();
+    const errorVisible3 = await page.locator('text=Invalid email or password').isVisible();
 
-    console.log(`Error visible: ${errorBox3}`);
-    console.log(`Error message: "${errorText3}"`);
+    console.log(`Error visible: ${errorVisible3}`);
 
-    if (errorBox3 && errorText3 === 'Invalid email or password') {
+    if (errorVisible3) {
       console.log('✓ Test 3 PASSED: Generic error message for wrong password\n');
     } else {
       console.log('✗ Test 3 FAILED: Expected generic error message\n');
@@ -110,10 +106,9 @@ async function verifyFeature146() {
       await page.screenshot({ path: 'feature-146-successful-login.png' });
     } catch (e) {
       // Check if error appeared
-      const errorBox4 = await page.locator('.bg-destructive\\/15').isVisible();
-      if (errorBox4) {
-        const errorText4 = await page.locator('.bg-destructive\\/15 p.text-destructive').textContent();
-        console.log(`✗ Test 4 FAILED: Login failed with error: "${errorText4}"\n`);
+      const errorVisible4 = await page.locator('text=Invalid email or password').isVisible();
+      if (errorVisible4) {
+        console.log(`✗ Test 4 FAILED: Login failed with error\n`);
         await page.screenshot({ path: 'feature-146-failed-login.png' });
         throw new Error('Test 4 failed - login did not succeed');
       } else {

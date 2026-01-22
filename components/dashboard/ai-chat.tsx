@@ -55,6 +55,9 @@ const CONTEXT_CONFIG: Record<ChatContext, { label: string; icon: React.ElementTy
 };
 
 export function AiChat({ context = 'general', contextId, contextData }: AiChatProps) {
+  // Storage key for persisting chat input
+  const storageKey = `chat-input-${context}-${contextId || 'default'}`;
+
   const {
     messages,
     input,
@@ -84,6 +87,27 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
   const suggestedPrompts = SUGGESTED_PROMPTS[context];
 
   const messagesEndRef = React.useRef<HTMLDivElement>(null);
+
+  // Restore chat input from localStorage on mount
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedInput = localStorage.getItem(storageKey);
+      if (savedInput && !input) {
+        setInput(savedInput);
+      }
+    }
+  }, [storageKey, setInput]);
+
+  // Save chat input to localStorage whenever it changes
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      if (input.trim()) {
+        localStorage.setItem(storageKey, input);
+      } else {
+        localStorage.removeItem(storageKey);
+      }
+    }
+  }, [input, storageKey]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -119,6 +143,15 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
         variant: 'destructive',
         duration: 3000,
       });
+    }
+  };
+
+  // Custom submit handler that clears stored input after sending
+  const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    handleSubmit(e);
+    // Clear the stored input after the message is sent
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem(storageKey);
     }
   };
 
@@ -258,7 +291,7 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
       </CardContent>
 
       <CardFooter className="pt-4">
-        <form onSubmit={handleSubmit} className="flex w-full gap-2">
+        <form onSubmit={handleFormSubmit} className="flex w-full gap-2">
           <Input
             placeholder="Ask about prices, strategies, or simulations..."
             value={input}

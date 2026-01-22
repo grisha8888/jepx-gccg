@@ -205,6 +205,190 @@ export const getSpotPricesTool = {
 };
 
 /**
+ * AI Tool: Find Similar Days
+ *
+ * This tool allows the AI to find days with similar price patterns
+ * to a target date, useful for pattern matching and analysis.
+ */
+
+export interface FindSimilarDaysParams {
+  targetDate?: string; // ISO date string (YYYY-MM-DD)
+  region?: 'system' | 'hokkaido' | 'tohoku' | 'tokyo' | 'chuubu' | 'hokuriku' | 'kansai' | 'chuugoku' | 'shikoku' | 'kyushu';
+  limit?: number; // Maximum number of similar days to return
+  tolerance?: number; // Price difference tolerance (default: 5 JPY)
+}
+
+export interface SimilarDay {
+  date: string;
+  avgPrice: number;
+  minPrice: number;
+  maxPrice: number;
+  spread: number;
+  similarityScore: number; // 0-100, higher is more similar
+}
+
+/**
+ * Find days with similar price patterns to the target date
+ */
+export async function findSimilarDays(params: FindSimilarDaysParams = {}): Promise<{
+  success: boolean;
+  similarDays?: SimilarDay[];
+  targetDate?: string;
+  targetDayStats?: {
+    avgPrice: number;
+    minPrice: number;
+    maxPrice: number;
+    spread: number;
+  };
+  error?: string;
+}> {
+  try {
+    const {
+      targetDate,
+      region = 'kyushu',
+      limit = 5,
+      tolerance = 5, // 5 JPY tolerance for price similarity
+    } = params;
+
+    console.log('findSimilarDays called with:', { targetDate, region, limit, tolerance });
+
+    // Validate region
+    const validRegions = ['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu'];
+    if (!validRegions.includes(region)) {
+      return {
+        success: false,
+        error: `Invalid region: ${region}. Valid regions are: ${validRegions.join(', ')}`,
+      };
+    }
+
+    // If no target date provided, use the most recent date with data
+    let actualTargetDate = targetDate;
+    if (!targetDate) {
+      const recentData = await db
+        .select({ date: spotPrices.date })
+        .from(spotPrices)
+        .orderBy(desc(spotPrices.date))
+        .limit(1);
+
+      if (recentData.length === 0) {
+        return { success: false, error: 'No price data found in database' };
+      }
+      actualTargetDate = recentData[0].date;
+    }
+
+    // Get target day's price data
+    const priceColumnKey = `${region}Price` as keyof typeof spotPrices;
+    const targetDayData = await db
+      .select({
+        date: spotPrices.date,
+        price: spotPrices[priceColumnKey],
+      })
+      .from(spotPrices)
+      .where(eq(spotPrices.date, actualTargetDate))
+      .limit(1);
+
+    if (targetDayData.length === 0) {
+      return {
+        success: false,
+        error: `No data found for target date: ${actualTargetDate}`,
+      };
+    }
+
+    const targetPrice = targetDayData[0].price ? Number(targetDayData[0].price) : null;
+    if (targetPrice === null) {
+      return {
+        success: false,
+        error: `No ${region} price data available for target date: ${actualTargetDate}`,
+      };
+    }
+
+    // Get all other days with prices (excluding target date)
+    const allPrices = await db
+      .select({
+        date: spotPrices.date,
+        price: spotPrices[priceColumnKey],
+      })
+      .from(spotPrices)
+      .where(sql`${spotPrices.date} != ${actualTargetDate}`)
+      .orderBy(desc(spotPrices.date))
+      .limit(500); // Scan up to 500 recent days
+
+    // Calculate similarity scores
+    const similarDays: SimilarDay[] = allPrices
+      .map((day) => {
+        const price = day.price ? Number(day.price) : null;
+        if (price === null) return null;
+
+        // Simple similarity score based on price difference
+        // Lower difference = higher similarity score
+        const priceDiff = Math.abs(price - targetPrice);
+        let score = 100 - (priceDiff / tolerance) * 100;
+        score = Math.max(0, Math.min(100, score)); // Clamp between 0-100
+
+        return {
+          date: day.date,
+          avgPrice: price,
+          minPrice: price, // For daily data, avg = min = max
+          maxPrice: price,
+          spread: 0,
+          similarityScore: Math.round(score * 100) / 100,
+        };
+      })
+      .filter((day): day is SimilarDay => day !== null && day.similarityScore > 0)
+      .sort((a, b) => b.similarityScore - a.similarityScore)
+      .slice(0, limit);
+
+    return {
+      success: true,
+      similarDays,
+      targetDate: actualTargetDate,
+      targetDayStats: {
+        avgPrice: targetPrice,
+        minPrice: targetPrice,
+        maxPrice: targetPrice,
+        spread: 0,
+      },
+    };
+  } catch (error) {
+    console.error('Error in findSimilarDays:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error occurred',
+    };
+  }
+}
+
+/**
+ * Helper function to format similar days data for natural language responses
+ */
+export function formatSimilarDaysForAI(
+  similarDays: SimilarDay[],
+  targetDate: string,
+  targetStats: { avgPrice: number; minPrice: number; maxPrice: number; spread: number }
+): string {
+  if (similarDays.length === 0) {
+    return `No similar days found to ${targetDate}.`;
+  }
+
+  const lines: string[] = [];
+
+  lines.push(`**Days with Similar Price Patterns to ${targetDate}**:`);
+  lines.push(`- Target Day Price: ¥${targetStats.avgPrice.toFixed(2)}`);
+  lines.push(`- Similarity Criteria: Price difference within tolerance`);
+
+  similarDays.forEach((day, i) => {
+    const priceDiff = Math.abs(day.avgPrice - targetStats.avgPrice);
+    lines.push(
+      `\n${i + 1}. **${day.date}** (Score: ${day.similarityScore}%)\n` +
+      `   - Price: ¥${day.avgPrice.toFixed(2)}\n` +
+      `   - Difference: ¥${priceDiff.toFixed(2)} from target`
+    );
+  });
+
+  return lines.join('\n');
+}
+
+/**
  * Helper function to format price data for natural language responses
  */
 export function formatPriceDataForAI(data: SpotPriceData[], summary: any, region: string): string {

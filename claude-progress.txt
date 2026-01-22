@@ -3486,3 +3486,61 @@ All session expiration infrastructure continues to work correctly. No code chang
 ### No regression detected - feature continues to work correctly
 - Current project status: 45/135 features passing (33.3%)
 
+
+### Session Complete
+- Testing Agent Session Complete
+- Feature #116 regression: DETECTED and FIXED
+- Feature marked as passing after comprehensive verification
+- Committed: 5ff3afb
+- Screenshots saved:
+  - .playwright-mcp/feature-116-dashboard-loaded.png
+  - .playwright-mcp/feature-116-prices-page.png
+  - .playwright-mcp/feature-116-final-verification.png
+
+
+## Session - 2026-01-22 10:13 - Testing Agent (Feature #30 Regression)
+
+[Testing] Feature #30 (Demand data page loads) - REGRESSION FOUND AND FIXED
+
+### Regression Detected
+Feature #30 was failing due to development server issues:
+- Multiple Next.js dev servers running simultaneously
+- Webpack cache corruption causing 404s for static chunks
+- Pages returning 404 despite source files existing
+
+### Root Cause
+- Port conflicts led to multiple dev server instances
+- Corrupted .next build cache
+- Previous sessions left zombie processes on ports 3000-3003
+
+### Fix Applied
+1. Killed all dev server processes
+2. Cleared .next cache and node_modules/.cache
+3. Started fresh dev server on port 3004
+4. Verified all functionality restored
+
+### Verification Results (All Passed)
+- Step 1: Navigate to /dashboard/demand - PASSED
+- Step 2: Verify page title is visible - PASSED
+- Step 3: Verify demand chart renders - PASSED  
+- Step 4: Verify region selection is available - PASSED
+
+### Additional UI Elements Verified
+✅ Regional Demand heading
+✅ Export to CSV button
+✅ Date range filters (From/To)
+✅ Price correlation toggle
+✅ All 9 EPCO region buttons (Hokkaido, Tohoku, Tokyo, Chuubu, Hokuriku, Kansai, Chuugoku, Shikoku, Kyushu)
+✅ Hourly Demand chart section
+✅ Statistics cards (Peak/Avg/Min Demand, Peak Hour)
+✅ Average Daily Profile section
+✅ Demand Data table
+✅ No console errors
+
+### Screenshot
+- .playwright-mcp/feature-30-demand-page-verified.png
+
+### Status
+- Feature #30: PASSED (regression fixed)
+- Regression successfully resolved
+

@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/select';
 import { useTheme } from '@/components/theme-provider';
 import { getDefaultRegion, setDefaultRegion, getDefaultDateRange, setDefaultDateRange } from '@/lib/user-settings';
-import { toast } from 'sonner';
+import { useToast } from '@/components/ui/use-toast';
 
 // EPCO regions from app_spec.txt
 const EPCO_REGIONS = [
@@ -30,6 +30,7 @@ const EPCO_REGIONS = [
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const { toast } = useToast();
   const [defaultRegion, setDefaultRegionState] = React.useState('kyushu');
   const [defaultDateRange, setDefaultDateRangeState] = React.useState('30');
   const [isMounted, setIsMounted] = React.useState(false);
@@ -51,14 +52,20 @@ export default function SettingsPage() {
   const handleRegionChange = (region: string) => {
     setDefaultRegionState(region);
     setDefaultRegion(region);
-    toast.success(`Default region set to ${EPCO_REGIONS.find(r => r.value === region)?.label}`);
+    toast({
+      title: 'Default region updated',
+      description: `Default region set to ${EPCO_REGIONS.find(r => r.value === region)?.label}`,
+    });
   };
 
   // Handle default date range change
   const handleDateRangeChange = (days: string) => {
     setDefaultDateRangeState(days);
     setDefaultDateRange(days);
-    toast.success(`Default date range set to ${days} days`);
+    toast({
+      title: 'Default date range updated',
+      description: `Default date range set to ${days} days`,
+    });
   };
 
   // Check if dark mode is enabled

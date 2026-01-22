@@ -11,7 +11,7 @@
  *   npx tsx scripts/seed-test-user.ts
  */
 
-import { scryptAsync } from '@noble/hashes/scrypt';
+import { scryptAsync } from '@noble/hashes/scrypt.js';
 import { getRandomValues } from 'uncrypto';
 import { encodeHex, decodeHex } from 'oslo/encoding';
 import { db } from '../lib/db';

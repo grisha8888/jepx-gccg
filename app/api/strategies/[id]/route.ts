@@ -24,24 +24,29 @@ export async function GET(
       );
     }
 
-    // Query the strategy (ensure user owns it)
-    const result = await db
+    // First check if strategy exists at all
+    const strategyExists = await db
       .select()
       .from(strategies)
-      .where(
-        and(
-          eq(strategies.id, strategyId),
-          eq(strategies.userId, user!.id)
-        )
-      )
+      .where(eq(strategies.id, strategyId))
       .limit(1);
 
-    if (result.length === 0) {
+    if (strategyExists.length === 0) {
       return NextResponse.json(
         { error: 'Strategy not found' },
         { status: 404 }
       );
     }
+
+    // Check if user owns this strategy
+    if (strategyExists[0].userId !== user!.id) {
+      return NextResponse.json(
+        { error: 'You do not have permission to access this strategy' },
+        { status: 403 }
+      );
+    }
+
+    const result = strategyExists;
 
     return NextResponse.json({ strategy: result[0] });
   } catch (error) {
@@ -73,22 +78,25 @@ export async function PUT(
       );
     }
 
-    // Check if strategy exists and belongs to user
+    // First check if strategy exists at all
     const existing = await db
       .select()
       .from(strategies)
-      .where(
-        and(
-          eq(strategies.id, strategyId),
-          eq(strategies.userId, user!.id)
-        )
-      )
+      .where(eq(strategies.id, strategyId))
       .limit(1);
 
     if (existing.length === 0) {
       return NextResponse.json(
         { error: 'Strategy not found' },
         { status: 404 }
+      );
+    }
+
+    // Check if user owns this strategy
+    if (existing[0].userId !== user!.id) {
+      return NextResponse.json(
+        { error: 'You do not have permission to modify this strategy' },
+        { status: 403 }
       );
     }
 
@@ -139,12 +147,7 @@ export async function PUT(
     const result = await db
       .update(strategies)
       .set(updateData)
-      .where(
-        and(
-          eq(strategies.id, strategyId),
-          eq(strategies.userId, user!.id)
-        )
-      )
+      .where(eq(strategies.id, strategyId))
       .returning();
 
     return NextResponse.json({ strategy: result[0] });
@@ -177,16 +180,11 @@ export async function DELETE(
       );
     }
 
-    // Check if strategy exists and belongs to user
+    // First check if strategy exists at all
     const existing = await db
       .select()
       .from(strategies)
-      .where(
-        and(
-          eq(strategies.id, strategyId),
-          eq(strategies.userId, user!.id)
-        )
-      )
+      .where(eq(strategies.id, strategyId))
       .limit(1);
 
     if (existing.length === 0) {
@@ -196,15 +194,18 @@ export async function DELETE(
       );
     }
 
+    // Check if user owns this strategy
+    if (existing[0].userId !== user!.id) {
+      return NextResponse.json(
+        { error: 'You do not have permission to delete this strategy' },
+        { status: 403 }
+      );
+    }
+
     // Delete the strategy
     await db
       .delete(strategies)
-      .where(
-        and(
-          eq(strategies.id, strategyId),
-          eq(strategies.userId, user!.id)
-        )
-      );
+      .where(eq(strategies.id, strategyId));
 
     return NextResponse.json({ success: true, message: 'Strategy deleted' });
   } catch (error) {

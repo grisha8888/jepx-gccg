@@ -26,24 +26,29 @@ export async function GET(
 
     const userId = user!.id;
 
-    // Query the asset - must belong to the current user
-    const results = await db
+    // First check if asset exists at all
+    const assetExists = await db
       .select()
       .from(batteryAssets)
-      .where(
-        and(
-          eq(batteryAssets.id, assetId),
-          eq(batteryAssets.userId, userId)
-        )
-      )
+      .where(eq(batteryAssets.id, assetId))
       .limit(1);
 
-    if (results.length === 0) {
+    if (assetExists.length === 0) {
       return NextResponse.json(
         { error: 'Asset not found' },
         { status: 404 }
       );
     }
+
+    // Check if user owns this asset
+    if (assetExists[0].userId !== userId) {
+      return NextResponse.json(
+        { error: 'You do not have permission to access this asset' },
+        { status: 403 }
+      );
+    }
+
+    const results = assetExists;
 
     return NextResponse.json({ asset: results[0] });
   } catch (error) {
@@ -78,22 +83,25 @@ export async function PUT(
     const userId = user!.id;
     const body = await request.json();
 
-    // First check if the asset exists and belongs to the user
+    // First check if asset exists at all
     const existing = await db
       .select()
       .from(batteryAssets)
-      .where(
-        and(
-          eq(batteryAssets.id, assetId),
-          eq(batteryAssets.userId, userId)
-        )
-      )
+      .where(eq(batteryAssets.id, assetId))
       .limit(1);
 
     if (existing.length === 0) {
       return NextResponse.json(
         { error: 'Asset not found' },
         { status: 404 }
+      );
+    }
+
+    // Check if user owns this asset
+    if (existing[0].userId !== userId) {
+      return NextResponse.json(
+        { error: 'You do not have permission to modify this asset' },
+        { status: 403 }
       );
     }
 
@@ -161,22 +169,25 @@ export async function DELETE(
 
     const userId = user!.id;
 
-    // First check if the asset exists and belongs to the user
+    // First check if asset exists at all
     const existing = await db
       .select()
       .from(batteryAssets)
-      .where(
-        and(
-          eq(batteryAssets.id, assetId),
-          eq(batteryAssets.userId, userId)
-        )
-      )
+      .where(eq(batteryAssets.id, assetId))
       .limit(1);
 
     if (existing.length === 0) {
       return NextResponse.json(
         { error: 'Asset not found' },
         { status: 404 }
+      );
+    }
+
+    // Check if user owns this asset
+    if (existing[0].userId !== userId) {
+      return NextResponse.json(
+        { error: 'You do not have permission to delete this asset' },
+        { status: 403 }
       );
     }
 

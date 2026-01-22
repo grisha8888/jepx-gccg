@@ -27,6 +27,28 @@ export async function GET(
       );
     }
 
+    // First check if simulation exists at all
+    const simulationExists = await db
+      .select({ userId: simulations.userId })
+      .from(simulations)
+      .where(eq(simulations.id, simulationId))
+      .limit(1);
+
+    if (simulationExists.length === 0) {
+      return NextResponse.json(
+        { error: 'Simulation not found' },
+        { status: 404 }
+      );
+    }
+
+    // Check if user owns this simulation
+    if (simulationExists[0].userId !== userId) {
+      return NextResponse.json(
+        { error: 'You do not have permission to access this simulation' },
+        { status: 403 }
+      );
+    }
+
     // Get simulation with related asset and strategy names
     const simulationResult = await db
       .select({
@@ -66,15 +88,8 @@ export async function GET(
       .from(simulations)
       .leftJoin(batteryAssets, eq(simulations.batteryAssetId, batteryAssets.id))
       .leftJoin(strategies, eq(simulations.strategyId, strategies.id))
-      .where(and(eq(simulations.id, simulationId), eq(simulations.userId, userId)))
+      .where(eq(simulations.id, simulationId))
       .limit(1);
-
-    if (simulationResult.length === 0) {
-      return NextResponse.json(
-        { error: 'Simulation not found' },
-        { status: 404 }
-      );
-    }
 
     // Get daily results for this simulation
     const dailyResults = await db
@@ -191,17 +206,25 @@ export async function DELETE(
       );
     }
 
-    // Verify the simulation belongs to the user before deleting
+    // First check if simulation exists at all
     const existingSimulation = await db
-      .select()
+      .select({ userId: simulations.userId })
       .from(simulations)
-      .where(and(eq(simulations.id, simulationId), eq(simulations.userId, userId)))
+      .where(eq(simulations.id, simulationId))
       .limit(1);
 
     if (existingSimulation.length === 0) {
       return NextResponse.json(
         { error: 'Simulation not found' },
         { status: 404 }
+      );
+    }
+
+    // Check if user owns this simulation
+    if (existingSimulation[0].userId !== userId) {
+      return NextResponse.json(
+        { error: 'You do not have permission to delete this simulation' },
+        { status: 403 }
       );
     }
 

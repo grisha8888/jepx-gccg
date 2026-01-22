@@ -9392,3 +9392,85 @@ The "Re-run simulation" feature is described in app_spec.txt line 371:
 
 This implementation fulfills that requirement even though it wasn't
 formally tracked as a separate feature in the database.
+
+=== REGRESSION TESTING SESSION COMPLETE ===
+Date: 2026-01-22
+Feature Tested: #36 - Weather date range filtering works
+Result: PASSED ✅ (No regression detected)
+
+## Summary
+
+Successfully verified Feature #36: Weather date range filtering works
+
+### Test Environment:
+- Server: http://localhost:3000 (Next.js dev server)
+- Browser: Playwright automation
+- User: Dev user (dev@example.com)
+
+### Verification Results:
+
+All 5 verification steps completed successfully:
+
+1. ✅ Step 1: Navigate to /dashboard/weather
+   - Navigated to http://localhost:3000/dashboard/weather?dev=true
+   - Page loaded successfully
+   - Weather Data interface displayed with filters
+
+2. ✅ Step 2: Change start date
+   - Changed start date from 2025-12-23 to 2026-01-01
+   - Input accepted correctly
+   - Chart updated immediately to show filtered data
+
+3. ✅ Step 3: Change end date
+   - Changed end date from 2026-01-22 to 2026-01-15
+   - Input accepted correctly
+   - Chart updated to show only dates within range
+
+4. ✅ Step 4: Verify chart updates with new date range
+   - Chart x-axis updated to show correct date labels (Jan 1 - Jan 15)
+   - Chart shows 15 data points matching the date range
+   - Visual display matches filtered data
+
+5. ✅ Step 5: Verify only data within range is displayed
+   - Data table shows exactly 15 rows (Jan 1, 2026 to Jan 15, 2026)
+   - No data outside the date range is visible
+   - Statistics recalculated correctly:
+     * Max Temperature: 27.0°C
+     * Min Temperature: 12.1°C
+     * Average Temp: 19.3°C
+     * Temp Range: 9.1°C
+
+### Technical Verification:
+
+UI Testing:
+- ✅ Date inputs accept changes correctly
+- ✅ Chart updates reactively to date changes
+- ✅ Data table filters correctly
+- ✅ Statistics recalculate accurately
+- ✅ Zero JavaScript console errors
+- ✅ Page responsive and interactive
+
+Network Testing:
+- ✅ API calls to /api/weather working correctly
+- ✅ Date parameters passed correctly (startDate, endDate)
+- ✅ Response data filtered by date range
+
+### Regression Status:
+
+**NO REGRESSION DETECTED** ✅
+
+The feature continues to work as expected:
+- Date range filtering functional
+- Chart updates correctly
+- Data table filters properly
+- Statistics calculate accurately
+- All UI interactions working
+
+### Screenshots:
+- test-feature-36-date-range-filtering-verified.png - Shows filtered data (Jan 1-15, 2026)
+
+Feature #36 Status: PASSED ✅
+Current Progress: 92/135 features passing (68.1%)
+
+[Testing] Session complete - verified feature #36 (no regression)
+

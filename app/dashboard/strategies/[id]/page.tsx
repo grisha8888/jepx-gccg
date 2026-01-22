@@ -396,7 +396,7 @@ export default function StrategyDetailPage() {
                     value={formData.strategyType}
                     onValueChange={(value) => handleSelectChange('strategyType', value)}
                   >
-                    <SelectTrigger className={errors.strategyType ? 'border-destructive' : ''}>
+                    <SelectTrigger id="strategyType" className={errors.strategyType ? 'border-destructive' : ''}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

@@ -421,7 +421,7 @@ export default function EditAssetPage() {
               <div className="space-y-2">
                 <Label htmlFor="epcoRegion">EPCO Region *</Label>
                 <Select value={formData.epcoRegion} onValueChange={handleSelectChange}>
-                  <SelectTrigger className={errors.epcoRegion ? 'border-destructive' : ''}>
+                  <SelectTrigger id="epcoRegion" className={errors.epcoRegion ? 'border-destructive' : ''}>
                     <SelectValue placeholder="Select a region" />
                   </SelectTrigger>
                   <SelectContent>

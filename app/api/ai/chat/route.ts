@@ -199,6 +199,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     if (lowerMessage.includes('similar') || lowerMessage.includes('pattern match') || lowerMessage.includes('comparable')) {
       return FALLBACK_RESPONSES.similar;
     }
+    if (lowerMessage.includes('arbitrage') || lowerMessage.includes('opportun') || lowerMessage.includes('profit') || lowerMessage.includes('calculate')) {
+      return FALLBACK_RESPONSES.arbitrage;
+    }
     return FALLBACK_RESPONSES.default;
   }
 
@@ -226,6 +229,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     }
     if (lowerMessage.includes('similar') || lowerMessage.includes('pattern match')) {
       return FALLBACK_RESPONSES.similar;
+    }
+    if (lowerMessage.includes('arbitrage') || lowerMessage.includes('opportun') || lowerMessage.includes('profit') || lowerMessage.includes('calculate')) {
+      return FALLBACK_RESPONSES.arbitrage;
     }
     return CONTEXT_FALLBACK_RESPONSES.analysis.default;
   }

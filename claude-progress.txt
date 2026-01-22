@@ -13530,3 +13530,93 @@ Commit: 7aa0e92 - "Fix regression in Feature #83 - Default EPCO region setting"
 
 ## Feature #83 Status: PASSED ✅
 
+
+=== REGRESSION TESTING SESSION SUMMARY ===
+Date: 2026-01-22 17:51
+Feature Tested: #83 - Default EPCO region setting
+Result: REGRESSION FOUND AND FIXED ✅
+
+## Testing Process
+
+### Step 1: Get Bearings
+- Verified project structure: Shadow Trading POC
+- Progress: 115/135 features passing (85.2%)
+- Dev server running on localhost:3000
+- Recent regression fix in Feature #30 (demand page)
+
+### Step 2: Server Issues Encountered
+- Build cache corruption (missing .next/server/app/dashboard)
+- Cleared cache and restarted dev server
+- Server recovered and functioning properly
+
+### Step 3: Feature Retrieved
+- Feature #83: Default EPCO region setting
+- Previously marked as PASSING
+- 7 verification steps to test
+
+### Step 4: Testing Revealed REGRESSION
+
+**Initial Findings:**
+- Settings page: Could change region to Tokyo ✅
+- localStorage: Setting was saved ✅
+- Dashboard header: Showing Kyushu ❌ (REGRESSION!)
+- Dashboard selector: Showing Kyushu ❌ (REGRESSION!)
+- Prices page: Showing Kyushu ❌ (REGRESSION!)
+
+**Step 5: Root Cause Analysis**
+
+Found TWO bugs:
+
+1. **Dashboard Layout (app/dashboard/layout.tsx line 197)**
+   - Region display was HARDCODED to "Kyushu"
+   - Comment said: "placeholder - will be implemented in another feature"
+   - Layout never read default region from user settings
+   
+2. **KpiStats Component (components/dashboard/kpi-stats.tsx line 43)**
+   - Used useState(initialRegion) which only reads prop on mount
+   - Changes to initialRegion prop didn't update component state
+   - Missing useEffect to sync prop changes to state
+
+### Step 5: Fix Applied
+
+**File 1: components/dashboard/kpi-stats.tsx**
+- Added useEffect to sync initialRegion prop to selectedRegion state
+- Ensures component responds when parent's defaultRegion changes
+
+**File 2: app/dashboard/layout.tsx**
+- Imported getDefaultRegion from user-settings
+- Added defaultRegion state initialized from localStorage
+- Added useEffect to load default region on mount
+- Changed hardcoded "Kyushu" to dynamic {defaultRegion}
+
+### Step 6: Verification After Fix
+
+✅ Settings page: Changed region to Tokyo successfully
+✅ localStorage: Value persists across refreshes
+✅ Dashboard header: Shows "Region: tokyo"
+✅ Dashboard selector: Shows Tokyo selected
+✅ Dashboard stats: Display "Tokyo region"
+✅ Prices page: Tokyo pre-selected in dropdown
+✅ Prices page: Chart shows "Price Chart - Tokyo"
+✅ Prices page: Tokyo price data loaded correctly
+
+All 7 verification steps now PASS ✅
+
+## Final Status
+Feature #83: PASSED ✅ (Regression Fixed)
+
+## Files Modified
+- components/dashboard/kpi-stats.tsx (+5 lines)
+- app/dashboard/layout.tsx (+9 lines)
+
+## Git Commit
+7aa0e92 - "Fix regression in Feature #83 - Default EPCO region setting"
+
+## Impact
+- Users can now set default region in settings
+- Default region persists across page navigations
+- Both dashboard and prices page respect user's preference
+- Header displays user's selected region correctly
+
+[Testing] Session complete - Feature #83 regression found and FIXED
+

@@ -450,3 +450,238 @@ export function formatPriceDataForAI(data: SpotPriceData[], summary: any, region
 
   return lines.join('\n');
 }
+
+/**
+ * AI Tool: Calculate Arbitrage Opportunities
+ *
+ * This tool allows the AI to calculate arbitrage opportunities for battery storage
+ * based on price spreads, charge/discharge periods, and battery specifications.
+ */
+
+export interface CalculateArbitrageParams {
+  date?: string; // ISO date string (YYYY-MM-DD)
+  region?: 'system' | 'hokkaido' | 'tohoku' | 'tokyo' | 'chuubu' | 'hokuriku' | 'kansai' | 'chuugoku' | 'shikoku' | 'kyushu';
+  batteryCapacityMwh?: number; // Battery energy capacity in MWh
+  powerCapacityMw?: number; // Battery power capacity in MW
+  efficiency?: number; // Round-trip efficiency (0-1)
+  chargePeriodStart?: number; // Charge start period (1-48)
+  chargePeriodEnd?: number; // Charge end period (1-48)
+  dischargePeriodStart?: number; // Discharge start period (1-48)
+  dischargePeriodEnd?: number; // Discharge end period (1-48)
+}
+
+export interface ArbitrageOpportunity {
+  date: string;
+  region: string;
+  minPrice: number;
+  maxPrice: number;
+  spread: number;
+  bestChargePeriod: number;
+  bestChargeTime: string;
+  bestDischargePeriod: number;
+  bestDischargeTime: string;
+  theoreticalProfitPerCycle: number; // JPY per MWh of battery capacity
+  theoreticalProfitPerDay: number; // JPY for full battery capacity
+  cyclesPossible: number;
+  totalPotentialProfit: number; // JPY
+}
+
+/**
+ * Calculate arbitrage opportunities for a specific date and region
+ */
+export async function calculateArbitrage(params: CalculateArbitrageParams = {}): Promise<{
+  success: boolean;
+  opportunity?: ArbitrageOpportunity;
+  error?: string;
+}> {
+  try {
+    const {
+      date,
+      region = 'kyushu',
+      batteryCapacityMwh = 1, // Default 1 MWh
+      powerCapacityMw = 1, // Default 1 MW
+      efficiency = 0.9, // Default 90% efficiency
+      chargePeriodStart = 1,
+      chargePeriodEnd = 24,
+      dischargePeriodStart = 25,
+      dischargePeriodEnd = 48,
+    } = params;
+
+    console.log('calculateArbitrage called with:', {
+      date,
+      region,
+      batteryCapacityMwh,
+      powerCapacityMw,
+      efficiency,
+      chargePeriodStart,
+      chargePeriodEnd,
+      dischargePeriodStart,
+      dischargePeriodEnd,
+    });
+
+    // Validate region
+    const validRegions = ['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu'];
+    if (!validRegions.includes(region)) {
+      return {
+        success: false,
+        error: `Invalid region: ${region}. Valid regions are: ${validRegions.join(', ')}`,
+      };
+    }
+
+    // If no date provided, use the most recent date with data
+    let actualDate: string;
+    if (!date) {
+      const recentData = await db
+        .select({ date: spotPrices.date })
+        .from(spotPrices)
+        .orderBy(desc(spotPrices.date))
+        .limit(1);
+
+      if (recentData.length === 0) {
+        return { success: false, error: 'No price data found in database' };
+      }
+      actualDate = recentData[0].date;
+    } else {
+      actualDate = date;
+    }
+
+    // Get the price column for this region
+    const priceColumn = getPriceColumn(region);
+    if (!priceColumn) {
+      return {
+        success: false,
+        error: `Invalid region column: ${region}`,
+      };
+    }
+
+    // Get all 48 period prices for the target date
+    const dayPrices = await db
+      .select({
+        periodId: spotPrices.periodId,
+        price: priceColumn,
+      })
+      .from(spotPrices)
+      .where(eq(spotPrices.date, actualDate))
+      .orderBy(asc(spotPrices.periodId));
+
+    if (dayPrices.length === 0) {
+      return {
+        success: false,
+        error: `No price data found for date: ${actualDate}`,
+      };
+    }
+
+    // Filter and find best charge period (minimum price)
+    const chargePeriods = dayPrices.filter(
+      p => p.periodId >= chargePeriodStart && p.periodId <= chargePeriodEnd
+    );
+
+    // Filter and find best discharge period (maximum price)
+    const dischargePeriods = dayPrices.filter(
+      p => p.periodId >= dischargePeriodStart && p.periodId <= dischargePeriodEnd
+    );
+
+    if (chargePeriods.length === 0 || dischargePeriods.length === 0) {
+      return {
+        success: false,
+        error: `No price data available for the specified charge/discharge periods`,
+      };
+    }
+
+    // Find minimum price in charge window
+    const bestChargePeriodData = chargePeriods.reduce((min, p) =>
+      p.price !== null && (min.price === null || p.price < min.price) ? p : min
+    );
+
+    // Find maximum price in discharge window
+    const bestDischargePeriodData = dischargePeriods.reduce((max, p) =>
+      p.price !== null && (max.price === null || p.price > max.price) ? p : max
+    );
+
+    const minPrice = bestChargePeriodData.price !== null ? Number(bestChargePeriodData.price) : 0;
+    const maxPrice = bestDischargePeriodData.price !== null ? Number(bestDischargePeriodData.price) : 0;
+    const spread = maxPrice - minPrice;
+
+    // Calculate theoretical profit
+    // Energy per period at full power (30 min = 0.5 hours)
+    const energyPerPeriodMwh = powerCapacityMw * 0.5;
+
+    // Profit = discharge revenue - charge cost - efficiency losses
+    // Account for round-trip efficiency
+    const effectiveEnergy = energyPerPeriodMwh * efficiency;
+    const profitPerCycle = (maxPrice * effectiveEnergy) - (minPrice * energyPerPeriodMwh);
+
+    // Calculate cycles possible per day based on energy capacity
+    // One full cycle uses the full battery capacity
+    const cyclesPerFullCharge = batteryCapacityMwh / energyPerPeriodMwh;
+    const cyclesPossible = Math.min(
+      Math.floor(cyclesPerFullCharge / 2), // Need equal charge and discharge
+      Math.floor((chargePeriodEnd - chargePeriodStart + 1) / energyPerPeriodMwh), // Limited by charge window
+      Math.floor((dischargePeriodEnd - dischargePeriodStart + 1) / energyPerPeriodMwh) // Limited by discharge window
+    );
+
+    const theoreticalProfitPerCycle = profitPerCycle * 1000; // Convert to JPY (MWh to kWh)
+    const theoreticalProfitPerDay = theoreticalProfitPerCycle * cyclesPossible;
+
+    // Format period times for display
+    const formatPeriodTime = (periodId: number): string => {
+      const hour = Math.floor((periodId - 1) / 2);
+      const minute = (periodId - 1) % 2 === 0 ? 0 : 30;
+      return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+    };
+
+    const opportunity: ArbitrageOpportunity = {
+      date: actualDate,
+      region,
+      minPrice,
+      maxPrice,
+      spread,
+      bestChargePeriod: bestChargePeriodData.periodId,
+      bestChargeTime: formatPeriodTime(bestChargePeriodData.periodId),
+      bestDischargePeriod: bestDischargePeriodData.periodId,
+      bestDischargeTime: formatPeriodTime(bestDischargePeriodData.periodId),
+      theoreticalProfitPerCycle,
+      theoreticalProfitPerDay,
+      cyclesPossible,
+      totalPotentialProfit: theoreticalProfitPerDay,
+    };
+
+    return {
+      success: true,
+      opportunity,
+    };
+  } catch (error) {
+    console.error('Error in calculateArbitrage:', error);
+    return {
+      success: false,
+      error: error instanceof Error ? error.message : 'Unknown error occurred',
+    };
+  }
+}
+
+/**
+ * Helper function to format arbitrage opportunity for natural language responses
+ */
+export function formatArbitrageForAI(opp: ArbitrageOpportunity): string {
+  const lines: string[] = [];
+
+  lines.push(`**Arbitrage Opportunity for ${opp.date}** (${opp.region.toUpperCase()} region)`);
+  lines.push('');
+  lines.push('**Price Analysis:**');
+  lines.push(`- **Minimum Price**: ¥${opp.minPrice.toFixed(2)}/kWh (Period ${opp.bestChargePeriod} at ${opp.bestChargeTime})`);
+  lines.push(`- **Maximum Price**: ¥${opp.maxPrice.toFixed(2)}/kWh (Period ${opp.bestDischargePeriod} at ${opp.bestDischargeTime})`);
+  lines.push(`- **Spread**: ¥${opp.spread.toFixed(2)}/kWh`);
+  lines.push('');
+  lines.push('**Profit Potential:**');
+  lines.push(`- **Theoretical Profit per Cycle**: ¥${opp.theoreticalProfitPerCycle.toLocaleString()}`);
+  lines.push(`- **Cycles Possible per Day**: ${opp.cyclesPossible}`);
+  lines.push(`- **Total Potential Profit**: ¥${opp.theoreticalProfitPerDay.toLocaleString()}`);
+  lines.push('');
+  lines.push('**Recommended Strategy:**');
+  lines.push(`1. **Charge** during period ${opp.bestChargePeriod} (${opp.bestChargeTime}) at ¥${opp.minPrice.toFixed(2)}/kWh`);
+  lines.push(`2. **Discharge** during period ${opp.bestDischargePeriod} (${opp.bestDischargeTime}) at ¥${opp.maxPrice.toFixed(2)}/kWh`);
+  lines.push('');
+  lines.push('*Note: Actual profits may vary based on battery efficiency, degradation costs, and market conditions.*');
+
+  return lines.join('\n');
+}

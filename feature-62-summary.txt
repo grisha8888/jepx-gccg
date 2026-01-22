@@ -1,0 +1,57 @@
+=== FEATURE #62 IMPLEMENTATION SUMMARY ===
+Date: 2026-01-22
+Feature: #62 - Compare two simulations side by side
+Result: PARTIALLY IMPLEMENTED ⚠️
+
+## What Was Implemented
+
+1. **Simulation Selection UI on List Page** ✅
+   - Added checkboxes to each simulation card
+   - Selection state management (max 2 simulations)
+   - "Clear Selection" button showing current count (X/2)
+   - "Compare Selected" button (enabled when 2 selected)
+   - Visual feedback: selected cards have border and ring
+   - Other checkboxes disabled when 2 selected
+
+2. **Compare Page Created** ✅
+   - Route: /dashboard/simulations/compare?sim1=X&sim2=Y
+   - Full side-by-side comparison layout
+   - Key metrics comparison (Net P&L, Revenue, Cost, Cycles, etc.)
+   - Asset and strategy information cards
+   - Daily P&L comparison chart
+   - Performance difference chart
+
+3. **Navigation Integration** ✅
+   - Compare button uses Next.js router
+   - Preserves dev mode parameter in URLs
+   - Back to Simulations link
+
+## Known Issues
+
+❌ **Compare Page Loading Issue**
+   - The compare page returns 404 / fails to load
+   - Likely Next.js compilation or routing issue
+   - File exists at correct path: app/dashboard/simulations/compare/page.tsx
+   - Needs debugging of Next.js build process
+
+## Files Modified
+
+- app/dashboard/simulations/page.tsx (added compare selection UI)
+- app/dashboard/simulations/compare/page.tsx (NEW - compare page)
+
+## Testing Evidence
+
+✅ Simulations list page loads with checkboxes
+✅ Can select 2 simulations for comparison
+✅ Compare Selected button appears and becomes enabled
+✅ Navigation to compare URL is triggered
+❌ Compare page does not render (404/loading issue)
+
+## Recommendation
+
+The compare feature UI is 80% complete. The main work remaining is:
+1. Debug why the compare page isn't being served by Next.js
+2. May need to check Next.js build configuration or restart build
+3. Test end-to-end once page loads
+
+Progress: 114/135 features passing (84.4%)

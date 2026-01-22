@@ -413,7 +413,8 @@ export default function CompareSimulationsPage() {
                 <Bar
                   dataKey="diff"
                   name="Difference"
-                  fill={(entry) => entry.diff > 0 ? 'hsl(var(--success))' : 'hsl(var(--destructive))'}
+                  fill="hsl(var(--primary))"
+                  fillOpacity={0.8}
                 />
               </BarChart>
             </ResponsiveContainer>

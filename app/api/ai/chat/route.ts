@@ -90,6 +90,23 @@ Based on historical price data analysis, I can identify days with similar price 
 
 *Note: AI API key is not configured. This is a simulated response. Configure OPENROUTER_API_KEY in .env for full pattern matching capabilities with the find_similar_days tool.*`,
 
+  arbitrage: `**Arbitrage Opportunity Analysis**
+
+To calculate arbitrage opportunities for battery storage, I analyze:
+
+1. **Price Spread**: Difference between lowest and highest prices in a day
+2. **Optimal Charging Period**: When to buy electricity at low prices
+3. **Optimal Discharging Period**: When to sell electricity at high prices
+4. **Theoretical Profit**: Expected return based on battery specs and efficiency
+
+**Example calculation for a 1 MWh / 1 MW battery:**
+- Charge at ¥10/kWh during low-price period (e.g., 3:00 AM)
+- Discharge at ¥25/kWh during high-price period (e.g., 6:00 PM)
+- Spread: ¥15/kWh
+- Accounting for 90% efficiency: ~¥13,500 profit per cycle
+
+*Note: AI API key is not configured. This is a simulated response. Configure OPENROUTER_API_KEY in .env for real-time arbitrage calculations with the calculate_arbitrage tool.*`,
+
   default: `I'm the JEPX Shadow Trading AI Assistant. I can help you understand:
 
 - **Market Data**: JEPX spot prices, regional demand patterns
@@ -267,7 +284,7 @@ export async function POST(req: Request) {
     // If API key is configured, use OpenRouter
     const { streamText } = await import('ai');
     const { openrouter, DEFAULT_MODEL, SYSTEM_PROMPT } = await import('@/lib/ai');
-    const { getSpotPrices, formatPriceDataForAI, findSimilarDays, formatSimilarDaysForAI } = await import('@/lib/ai-tools');
+    const { getSpotPrices, formatPriceDataForAI, findSimilarDays, formatSimilarDaysForAI, calculateArbitrage, formatArbitrageForAI } = await import('@/lib/ai-tools');
     const { z } = await import('zod');
 
     // Build context-aware system prompt
@@ -314,6 +331,28 @@ export async function POST(req: Request) {
               return formatSimilarDaysForAI(result.similarDays, result.targetDate, result.targetDayStats);
             }
             return result.error || 'Failed to find similar days';
+          },
+        },
+        calculate_arbitrage: {
+          description: 'Calculate arbitrage opportunities for battery storage. Use this when users ask about arbitrage, profit opportunities, best charge/discharge times, or potential returns.',
+          parameters: z.object({
+            date: z.string().optional().describe('Target date in ISO format (YYYY-MM-DD). If not provided, uses the most recent day.'),
+            region: z.enum(['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu']).optional().default('kyushu'),
+            batteryCapacityMwh: z.number().optional().default(1).describe('Battery energy capacity in MWh'),
+            powerCapacityMw: z.number().optional().default(1).describe('Battery power capacity in MW'),
+            efficiency: z.number().optional().default(0.9).describe('Round-trip efficiency (0-1)'),
+            chargePeriodStart: z.number().optional().default(1).describe('Charge window start period (1-48)'),
+            chargePeriodEnd: z.number().optional().default(24).describe('Charge window end period (1-48)'),
+            dischargePeriodStart: z.number().optional().default(25).describe('Discharge window start period (1-48)'),
+            dischargePeriodEnd: z.number().optional().default(48).describe('Discharge window end period (1-48)'),
+          }),
+          execute: async (params: any) => {
+            console.log('Executing calculate_arbitrage with params:', params);
+            const result = await calculateArbitrage(params);
+            if (result.success && result.opportunity) {
+              return formatArbitrageForAI(result.opportunity);
+            }
+            return result.error || 'Failed to calculate arbitrage opportunity';
           },
         },
       },

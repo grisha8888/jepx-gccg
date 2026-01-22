@@ -13350,3 +13350,183 @@ and confirmed working.
 
 [Testing] Session complete - Feature #98 (Re-run simulation) verified
 
+
+=== FEATURE #113 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #113 - Cancel button returns to previous page
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that the Cancel button on forms navigates back without saving data.
+
+## Verification Steps Completed
+
+✅ Step 1: Navigate to assets list
+   - URL: http://localhost:3000/dashboard/assets?dev=true
+   - Page loaded successfully
+
+✅ Step 2: Click create new asset
+   - Navigated to create asset form
+   - URL: http://localhost:3000/dashboard/assets/new?dev=true
+
+✅ Step 3: Fill some data
+   - Asset Name: "Test Cancel Button Asset"
+   - Power Capacity: 15 MW
+   - Energy Capacity: 60 MWh
+
+✅ Step 4: Click Cancel button
+   - Cancel button clicked successfully
+   - Navigation initiated immediately
+
+✅ Step 5: Verify return to assets list
+   - URL returned to: http://localhost:3000/dashboard/assets?dev=true
+   - Page title: "JEPX Shadow Trading"
+   - Heading: "Battery Assets" visible
+   - All existing assets displayed correctly
+
+✅ Step 6: Verify no asset was created
+   - "Test Cancel Button Asset" does NOT appear in assets list
+   - Database search confirms asset was not created
+   - Only pre-existing assets visible
+
+## Technical Verification
+
+**Navigation:** Cancel button correctly navigates back to /dashboard/assets
+**Data Persistence:** No data saved when cancel clicked
+**Console:** No errors or warnings
+**User Experience:** Clean, instant navigation back to list
+
+## Screenshots
+
+- feature-113-step2-create-asset-form.png
+- feature-113-step3-form-filled.png
+- feature-113-step4-returned-to-assets-list.png
+
+## Feature #113 Status: PASSED ✅
+
+Cancel button functionality works correctly:
+- Returns to previous page (assets list)
+- No data is persisted
+- Clean navigation with no errors
+
+[Testing] Session complete - Feature #113 verified and passing
+
+
+=== FEATURE #22 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22
+Feature: #22 - Price explorer page loads
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that the Spot Prices page loads correctly with all default controls and filters.
+
+## Verification Steps Completed
+
+✅ Step 1: Log in as user
+   - Dev mode enabled via ?dev=true parameter
+   - User authenticated as Dev User
+
+✅ Step 2: Navigate to /dashboard/prices
+   - URL: http://localhost:3000/dashboard/prices?dev=true
+   - Page loaded successfully
+
+✅ Step 3: Verify page title is visible
+   - Heading: "Spot Prices" (level 1) visible
+   - Subtitle: "Explore JEPX wholesale electricity spot prices by region and date range"
+
+✅ Step 4: Verify date range picker is visible
+   - "From:" textbox with default date: 2025-12-23
+   - "To:" textbox with default date: 2026-01-22
+   - Date range covers approximately 1 month
+
+✅ Step 5: Verify region filter is visible
+   - "Region:" combobox visible
+   - 10 region options available:
+     * System
+     * Hokkaido
+     * Tohoku
+     * Tokyo
+     * Chuubu
+     * Hokuriku
+     * Kansai
+     * Chuugoku
+     * Shikoku
+     * Kyushu (currently selected)
+
+✅ Step 6: Verify resolution toggle is visible
+   - "Resolution:" label visible
+   - Two resolution buttons:
+     * "Daily" button
+     * "30-min" button
+
+## Additional UI Elements Verified
+
+- Export to CSV button (disabled when no data)
+- Filters section with clear labeling
+- Price Chart section (shows empty state with no data)
+- Stats cards (Price Spread, Average Price, Min Price, Max Price)
+- Price Data table with sortable columns
+- Proper navigation highlighting (Prices link in Market Data submenu)
+
+## Technical Verification
+
+**Navigation:** Page loads without errors
+**Console:** No errors or warnings
+**UI:** All controls rendered correctly
+**User Experience:** Clean, professional layout with clear labels
+
+## Screenshot
+
+- feature-22-prices-page-loaded.png
+
+## Feature #22 Status: PASSED ✅
+
+The Price Explorer page loads correctly with all expected controls:
+- Page title visible
+- Date range picker functional
+- Region filter with all 10 regions
+- Resolution toggle (Daily/30-min)
+- No console errors
+- Professional UI layout
+
+[Testing] Session complete - Feature #22 verified and passing
+
+
+=== FEATURE #83 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22 17:51
+Feature: #83 - Default EPCO region setting
+Result: REGRESSION FOUND AND FIXED ✅
+
+## Summary
+Feature #83 was failing due to two issues:
+1. Dashboard layout had hardcoded "Kyushu" region instead of reading from localStorage
+2. KpiStats component wasn't syncing prop changes to internal state
+
+## Root Causes
+1. app/dashboard/layout.tsx: Region display was hardcoded (line 197)
+2. components/dashboard/kpi-stats.tsx: useState(initialRegion) doesn't respond to prop changes
+
+## Fixes Applied
+1. Updated dashboard layout to read defaultRegion from localStorage via getDefaultRegion()
+2. Added useEffect in KpiStats to sync initialRegion prop changes to state
+
+## Verification After Fix
+✅ Settings page: Can change default region to Tokyo
+✅ Dashboard header: Shows "Region: tokyo" (from localStorage)
+✅ Dashboard region selector: Shows Tokyo selected
+✅ Dashboard stats: Show "Tokyo region" 
+✅ Prices page: Tokyo pre-selected in dropdown
+✅ Prices page: Chart title shows "Price Chart - Tokyo"
+✅ Prices page: Tokyo price data loaded correctly
+
+## Files Modified
+- components/dashboard/kpi-stats.tsx (added useEffect to sync props)
+- app/dashboard/layout.tsx (read and display default region from localStorage)
+
+## Git Commit
+Commit: 7aa0e92 - "Fix regression in Feature #83 - Default EPCO region setting"
+
+## Feature #83 Status: PASSED ✅
+

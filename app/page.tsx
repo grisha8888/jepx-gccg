@@ -186,6 +186,13 @@ export default function Home() {
               )}
             </div>
 
+            {/* Generic login error message */}
+            {loginError && (
+              <div className="rounded-md bg-destructive/15 p-3">
+                <p className="text-sm font-medium text-destructive">{loginError}</p>
+              </div>
+            )}
+
             <Button
               type="submit"
               className="w-full"

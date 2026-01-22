@@ -1,0 +1,45 @@
+Simulation Export: FEATURE_21_REGRESSION_TEST
+Simulation ID: 9
+Date Range: Tue Dec 23 2025 08:00:00 GMT+0800 (Taiwan Standard Time) to Thu Jan 22 2026 08:00:00 GMT+0800 (Taiwan Standard Time)
+Status: completed
+Total Revenue: ¥31278.23
+Total Cost: ¥29577.26
+Net P&L: ¥1700.97
+Total Cycles: 45.00
+Average Daily P&L: ¥56.70
+
+Daily Results
+Date,Charge Revenue (¥),Discharge Revenue (¥),Degradation Cost (¥),Net P&L (¥),Cycles Used,Avg Charge Price (¥/kWh),Avg Discharge Price (¥/kWh),Peak Spread (¥/kWh)
+Wed Dec 24 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1012.75,882.40,0.00,-130.35,1.50,18.28,18.20,18.03
+Thu Dec 25 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1032.74,1022.29,0.00,-10.45,1.50,18.54,20.94,26.59
+Fri Dec 26 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-855.91,1026.87,0.00,170.96,1.50,15.67,20.98,33.19
+Sat Dec 27 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1058.95,901.14,0.00,-157.81,1.50,18.89,18.34,32.02
+Sun Dec 28 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1005.47,983.99,0.00,-21.49,1.50,18.07,20.13,24.72
+Mon Dec 29 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-931.99,1125.67,0.00,193.68,1.50,16.81,23.18,29.93
+Tue Dec 30 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1014.95,1046.40,0.00,31.45,1.50,18.19,21.49,31.89
+Wed Dec 31 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-751.72,967.63,0.00,215.91,1.50,13.47,19.86,34.90
+Thu Jan 01 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-916.80,1005.09,0.00,88.29,1.50,16.53,20.81,21.65
+Fri Jan 02 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-977.87,1153.52,0.00,175.65,1.50,17.50,23.61,27.81
+Sat Jan 03 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1000.59,1046.16,0.00,45.57,1.50,17.95,21.56,28.04
+Sun Jan 04 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1094.25,929.51,0.00,-164.74,1.50,19.66,19.15,19.06
+Mon Jan 05 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1030.08,904.03,0.00,-126.06,1.50,18.47,18.47,17.61
+Tue Jan 06 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-942.34,1005.07,0.00,62.73,1.50,17.10,20.69,18.63
+Wed Jan 07 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1020.53,1016.04,0.00,-4.49,1.50,18.38,20.93,30.64
+Thu Jan 08 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1107.78,1288.92,0.00,181.15,1.50,19.86,26.35,34.07
+Fri Jan 09 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1049.34,1121.93,0.00,72.59,1.50,18.69,23.24,21.98
+Sat Jan 10 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-891.48,1254.31,0.00,362.83,1.50,15.97,25.91,31.01
+Sun Jan 11 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-836.49,975.03,0.00,138.53,1.50,15.19,20.02,21.89
+Mon Jan 12 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-910.22,958.60,0.00,48.37,1.50,16.46,19.69,19.40
+Tue Jan 13 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1143.39,1015.50,0.00,-127.89,1.50,20.58,21.01,25.99
+Wed Jan 14 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-895.94,984.32,0.00,88.38,1.50,15.89,20.19,20.29
+Thu Jan 15 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1119.76,929.03,0.00,-190.73,1.50,20.02,19.19,20.64
+Fri Jan 16 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-915.92,873.62,0.00,-42.30,1.50,16.75,18.01,15.44
+Sat Jan 17 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-837.51,1047.34,0.00,209.84,1.50,15.20,21.57,27.27
+Sun Jan 18 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1075.01,1055.13,0.00,-19.88,1.50,19.30,21.60,17.24
+Mon Jan 19 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-995.84,1254.72,0.00,258.88,1.50,17.84,25.69,37.16
+Tue Jan 20 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-835.69,1040.09,0.00,204.39,1.50,15.29,21.35,34.46
+Wed Jan 21 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1159.07,1277.02,0.00,117.95,1.50,20.74,26.19,24.97
+Thu Jan 22 2026 08:00:00 GMT+0800 (Taiwan Standard Time),-1156.87,1186.86,0.00,29.99,1.50,20.76,24.39,39.63
+
+Total Days,30
+Export Date,2026-01-22T10:05:14.593Z

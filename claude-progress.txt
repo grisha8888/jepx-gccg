@@ -5059,3 +5059,23 @@ Installed missing dependency: pnpm install sonner
 - Feature #77: STILL PASSING ✅ (after fixing sonner dependency)
 - No code changes required - only missing dependency installed
 
+
+[Testing] Session complete - Feature #77 regression test
+
+SUMMARY:
+--------
+1. Discovered regression: Missing 'sonner' package causing build failures
+2. Fixed: Installed sonner package via pnpm
+3. Verified: Demand CSV import API works correctly
+4. Tested: Import 3 records → 3 inserted successfully
+5. Confirmed: Data queryable via /api/demand endpoint
+
+RESULT: Feature #77 is STILL PASSING ✅
+
+The feature implementation is solid. The regression was an environment issue
+(missing dependency) not a code defect.
+
+Commit: 42731c1
+Test data: test-data/test-demand-import.csv created
+Documentation: feature-77-regression-test-summary.md created
+

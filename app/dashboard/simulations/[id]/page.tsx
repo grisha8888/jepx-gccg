@@ -123,6 +123,7 @@ export default function SimulationDetailPage() {
   const [error, setError] = React.useState<string | null>(null);
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
+  const [isExporting, setIsExporting] = React.useState(false);
 
   React.useEffect(() => {
     async function fetchSimulation() {
@@ -167,6 +168,33 @@ export default function SimulationDetailPage() {
       setError('Failed to delete simulation');
       setIsDeleting(false);
       setShowDeleteConfirm(false);
+    }
+  };
+
+  const handleExport = async () => {
+    setIsExporting(true);
+    try {
+      const response = await fetch(`/api/simulations/${simulationId}/export`);
+      if (response.ok) {
+        // Get the CSV content
+        const csvContent = await response.text();
+        // Create a blob and download
+        const blob = new Blob([csvContent], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `simulation-${simulationId}-${simulation.name.replace(/\s+/g, '_')}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+      } else {
+        console.error('Failed to export simulation');
+      }
+    } catch (err) {
+      console.error('Failed to export simulation:', err);
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -250,6 +278,21 @@ export default function SimulationDetailPage() {
           </p>
         </div>
         <div className="flex gap-2">
+          {!showDeleteConfirm && (
+            <Button
+              variant="outline"
+              onClick={handleExport}
+              disabled={isExporting}
+              className="gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              {isExporting ? 'Exporting...' : 'Export CSV'}
+            </Button>
+          )}
           {!showDeleteConfirm ? (
             <Button
               variant="destructive"

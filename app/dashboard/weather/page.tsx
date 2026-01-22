@@ -3,6 +3,16 @@
 import * as React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
 
 // Cities for weather data based on app_spec.txt database schema
 const WEATHER_CITIES = [
@@ -17,11 +27,17 @@ const WEATHER_CITIES = [
   { value: 'fukuoka', label: 'Fukuoka', region: 'Kyushu' },
 ];
 
+interface WeatherData {
+  date: string;
+  [key: string]: string | number | null | undefined;
+}
+
 export default function WeatherPage() {
-  const [selectedCities, setSelectedCities] = React.useState<string[]>(['fukuoka', 'tokyo']);
+  const [selectedCities, setSelectedCities] = React.useState<string[]>(['fukuoka']);
   const [showPriceCorrelation, setShowPriceCorrelation] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [weatherData, setWeatherData] = React.useState<WeatherData[]>([]);
 
   // Default date range: last 30 days
   const today = new Date();
@@ -37,6 +53,105 @@ export default function WeatherPage() {
         ? prev.filter((c) => c !== city)
         : [...prev, city]
     );
+  };
+
+  // Fetch weather data when filters change
+  React.useEffect(() => {
+    const fetchWeatherData = async () => {
+      if (selectedCities.length === 0) {
+        setWeatherData([]);
+        return;
+      }
+
+      setIsLoading(true);
+      setError(null);
+
+      try {
+        const params = new URLSearchParams({
+          startDate,
+          endDate,
+          cities: selectedCities.join(','),
+        });
+
+        const response = await fetch(`/api/weather?${params}`);
+        if (!response.ok) {
+          throw new Error('Failed to fetch weather data');
+        }
+
+        const data = await response.json();
+        setWeatherData(data);
+      } catch (err) {
+        console.error('Error fetching weather data:', err);
+        setError('Failed to load weather data');
+        setWeatherData([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchWeatherData();
+  }, [startDate, endDate, selectedCities]);
+
+  // Transform data for chart
+  const chartData = React.useMemo(() => {
+    return weatherData.map((row) => {
+      const dataPoint: any = {
+        date: new Date(row.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+      };
+
+      selectedCities.forEach((city) => {
+        const cityKey = city.toLowerCase();
+        dataPoint[`${cityKey}Max`] = row[`${cityKey}Tmax`];
+        dataPoint[`${cityKey}Min`] = row[`${cityKey}Tmin`];
+      });
+
+      return dataPoint;
+    });
+  }, [weatherData, selectedCities]);
+
+  // Calculate stats
+  const stats = React.useMemo(() => {
+    if (weatherData.length === 0) {
+      return { maxTemp: '--', minTemp: '--', avgTemp: '--', tempRange: '--' };
+    }
+
+    let allMaxTemps: number[] = [];
+    let allMinTemps: number[] = [];
+
+    weatherData.forEach((row) => {
+      selectedCities.forEach((city) => {
+        const cityKey = city.toLowerCase();
+        const max = row[`${cityKey}Tmax`];
+        const min = row[`${cityKey}Tmin`];
+        if (max !== null && max !== undefined) allMaxTemps.push(Number(max));
+        if (min !== null && min !== undefined) allMinTemps.push(Number(min));
+      });
+    });
+
+    const maxTemp = Math.max(...allMaxTemps);
+    const minTemp = Math.min(...allMinTemps);
+    const avgTemp = (allMaxTemps.reduce((a, b) => a + b, 0) + allMinTemps.reduce((a, b) => a + b, 0)) / (allMaxTemps.length + allMinTemps.length);
+    const tempRange = allMaxTemps.map((max, i) => max - allMinTemps[i]).reduce((a, b) => a + b, 0) / allMaxTemps.length;
+
+    return {
+      maxTemp: `${maxTemp.toFixed(1)}°C`,
+      minTemp: `${minTemp.toFixed(1)}°C`,
+      avgTemp: `${avgTemp.toFixed(1)}°C`,
+      tempRange: `${tempRange.toFixed(1)}°C`,
+    };
+  }, [weatherData, selectedCities]);
+
+  // Color palette for cities
+  const cityColors: Record<string, { max: string; min: string }> = {
+    sapporo: { max: '#ef4444', min: '#3b82f6' },
+    sendai: { max: '#f97316', min: '#6366f1' },
+    tokyo: { max: '#eab308', min: '#8b5cf6' },
+    nagoya: { max: '#22c55e', min: '#a855f7' },
+    kanazawa: { max: '#14b8a6', min: '#ec4899' },
+    osaka: { max: '#06b6d4', min: '#f43f5e' },
+    hiroshima: { max: '#0ea5e9', min: '#f59e0b' },
+    matsuyama: { max: '#6366f1', min: '#10b981' },
+    fukuoka: { max: '#8b5cf6', min: '#f97316' },
   };
 
   return (

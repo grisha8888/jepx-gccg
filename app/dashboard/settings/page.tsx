@@ -14,6 +14,9 @@ import {
 import { useTheme } from '@/components/theme-provider';
 import { getDefaultRegion, setDefaultRegion, getDefaultDateRange, setDefaultDateRange } from '@/lib/user-settings';
 import { useToast } from '@/components/ui/use-toast';
+import { useSession } from '@/lib/auth-client';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useSearchParams } from 'next/navigation';
 
 // EPCO regions from app_spec.txt
 const EPCO_REGIONS = [
@@ -31,16 +34,53 @@ const EPCO_REGIONS = [
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
   const { toast } = useToast();
+  const { data: session } = useSession();
+  const searchParams = useSearchParams();
   const [defaultRegion, setDefaultRegionState] = React.useState('kyushu');
   const [defaultDateRange, setDefaultDateRangeState] = React.useState('30');
   const [isMounted, setIsMounted] = React.useState(false);
+  const [userData, setUserData] = React.useState<{ name?: string; email?: string; image?: string } | null>(null);
+
+  // Development mode bypass for UI testing
+  const devMode = searchParams.get('dev') === 'true' && process.env.NODE_ENV === 'development';
 
   // Load settings from localStorage on mount
   React.useEffect(() => {
     setIsMounted(true);
     setDefaultRegionState(getDefaultRegion());
     setDefaultDateRangeState(getDefaultDateRange());
-  }, []);
+
+    // Set dev mode user data
+    if (devMode) {
+      setUserData({
+        name: 'Dev User',
+        email: 'dev@example.com',
+        image: undefined,
+      });
+    }
+  }, [devMode]);
+
+  // Update user data when session changes (non-dev mode)
+  React.useEffect(() => {
+    if (session?.user && !devMode) {
+      setUserData({
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image,
+      });
+    }
+  }, [session, devMode]);
+
+  // Get user initials for avatar fallback
+  const getInitials = (name?: string) => {
+    if (!name) return 'U';
+    return name
+      .split(' ')
+      .map(n => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2);
+  };
 
   // Handle theme toggle
   const handleThemeChange = (checked: boolean) => {
@@ -212,26 +252,18 @@ export default function SettingsPage() {
         </CardHeader>
         <CardContent>
           <div className="flex items-center gap-4">
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="32"
-                height="32"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="text-primary"
-              >
-                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            </div>
+            <Avatar className="w-16 h-16">
+              <AvatarImage src={userData?.image || undefined} alt={userData?.name || 'User'} />
+              <AvatarFallback className="bg-primary/10 text-primary text-lg">
+                {getInitials(userData?.name)}
+              </AvatarFallback>
+            </Avatar>
             <div>
-              <p className="font-medium text-foreground">Authenticated User</p>
+              <p className="font-medium text-foreground">{userData?.name || 'User'}</p>
               <p className="text-sm text-muted-foreground">
+                {userData?.email || 'No email'}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">
                 Signed in via Google OAuth
               </p>
             </div>

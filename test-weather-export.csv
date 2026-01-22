@@ -1,0 +1,4 @@
+date,sapporo_tmax,sapporo_tmin,sendai_tmax,sendai_tmin,tokyo_tmax,tokyo_tmin,nagoya_tmax,nagoya_tmin,kanazawa_tmax,kanazawa_tmin,osaka_tmax,osaka_tmin,hiroshima_tmax,hiroshima_tmin,matsuyama_tmax,matsuyama_tmin,fukuoka_tmax,fukuoka_tmin
+2026-01-20,5.2,-2.1,8.5,1.2,12.3,3.4,11.8,2.9,9.7,1.5,13.2,4.1,12.8,3.7,14.5,5.2,13.9,4.8
+2026-01-21,6.1,-1.5,9.2,2.1,13.1,4.2,12.5,3.4,10.5,2.1,14.1,5.2,13.5,4.3,15.2,6.1,14.5,5.5
+2026-01-22,4.8,-3.2,7.8,0.5,11.5,2.8,11.2,2.1,8.9,0.8,12.5,3.5,12.1,2.9,13.8,4.5,13.2,3.9

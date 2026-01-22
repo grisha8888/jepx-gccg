@@ -3,11 +3,13 @@
 import { signIn, useSession } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useToast } from '@/components/ui/use-toast';
 
 export default function Home() {
   const { data: session, isPending } = useSession();
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
+  const { toast } = useToast();
 
   // Ensure consistent rendering between server and client
   useEffect(() => {
@@ -29,6 +31,11 @@ export default function Home() {
       });
     } catch (error) {
       console.error('Sign in error:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Sign in failed',
+        description: error instanceof Error ? error.message : 'An error occurred during sign in. Please try again.',
+      });
     }
   };
 

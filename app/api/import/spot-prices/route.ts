@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { requireAuth } from '@/lib/auth-utils';
 import { db, spotPrices, NewSpotPrice } from '@/lib/db';
 import { parse } from 'csv-parse/sync';
+import { eq } from 'drizzle-orm';
 
 // Expected CSV columns for JEPX spot prices
 // datetime, date, period_id, system_price, hokkaido_price, tohoku_price, tokyo_price,
@@ -43,6 +44,8 @@ export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
+    const overwriteStr = formData.get('overwrite') as string | null;
+    const overwrite = overwriteStr === 'true';
 
     if (!file) {
       return NextResponse.json(
@@ -151,9 +154,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Insert records (with conflict handling - skip duplicates based on datetime)
+    // Insert records (with conflict handling based on overwrite option)
     let insertedCount = 0;
     let skippedCount = 0;
+    let updatedCount = 0;
 
     // Process in batches to avoid overwhelming the database
     const batchSize = 100;
@@ -161,15 +165,33 @@ export async function POST(request: NextRequest) {
       const batch = spotPriceRecords.slice(i, i + batchSize);
 
       try {
-        // Use onConflictDoNothing to skip duplicate datetimes
-        const result = await db
-          .insert(spotPrices)
-          .values(batch)
-          .onConflictDoNothing({ target: spotPrices.datetime })
-          .returning({ id: spotPrices.id });
+        if (overwrite) {
+          // Delete existing records with matching datetimes, then insert
+          for (const record of batch) {
+            await db
+              .delete(spotPrices)
+              .where(eq(spotPrices.datetime, record.datetime));
 
-        insertedCount += result.length;
-        skippedCount += batch.length - result.length;
+            const result = await db
+              .insert(spotPrices)
+              .values(record)
+              .returning({ id: spotPrices.id });
+
+            if (result.length > 0) {
+              updatedCount++;
+            }
+          }
+        } else {
+          // Use onConflictDoNothing to skip duplicate datetimes
+          const result = await db
+            .insert(spotPrices)
+            .values(batch)
+            .onConflictDoNothing({ target: spotPrices.datetime })
+            .returning({ id: spotPrices.id });
+
+          insertedCount += result.length;
+          skippedCount += batch.length - result.length;
+        }
       } catch (dbError) {
         console.error('Database insert error:', dbError);
         return NextResponse.json(
@@ -185,12 +207,15 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: `Successfully processed ${spotPriceRecords.length} records`,
+      message: overwrite
+        ? `Successfully processed ${spotPriceRecords.length} records (${updatedCount} overwritten)`
+        : `Successfully processed ${spotPriceRecords.length} records`,
       stats: {
         totalRows: records.length,
         validRecords: spotPriceRecords.length,
-        inserted: insertedCount,
-        skipped: skippedCount, // Duplicates that were skipped
+        inserted: overwrite ? 0 : insertedCount,
+        updated: overwrite ? updatedCount : 0,
+        skipped: overwrite ? 0 : skippedCount, // Duplicates that were skipped
         parseErrors: errors.length,
       },
       errors: errors.length > 0 ? errors.slice(0, 10) : undefined, // Return first 10 parse errors

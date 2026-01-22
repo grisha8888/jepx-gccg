@@ -12,10 +12,21 @@ interface ImportResult {
     totalRows: number;
     validRecords: number;
     inserted: number;
+    updated?: number;
     skipped: number;
     parseErrors: number;
   };
   errors?: string[];
+  error?: string;
+}
+
+interface DuplicateCheckResult {
+  success: boolean;
+  hasDuplicates: boolean;
+  duplicateCount: number;
+  totalRecords: number;
+  duplicateDatetimes: string[];
+  allDuplicateDatetimes: string[];
   error?: string;
 }
 
@@ -73,25 +84,41 @@ export default function ImportPage() {
   const [selectedImportType, setSelectedImportType] = useState<ImportType>('spot-prices');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isCheckingDuplicates, setIsCheckingDuplicates] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
+  const [duplicateCheck, setDuplicateCheck] = useState<DuplicateCheckResult | null>(null);
+  const [overwriteMode, setOverwriteMode] = useState<boolean>(false);
+  const [showDuplicateWarning, setShowDuplicateWarning] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const currentConfig = importConfigs.find(c => c.id === selectedImportType)!;
 
-  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
       setSelectedFile(file);
       setResult(null); // Clear previous result
+      setDuplicateCheck(null); // Clear previous duplicate check
+      setShowDuplicateWarning(false);
+      setOverwriteMode(false);
+
+      // Check for duplicates
+      await checkForDuplicates(file);
     }
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handleDrop = async (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     const file = event.dataTransfer.files?.[0];
     if (file && file.name.endsWith('.csv')) {
       setSelectedFile(file);
       setResult(null);
+      setDuplicateCheck(null);
+      setShowDuplicateWarning(false);
+      setOverwriteMode(false);
+
+      // Check for duplicates
+      await checkForDuplicates(file);
     }
   };
 
@@ -99,15 +126,45 @@ export default function ImportPage() {
     event.preventDefault();
   };
 
+  const checkForDuplicates = async (file: File) => {
+    setIsCheckingDuplicates(true);
+
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await fetch(`${currentConfig.endpoint}/check-duplicates`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      const data: DuplicateCheckResult = await response.json();
+
+      if (data.success && data.hasDuplicates) {
+        setDuplicateCheck(data);
+        setShowDuplicateWarning(true);
+      }
+    } catch (error) {
+      console.error('Duplicate check failed:', error);
+      // If duplicate check fails, we'll just proceed with import
+    } finally {
+      setIsCheckingDuplicates(false);
+    }
+  };
+
   const handleUpload = async () => {
     if (!selectedFile) return;
 
     setIsUploading(true);
     setResult(null);
+    setShowDuplicateWarning(false);
 
     try {
       const formData = new FormData();
       formData.append('file', selectedFile);
+      if (overwriteMode) {
+        formData.append('overwrite', 'true');
+      }
 
       const response = await fetch(currentConfig.endpoint, {
         method: 'POST',
@@ -119,6 +176,7 @@ export default function ImportPage() {
 
       const data = await response.json();
       setResult(data);
+      setDuplicateCheck(null); // Clear duplicate check after upload
     } catch (error) {
       setResult({
         success: false,
@@ -133,6 +191,9 @@ export default function ImportPage() {
   const handleClearFile = () => {
     setSelectedFile(null);
     setResult(null);
+    setDuplicateCheck(null);
+    setShowDuplicateWarning(false);
+    setOverwriteMode(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -142,6 +203,9 @@ export default function ImportPage() {
     setSelectedImportType(type);
     setSelectedFile(null);
     setResult(null);
+    setDuplicateCheck(null);
+    setShowDuplicateWarning(false);
+    setOverwriteMode(false);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
@@ -245,6 +309,80 @@ export default function ImportPage() {
             )}
           </div>
 
+          {/* Duplicate Warning */}
+          {showDuplicateWarning && duplicateCheck && (
+            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="h-5 w-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                <div className="flex-1">
+                  <p className="font-medium text-amber-800">
+                    {duplicateCheck.duplicateCount} duplicate record(s) detected
+                  </p>
+                  <p className="text-sm text-amber-700 mt-1">
+                    This file contains {duplicateCheck.duplicateCount} record(s) that already exist in the database.
+                  </p>
+
+                  {duplicateCheck.duplicateDatetimes.length > 0 && (
+                    <details className="mt-2">
+                      <summary className="text-xs text-amber-600 cursor-pointer hover:text-amber-800">
+                        View duplicate dates (first {Math.min(10, duplicateCheck.duplicateDatetimes.length)})
+                      </summary>
+                      <ul className="text-xs text-amber-700 mt-1 space-y-1 max-h-24 overflow-y-auto bg-amber-100 rounded p-2">
+                        {duplicateCheck.duplicateDatetimes.map((dt, idx) => (
+                          <li key={idx}>
+                            {new Date(dt).toLocaleString()}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
+
+                  <div className="mt-3 flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setOverwriteMode(false);
+                        setShowDuplicateWarning(false);
+                      }}
+                      className="bg-white"
+                    >
+                      Skip Duplicates
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setOverwriteMode(true);
+                        setShowDuplicateWarning(false);
+                      }}
+                      className="bg-white text-amber-700 border-amber-300 hover:bg-amber-100"
+                    >
+                      Overwrite Duplicates
+                    </Button>
+                  </div>
+
+                  <p className="text-xs text-amber-600 mt-2">
+                    {overwriteMode
+                      ? "⚠️ Existing records will be updated with new values"
+                      : "ℹ️ Duplicate records will be skipped (default)"
+                    }
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Duplicate Check Loading */}
+          {isCheckingDuplicates && (
+            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div className="flex items-center gap-3">
+                <Loader2 className="h-5 w-5 text-blue-500 animate-spin" />
+                <p className="text-sm text-blue-700">Checking for duplicates...</p>
+              </div>
+            </div>
+          )}
+
           {/* Expected Format Info */}
           <div className="bg-gray-50 rounded-lg p-4 text-sm">
             <p className="font-medium text-gray-700 mb-2">Expected CSV Format:</p>
@@ -308,8 +446,12 @@ export default function ImportPage() {
                         <p className="font-semibold text-gray-900">{result.stats.validRecords}</p>
                       </div>
                       <div className="bg-white rounded p-2 text-center">
-                        <p className="text-gray-500">Inserted</p>
-                        <p className="font-semibold text-green-600">{result.stats.inserted}</p>
+                        <p className="text-gray-500">
+                          {result.stats.updated !== undefined && result.stats.updated > 0 ? 'Updated' : 'Inserted'}
+                        </p>
+                        <p className={`font-semibold ${result.stats.updated !== undefined && result.stats.updated > 0 ? 'text-blue-600' : 'text-green-600'}`}>
+                          {result.stats.updated !== undefined && result.stats.updated > 0 ? result.stats.updated : result.stats.inserted}
+                        </p>
                       </div>
                       <div className="bg-white rounded p-2 text-center">
                         <p className="text-gray-500">Skipped</p>

@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Asset {
   id: number;
@@ -49,6 +50,7 @@ interface FormErrors {
 
 export default function NewSimulationPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [assets, setAssets] = React.useState<Asset[]>([]);
@@ -78,9 +80,20 @@ export default function NewSimulationPage() {
         if (response.ok) {
           const data = await response.json();
           setAssets(data.assets || []);
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Failed to load battery assets',
+          });
         }
       } catch (err) {
         console.error('Error fetching assets:', err);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to load battery assets',
+        });
       } finally {
         setIsLoadingAssets(false);
       }
@@ -92,9 +105,20 @@ export default function NewSimulationPage() {
         if (response.ok) {
           const data = await response.json();
           setStrategies(data.strategies || []);
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'Failed to load trading strategies',
+          });
         }
       } catch (err) {
         console.error('Error fetching strategies:', err);
+        toast({
+          variant: 'destructive',
+          title: 'Error',
+          description: 'Failed to load trading strategies',
+        });
       } finally {
         setIsLoadingStrategies(false);
       }
@@ -102,7 +126,7 @@ export default function NewSimulationPage() {
 
     fetchAssets();
     fetchStrategies();
-  }, []);
+  }, [toast]);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -193,7 +217,13 @@ export default function NewSimulationPage() {
       // Redirect to simulations list on success
       router.push('/dashboard/simulations');
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Failed to create simulation');
+      const errorMessage = error instanceof Error ? error.message : 'Failed to create simulation';
+      setSubmitError(errorMessage);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: errorMessage,
+      });
     } finally {
       setIsSubmitting(false);
     }

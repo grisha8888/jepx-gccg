@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/components/ui/use-toast';
 
 interface FormData {
   name: string;
@@ -40,6 +41,7 @@ interface FormErrors {
 
 export default function NewStrategyPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [formData, setFormData] = React.useState<FormData>({
@@ -153,7 +155,13 @@ export default function NewStrategyPage() {
       // Redirect to strategies list on success
       router.push('/dashboard/strategies');
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Failed to create strategy');
+      const errorMessage = error instanceof Error ? error.message : 'Failed to create strategy';
+      setSubmitError(errorMessage);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: errorMessage,
+      });
     } finally {
       setIsSubmitting(false);
     }

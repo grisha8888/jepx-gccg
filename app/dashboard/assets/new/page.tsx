@@ -14,6 +14,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useToast } from '@/components/ui/use-toast';
 
 const EPCO_REGIONS = [
   { value: 'hokkaido', label: 'Hokkaido' },
@@ -53,6 +54,7 @@ interface FormErrors {
 
 export default function NewAssetPage() {
   const router = useRouter();
+  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [submitError, setSubmitError] = React.useState<string | null>(null);
@@ -161,10 +163,14 @@ export default function NewAssetPage() {
     setIsSubmitting(true);
 
     try {
+      // Check if we're in dev mode (URL has dev=true)
+      const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
       const response = await fetch('/api/assets', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
         },
         body: JSON.stringify({
           name: formData.name.trim(),
@@ -184,10 +190,16 @@ export default function NewAssetPage() {
         throw new Error(data.message || 'Failed to create asset');
       }
 
-      // Redirect to assets list on success
-      router.push('/dashboard/assets');
+      // Redirect to assets list on success (preserve dev mode)
+      router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets');
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'Failed to create asset');
+      const errorMessage = error instanceof Error ? error.message : 'Failed to create asset';
+      setSubmitError(errorMessage);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: errorMessage,
+      });
     } finally {
       setIsSubmitting(false);
     }

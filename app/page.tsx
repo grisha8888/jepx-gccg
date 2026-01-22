@@ -127,13 +127,18 @@ export default function Home() {
   const isLoading = mounted && isPending;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-8">
-        <div className="text-center space-y-2">
-          <h1 className="text-4xl font-bold">JEPX Shadow Trading</h1>
-          <p className="text-muted-foreground">
-            Battery energy storage arbitrage simulation for the Japan Electric Power Exchange
-            wholesale electricity market.
+    <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-950 dark:to-slate-900 p-4">
+      <div className="w-full max-w-md">
+        {/* Logo/Header Section */}
+        <div className="text-center mb-8 space-y-3">
+          <div className="mx-auto w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+            <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+            </svg>
+          </div>
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-50">JEPX Shadow Trading</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
+            Battery energy storage arbitrage simulation for the Japan Electric Power Exchange wholesale electricity market.
           </p>
         </div>
 

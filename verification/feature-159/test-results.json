@@ -1,0 +1,112 @@
+{
+  "featureId": 159,
+  "featureName": "Final Application Smoke Test",
+  "timestamp": "2026-01-22T13:11:25.848Z",
+  "tests": [
+    {
+      "name": "Next.js dev server starts successfully",
+      "category": "startup",
+      "status": "PASSED"
+    },
+    {
+      "name": "No compilation errors",
+      "category": "startup",
+      "status": "PASSED"
+    },
+    {
+      "name": "Homepage loads with status 200",
+      "category": "homepage",
+      "status": "PASSED"
+    },
+    {
+      "name": "Login form is visible and functional",
+      "category": "homepage",
+      "status": "PASSED"
+    },
+    {
+      "name": "Page title is correct",
+      "category": "homepage",
+      "status": "PASSED"
+    },
+    {
+      "name": "Meta description is present",
+      "category": "homepage",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/prices redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/demand redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/weather redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/assets redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/strategies redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/simulations redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "/dashboard/settings redirects to login when unauthenticated",
+      "category": "security",
+      "status": "PASSED"
+    },
+    {
+      "name": "No critical console errors on homepage",
+      "category": "console",
+      "status": "PASSED"
+    },
+    {
+      "name": "Page loads correctly on mobile (375x667)",
+      "category": "responsive",
+      "status": "PASSED"
+    },
+    {
+      "name": "Page loads correctly on desktop (1280x720)",
+      "category": "responsive",
+      "status": "PASSED"
+    },
+    {
+      "name": "CSS stylesheets load successfully",
+      "category": "assets",
+      "status": "PASSED"
+    },
+    {
+      "name": "JavaScript bundles load successfully",
+      "category": "assets",
+      "status": "PASSED"
+    },
+    {
+      "name": "Favicon is present",
+      "category": "assets",
+      "status": "PASSED"
+    }
+  ],
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  }
+}

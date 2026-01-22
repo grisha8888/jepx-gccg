@@ -111,7 +111,11 @@ export default function StrategyDetailPage() {
   React.useEffect(() => {
     async function fetchStrategy() {
       try {
-        const response = await fetch(`/api/strategies/${params.id}`);
+        const response = await fetch(`/api/strategies/${params.id}`, {
+          headers: {
+            ...(isDevMode && { 'x-dev-mode': 'true' }),
+          },
+        });
         if (response.ok) {
           const data = await response.json();
           setStrategy(data.strategy);
@@ -132,7 +136,7 @@ export default function StrategyDetailPage() {
     if (params.id) {
       fetchStrategy();
     }
-  }, [params.id]);
+  }, [params.id, isDevMode]);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};

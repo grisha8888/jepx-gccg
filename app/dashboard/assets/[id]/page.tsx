@@ -32,14 +32,14 @@ export default function AssetDetailPage() {
 
   const assetId = params?.id as string;
 
+  // Check if we're in dev mode once on mount
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
   React.useEffect(() => {
     async function fetchAsset() {
       if (!assetId) return;
 
       try {
-        // Check if we're in dev mode (URL has dev=true)
-        const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
-
         const response = await fetch(`/api/assets/${assetId}`, {
           headers: isDevMode ? { 'x-dev-mode': 'true' } : {},
         });
@@ -171,8 +171,6 @@ export default function AssetDetailPage() {
   const handleDelete = async () => {
     setIsDeleting(true);
     try {
-      const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
-
       const response = await fetch(`/api/assets/${assetId}`, {
         method: 'DELETE',
         headers: isDevMode ? { 'x-dev-mode': 'true' } : {},
@@ -244,7 +242,7 @@ export default function AssetDetailPage() {
           </div>
         </div>
         <div className="flex gap-2">
-          <Link href={`/dashboard/assets/${asset.id}/edit`}>
+          <Link href={`/dashboard/assets/${asset.id}/edit${isDevMode ? '?dev=true' : ''}`}>
             <Button variant="outline">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

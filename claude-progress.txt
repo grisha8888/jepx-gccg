@@ -6307,3 +6307,38 @@ The resolution toggle was already fully implemented in app/dashboard/prices/page
 **Feature #26 Status: PASSED**
 - Commit: 1a78c08
 - Progress: 71/135 features passing (52.6%)
+[Testing] 2026-01-22 12:22 - Feature #116 regression test: PASSED ✅
+
+### Feature #116: No console errors in normal operation
+
+**Verification Steps Completed:**
+1. ✅ Opened browser console
+2. ✅ Navigated through all main pages:
+   - Dashboard
+   - Prices
+   - Assets (viewed asset details)
+   - Simulations
+   - Strategies
+   - Settings
+   - Demand
+   - Weather
+3. ✅ Performed read operations on assets
+4. ✅ Used AI chat (sent 'Explain JEPX trading basics')
+5. ✅ Verified no errors in console
+6. ✅ Verified no warnings (except expected dev messages)
+
+**Console Status:**
+- Zero JavaScript application errors
+- Zero warnings
+- Only expected Fast Refresh messages in development mode
+
+**Screenshot:**
+- feature-116-console-error-test-complete.png
+
+**Status:**
+- Feature #116: PASSED ✅
+- No regression detected
+- All pages load without console errors
+
+[Testing] Session complete - verified feature #116
+

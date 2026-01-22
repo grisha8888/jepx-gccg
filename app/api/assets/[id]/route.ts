@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { batteryAssets } from '@/lib/db/schema';
-import { eq, and } from 'drizzle-orm';
+import { batteryAssets, simulations } from '@/lib/db/schema';
+import { eq, and, count } from 'drizzle-orm';
 import { requireAuth } from '@/lib/auth-utils';
 
 // GET /api/assets/[id] - Get a single battery asset by ID
@@ -180,14 +180,46 @@ export async function DELETE(
       );
     }
 
+    const asset = existing[0];
+
+    // Check for dependent simulations
+    const simulationCount = await db
+      .select({ count: count() })
+      .from(simulations)
+      .where(eq(simulations.batteryAssetId, assetId))
+      .then((rows) => rows[0]?.count || 0);
+
+    if (simulationCount > 0) {
+      return NextResponse.json(
+        {
+          error: `Cannot delete asset "${asset.name}" because it is used in ${simulationCount} simulation${simulationCount > 1 ? 's' : ''}. Please delete the related simulations first.`,
+          hasDependencies: true,
+          simulationCount,
+        },
+        { status: 409 } // Conflict status code
+      );
+    }
+
     // Delete the asset
     await db
       .delete(batteryAssets)
       .where(eq(batteryAssets.id, assetId));
 
     return NextResponse.json({ success: true, message: 'Asset deleted' });
-  } catch (error) {
+  } catch (error: any) {
     console.error('Error deleting asset:', error);
+
+    // Check if it's a foreign key constraint error
+    if (error?.code === '23503') {
+      return NextResponse.json(
+        {
+          error: 'Cannot delete asset because it is referenced by other records (simulations, strategies, etc.). Please delete these records first.',
+          hasDependencies: true,
+        },
+        { status: 409 }
+      );
+    }
+
     return NextResponse.json(
       { error: 'Failed to delete asset' },
       { status: 500 }

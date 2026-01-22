@@ -190,7 +190,8 @@ export default function AssetDetailPage() {
 
       // Redirect to assets list after a short delay
       setTimeout(() => {
-        router.push('/dashboard/assets');
+        const redirectUrl = isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets';
+        router.push(redirectUrl);
       }, 1000);
     } catch (err) {
       toast({

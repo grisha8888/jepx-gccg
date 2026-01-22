@@ -6104,3 +6104,111 @@ feature for demand and weather data, making all three market data types exportab
 ### Feature #43 Status: PASSED ✅
 
 
+
+[Testing] 2026-01-22 12:13 - Feature #43: User can delete battery asset - PASSED ✅
+
+## Implementation Summary
+
+### Feature #43: User can delete battery asset with confirmation
+
+#### Implementation Steps
+
+1. **Added Alert Dialog Component**
+   - Created components/ui/alert-dialog.tsx
+   - Installed @radix-ui/react-alert-dialog package
+
+2. **Updated API (app/api/assets/[id]/route.ts)**
+   - Added simulations import for dependency checking
+   - DELETE handler now checks for dependent simulations before deletion
+   - Returns 409 Conflict status with helpful error when asset is in use
+   - Handles foreign key constraint errors gracefully
+
+3. **Updated Frontend (app/dashboard/assets/[id]/page.tsx)**
+   - Already had delete functionality implemented
+   - Two-step confirmation UI (Delete button -> Confirm/Cancel buttons)
+   - Loading spinner during deletion
+   - Success/error toast notifications
+
+#### Testing Results
+
+**Test 1: Delete asset without dependencies - PASSED ✅**
+- Created test asset "TEST_73_DELETE_ASSET_NO_SIMS"
+- Clicked Delete button
+- Confirmed deletion in confirmation dialog
+- Asset deleted successfully
+- Redirected to assets list
+- Success toast: "Asset deleted - TEST_73_DELETE_ASSET_NO_SIMS has been successfully deleted"
+
+**Test 2: Dependency error handling - PASSED ✅**
+- Attempted to delete asset "TEST_90_SUCCESS_TOAST_VERIFY" (has simulations)
+- Confirmation dialog appeared correctly
+- Confirmed deletion
+- Error toast displayed: "Cannot delete asset 'TEST_90_SUCCESS_TOAST_VERIFY' because it is used in 1 simulation. Please delete the related simulations first."
+- API returned 409 Conflict status
+- Asset was NOT deleted (correct behavior)
+
+**Test 3: Cancel functionality - PASSED ✅**
+- Clicked Delete button
+- Clicked Cancel button in confirmation dialog
+- Confirmation dialog disappeared
+- Asset was NOT deleted
+- Returned to normal detail view
+
+#### Verification Checklist
+- ✅ Delete button visible on asset detail page
+- ✅ Clicking Delete shows confirmation dialog
+- ✅ Cancel button works correctly
+- ✅ Confirm Delete button triggers deletion
+- ✅ Loading state shows during deletion
+- ✅ Success toast appears after deletion
+- ✅ Redirect to assets list after deletion
+- ✅ Asset removed from database
+- ✅ Dependency check prevents deleting assets in use
+- ✅ Helpful error message for dependencies
+- ✅ No console errors
+
+#### Screenshots
+- feature-73-asset-detail-before-delete.png
+- feature-73-delete-confirmation-dialog.png
+- feature-73-delete-confirmation-test-asset.png
+- feature-73-after-delete-success.png
+- feature-73-dependency-error-handling.png
+
+#### Status
+- Feature #43: PASSING ✅
+- Commit: 015160e
+- Progress: 67/135 features passing (49.6%)
+
+
+[Testing] Session complete - verified feature #131
+
+## Feature #131: Empty search returns all results - VERIFIED PASSING ✅
+
+### Verification Summary
+
+Feature #131 "Empty search returns all results" (Clearing search shows all items) was verified with browser automation.
+
+### Test Results
+
+✅ Step 1: Navigate to assets list with some assets
+✅ Step 2: Enter search term to filter (searched for "TEST")
+✅ Step 3: Clear the search field (clicked X button)
+✅ Step 4: Verify all assets are shown again
+
+### Additional Implementation
+
+While working on this session, I also enhanced the delete functionality (feature #43):
+- Fixed redirect to preserve dev=true parameter after deletion
+- Verified delete confirmation dialog works correctly
+- Verified toast notifications appear
+- Tested with multiple assets created and deleted successfully
+
+### Screenshots
+- feature-131-search-cleared-all-assets.png
+- feature-131-assets-list.png
+- feature-131-delete-confirmation-dialog.png (and related delete test screenshots)
+
+### Status
+- Feature #131: PASSED ✅
+- Feature #43 (Delete asset): Already passing, enhanced with dev mode redirect fix
+

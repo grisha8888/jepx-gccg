@@ -3897,3 +3897,95 @@ From `app/globals.css` (lines 61-63):
 
 [Testing] Session complete - Feature #109 verified - still passing
 
+## Session - Testing Agent (Feature #103 Regression)
+
+### Feature #103: Error toast on API failure - REGRESSION FOUND AND FIXED
+
+#### Regression Detected
+Feature #103 was marked as passing but error toasts were NOT appearing when API calls failed.
+
+#### Root Cause
+The sign-in button's error handler was using try-catch, but better-auth's signIn.social()
+doesn't throw exceptions. Instead, it returns a {data, error} object where error needs to be
+checked explicitly.
+
+The original code never executed the toast because better-auth doesn't throw.
+
+#### Fix Applied
+Modified app/page.tsx to:
+1. Import and use the useToast hook
+2. Check result.error instead of using try-catch
+3. Extract actual error message from result.error.message
+4. Display helpful error toast with destructive variant
+
+#### Verification Results (All Passed)
+- Step 1: Created scenario where API fails - Clicked sign-in button (Google OAuth not configured)
+- Step 2: Triggered the action - Button click triggered API call
+- Step 3: Verified error toast appears - Toast appeared with 'Sign in failed' title
+- Step 4: Verified error message is helpful - Message shows actual error details from API
+
+#### Console Output
+- API Call: POST /api/auth/sign-in/social
+- Response: 403 FORBIDDEN
+- Error: {message: Invalid currentURL, status: 403, statusText: FORBIDDEN}
+- Toast displayed: YES
+
+#### Screenshot
+- .playwright-mcp/feature-103-step8-toast-appears-after-fix.png
+
+#### Status
+- Feature #103: PASSED (regression fixed)
+- Commit: f5c2042
+- Toast now appears correctly with helpful error messages when API calls fail
+
+[Testing] Session complete - Fixed regression in Feature #103 (Error toast on API failure)
+
+## Session - 2026-01-22 10:40 (Feature #79 - Single Feature Agent)
+
+### Feature #79: Simulation detail view - VERIFIED
+
+Note: Feature #79 was already implemented and passing. This session verified the simulation detail functionality.
+
+#### Verification Summary
+The simulation detail page and API endpoints are fully functional:
+
+1. **API Endpoint**: GET /api/simulations/[id]
+   - Returns simulation with daily results
+   - Includes battery asset details (name, region, power, energy, efficiency)
+   - Includes trading strategy details (name, type, description)
+   - Authentication with dev mode bypass working
+   - Verified with curl: Returns proper JSON with all fields
+
+2. **DELETE Endpoint**: DELETE /api/simulations/[id]
+   - Validates user ownership before deletion
+   - Returns 404 if simulation not found or does not belong to user
+   - Cascade delete handles daily results
+
+3. **Page**: /dashboard/simulations/[id]
+   - Displays simulation summary with 5 KPI cards:
+     - Net P&L (color-coded green/red based on value)
+     - Total Revenue (green)
+     - Total Cost (red)
+     - Total Cycles
+     - Average Daily P&L (color-coded)
+   - Battery Asset information card showing:
+     - Name, Region, Power Capacity, Energy Capacity, Round Trip Efficiency
+   - Trading Strategy information card showing:
+     - Name, Type, Description
+   - Delete simulation button with confirmation dialog
+   - Back to Simulations navigation link
+
+#### Screenshots
+- .playwright-mcp/feature-79-simulation-detail-page.png
+- .playwright-mcp/feature-79-final-verification.png
+
+#### Current Status
+- Feature #79: PASSED
+- Total Progress: 49/135 features passing (36.3%)
+
+#### Notes
+- No console errors during page load
+- All navigation links work correctly
+- Delete confirmation dialog appears and cancels properly
+- Authentication bypass works in dev mode
+

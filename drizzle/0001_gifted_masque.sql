@@ -1,0 +1,1 @@
+DROP INDEX IF EXISTS "spot_prices_date_idx";

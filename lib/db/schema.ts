@@ -83,9 +83,7 @@ export const spotPrices = pgTable('spot_prices', {
   shikokuPrice: decimal('shikoku_price', { precision: 10, scale: 2 }),
   kyushuPrice: decimal('kyushu_price', { precision: 10, scale: 2 }),
   contractedVolume: bigint('contracted_volume', { mode: 'number' }),
-}, (table) => ({
-  dateIdx: uniqueIndex('spot_prices_date_idx').on(table.date),
-}));
+});
 
 export const demand = pgTable('demand', {
   id: serial('id').primaryKey(),

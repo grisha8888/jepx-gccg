@@ -12914,3 +12914,103 @@ All date pickers default to sensible values (today and 30 days ago) consistently
 Progress: 113/135 features passing (83.7%)
 
 [Testing] Session complete - Feature #125 verified and passing - All date pickers have sensible defaults
+
+=== FEATURE #45 REGRESSION TEST VERIFICATION COMPLETE ===
+Date: 2026-01-22 17:35
+Feature: Asset active/inactive toggle
+Result: PASSED ✅ (No regression found)
+
+## Summary
+
+Successfully verified that users can toggle asset active status on the asset detail page.
+The toggle functionality works correctly in both directions (active → inactive and inactive → active).
+
+## Verification Steps Completed
+
+✅ Step 1: Navigate to asset detail
+   - Navigated to asset ID 36 (FEATURE_42_EDIT_TEST_ASSET)
+   - Asset detail page displayed correctly
+   - Initial status: Active (toggle checked)
+
+✅ Step 2: Verify active status toggle is visible
+   - Toggle switch visible in header section
+   - Status badge showing "Active"
+   - Toggle positioned next to asset name
+
+✅ Step 3: Toggle active to inactive
+   - Clicked toggle switch
+   - Status changed from "Active" to "Inactive"
+   - Toggle changed from checked to unchecked
+   - Toast notification: "Asset updated - 'FEATURE_42_EDIT_TEST_ASSET' is now inactive."
+   - Last Updated timestamp updated to Jan 22, 2026, 05:34 PM
+
+✅ Step 4: Verify status updates persist
+   - Navigated back to assets list
+   - Asset displayed with "Inactive" status badge
+   - Change persisted in list view
+
+✅ Step 5: Toggle back to active
+   - Returned to asset detail page
+   - Status still showing "Inactive"
+   - Clicked toggle switch
+   - Status changed from "Inactive" to "Active"
+   - Toggle changed from unchecked to checked
+   - Toast notification: "Asset updated - 'FEATURE_42_EDIT_TEST_ASSET' is now active."
+   - Last Updated timestamp updated to Jan 22, 2026, 05:35 PM
+
+✅ Step 6: Verify final status
+   - Asset returned to active state
+   - UI correctly reflects active status
+   - Toggle in checked position
+
+## Technical Verification
+
+**Console Errors:** None
+**Network Requests:** All successful
+- GET /api/assets (with dev mode header) - 200 OK
+- PUT /api/assets/36 (toggle to inactive) - 200 OK
+- GET /api/assets (refresh list) - 200 OK
+- GET /api/assets/36 (detail view) - 200 OK
+- PUT /api/assets/36 (toggle to active) - 200 OK
+
+**UI Responsiveness:** Instant toggle state changes
+**User Feedback:** Clear toast notifications for both directions
+**Data Persistence:** Changes persist across navigation
+
+## Implementation Details
+
+The toggle functionality works as follows:
+- Toggle switch located in asset detail page header
+- Click to toggle between active/inactive states
+- Instant UI update with visual feedback
+- Toast notification confirms status change
+- "Last Updated" timestamp updates automatically
+- Status badge changes color:
+  - Active: Green badge (bg-green-100 text-green-700)
+  - Inactive: Gray badge (bg-gray-100 text-gray-700)
+
+## Screenshots
+
+1. feature-45-step1-asset-active.png - Initial state with asset active
+2. feature-45-step2-asset-inactive.png - After toggling to inactive
+3. feature-45-step3-asset-active-again.png - After toggling back to active
+
+## Status: PASSED ✅ (No Regression)
+
+The asset active/inactive toggle functionality is fully working:
+- Toggle switch visible and accessible
+- Instant state changes
+- Clear visual feedback (status badge color, toggle position)
+- Toast notifications for user confirmation
+- Data persistence across navigation
+- No console errors
+- All API calls successful
+
+Progress: 111/135 features passing (82.2%)
+
+## Conclusion
+
+Feature #45 successfully verified. No regression detected.
+The toggle functionality works correctly in both directions and persists data properly.
+
+[Testing] Feature #102 regression test PASSED - Success toast appears on asset creation

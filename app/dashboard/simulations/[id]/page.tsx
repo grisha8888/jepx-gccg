@@ -21,6 +21,7 @@ import {
 } from 'recharts';
 import ReactMarkdown from 'react-markdown';
 import { DispatchScheduleHeatmap } from '@/components/dispatch-schedule-heatmap';
+import { useToast } from '@/components/ui/use-toast';
 
 // Status badge colors based on simulation status
 function getStatusBadge(status: string) {
@@ -118,6 +119,7 @@ export default function SimulationDetailPage() {
   const params = useParams();
   const router = useRouter();
   const simulationId = params.id as string;
+  const { toast } = useToast();
 
   const [simulation, setSimulation] = React.useState<SimulationData | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
@@ -159,13 +161,29 @@ export default function SimulationDetailPage() {
       });
 
       if (response.ok) {
-        router.push('/dashboard/simulations');
+        toast({
+          title: 'Simulation deleted',
+          description: `${simulation.name} has been successfully deleted`,
+        });
+        // Preserve dev parameter if present
+        const isDevMode = new URLSearchParams(window.location.search).has('dev');
+        router.push(isDevMode ? '/dashboard/simulations?dev=true' : '/dashboard/simulations');
       } else {
+        toast({
+          variant: 'destructive',
+          title: 'Delete failed',
+          description: 'Failed to delete simulation. Please try again.',
+        });
         setError('Failed to delete simulation');
         setIsDeleting(false);
         setShowDeleteConfirm(false);
       }
     } catch (err) {
+      toast({
+        variant: 'destructive',
+        title: 'Delete failed',
+        description: 'Failed to delete simulation. Please try again.',
+      });
       setError('Failed to delete simulation');
       setIsDeleting(false);
       setShowDeleteConfirm(false);

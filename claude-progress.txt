@@ -12667,3 +12667,101 @@ implemented to query the live database when OPENROUTER_API_KEY is
 configured. The implementation uses best practices with Drizzle ORM
 and proper function calling setup.
 
+
+=== FEATURE #25 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22 17:35
+Feature: Price explorer region filter works
+Result: VERIFIED PASSING ✅
+
+## Summary
+
+Feature #25 (Price explorer region filter) was successfully verified 
+through regression testing. The region filter works correctly and 
+updates the displayed prices when changed.
+
+## Verification Steps Completed
+
+✅ Step 1: Navigate to /dashboard/prices
+   - Page loaded successfully with dev mode
+   - Region filter dropdown visible and functional
+
+✅ Step 2: Select Kyushu region
+   - Kyushu was already selected (default)
+   - Chart title: "Price Chart - Kyushu"
+   - API call: /api/prices/spot?region=kyushu
+   - Kyushu price data displayed (Jan 22: 23.43 JPY/kWh avg)
+
+✅ Step 3: Verify chart shows Kyushu prices
+   - Chart rendered with Kyushu data
+   - Statistics updated:
+     - Price Spread: 41.49 JPY/kWh
+     - Average Price: 20.71 JPY/kWh
+     - Min Price: 7.69 JPY/kWh
+     - Max Price: 49.18 JPY/kWh
+   - Data table shows Kyushu prices
+
+✅ Step 4: Select Tokyo region
+   - Changed dropdown from Kyushu to Tokyo
+   - URL updated to: ?region=tokyo
+   - Chart title changed to: "Price Chart - Tokyo"
+   - API call: /api/prices/spot?region=tokyo
+   - Tokyo price data displayed (Jan 22: 23.68 JPY/kWh avg)
+
+✅ Step 5: Verify chart updates to show Tokyo prices
+   - Chart re-rendered with Tokyo data
+   - Statistics updated for Tokyo:
+     - Price Spread: 41.93 JPY/kWh
+     - Average Price: 20.93 JPY/kWh
+     - Min Price: 7.77 JPY/kWh
+     - Max Price: 49.70 JPY/kWh
+   - Data table shows Tokyo prices (different from Kyushu)
+
+✅ Step 6: Verify all 9 regions are available in filter
+   - Confirmed all regions present in dropdown:
+     1. System
+     2. Hokkaido
+     3. Tohoku
+     4. Tokyo
+     5. Chuubu
+     6. Hokuriku
+     7. Kansai
+     8. Chuugoku
+     9. Shikoku
+     10. Kyushu
+
+## Technical Verification
+
+**Console Errors:** None ✅
+**Network Requests:** All successful ✅
+- GET /api/auth/session - 200 OK
+- GET /api/prices/spot?region=kyushu - 200 OK
+- GET /api/prices/spot?region=tokyo - 200 OK
+- GET /api/prices/spot?region=kyushu (final) - 200 OK
+
+**UI Responsiveness:** Smooth region transitions ✅
+**Data Accuracy:** Different regions show different price data ✅
+**URL State:** Region parameter properly maintained in URL ✅
+
+## Evidence
+
+1. feature-25-step2-kyushu-initial.png - Initial Kyushu view
+2. feature-25-step3-tokyo-selected.png - Tokyo selected with updated chart
+3. feature-25-step4-kyushu-restored.png - Kyushu restored
+
+## Feature Status: PASSED ✅
+
+The price explorer region filter is fully functional:
+- All 9 EPCO regions available
+- Dropdown selection works correctly
+- Chart updates dynamically when region changes
+- Statistics recalculate for selected region
+- URL reflects current region selection
+- Data table shows correct region data
+- No console errors
+- All API calls successful
+
+Progress: 111/135 features passing (82.2%)
+
+## Conclusion
+
+Feature #25 regression test PASSED. No issues detected.

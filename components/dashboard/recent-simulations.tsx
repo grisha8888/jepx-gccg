@@ -143,9 +143,9 @@ export function RecentSimulations({ simulations = [], isLoading = false, error }
             <Link
               key={simulation.id}
               href={`/dashboard/simulations/${simulation.id}`}
-              className="block"
+              className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
             >
-              <div className="flex items-center justify-between p-4 rounded-lg border hover:bg-accent/50 transition-colors">
+              <div className="flex items-center justify-between p-4 rounded-lg border hover:bg-accent/50 transition-colors focus-visible:outline-none">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="font-medium">{simulation.name}</span>

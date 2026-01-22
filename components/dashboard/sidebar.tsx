@@ -161,7 +161,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
                   <button
                     onClick={() => toggleExpand(item.title)}
                     className={cn(
-                      'w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                      'w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                       isChildActive(item.children)
                         ? 'bg-accent text-accent-foreground'
                         : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
@@ -200,7 +200,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
                           <Link
                             href={getHref(child.href)}
                             className={cn(
-                              'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors',
+                              'flex items-center gap-3 px-3 py-2 rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                               isActive(child.href)
                                 ? 'bg-primary text-primary-foreground'
                                 : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
@@ -219,7 +219,7 @@ export function Sidebar({ collapsed = false, onToggle }: SidebarProps) {
                 <Link
                   href={getHref(item.href!)}
                   className={cn(
-                    'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                    'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                     isActive(item.href!)
                       ? 'bg-primary text-primary-foreground'
                       : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',

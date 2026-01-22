@@ -37,11 +37,37 @@ async function testSessionManagement() {
     console.log('Step 2: Logging in with test user credentials...');
     await page.fill('input[type="email"]', TEST_USER.email);
     await page.fill('input[type="password"]', TEST_USER.password);
+
+    // Take screenshot before clicking
+    await page.screenshot({ path: 'feature-153-before-login.png' });
+
     await page.click('button[type="submit"]');
 
-    // Wait for navigation to dashboard
-    await page.waitForURL('**/dashboard', { timeout: 5000 });
-    console.log('✅ Login successful - redirected to dashboard\n');
+    // Wait for navigation or error
+    try {
+      await Promise.race([
+        page.waitForURL('**/dashboard', { timeout: 5000 }),
+        page.waitForSelector('text=Invalid email or password', { timeout: 3000 })
+      ]);
+    } catch (e) {
+      // If neither happens, check current state
+      console.log('   Current URL after login attempt:', page.url());
+    }
+
+    const currentUrl = page.url();
+    if (currentUrl.includes('/dashboard')) {
+      console.log('✅ Login successful - redirected to dashboard\n');
+    } else {
+      console.log('❌ Login may have failed - still on page:', currentUrl);
+      await page.screenshot({ path: 'feature-153-login-failed.png' });
+
+      // Check for error message
+      const errorMessage = await page.locator('text=Invalid email or password').count();
+      if (errorMessage > 0) {
+        console.log('   Error message found: "Invalid email or password"');
+      }
+      throw new Error('Login failed');
+    }
 
     // STEP 3: Verify session cookie is set
     console.log('Step 3: Verifying session cookie is set...');
@@ -65,11 +91,11 @@ async function testSessionManagement() {
     await page.waitForLoadState('networkidle');
 
     // Verify we're still on dashboard (not redirected to login)
-    const currentUrl = page.url();
-    if (currentUrl.includes('/dashboard')) {
+    const afterRefreshUrl = page.url();
+    if (afterRefreshUrl.includes('/dashboard')) {
       console.log('✅ Session persists - still on dashboard after refresh');
     } else {
-      console.log('❌ Session lost - redirected to', currentUrl);
+      console.log('❌ Session lost - redirected to', afterRefreshUrl);
     }
     console.log('');
 

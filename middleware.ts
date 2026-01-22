@@ -11,7 +11,7 @@ import type { NextRequest } from 'next/server';
  * 4. Ensures sessions are refreshed periodically through Better Auth's built-in mechanisms
  */
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.url;
+  const pathname = request.nextUrl.pathname;
 
   // Define protected routes (all dashboard routes)
   const isProtectedRoute = pathname.startsWith('/dashboard');

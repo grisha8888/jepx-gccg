@@ -67,6 +67,24 @@ export default function NewStrategyPage() {
   // Check if we're in dev mode (URL has dev=true)
   const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
 
+  // Prevent navigation away during save operation
+  React.useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (isSubmitting) {
+        // Show confirmation dialog
+        e.preventDefault();
+        e.returnValue = ''; // Chrome requires this to show the dialog
+        return '';
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, [isSubmitting]);
+
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 

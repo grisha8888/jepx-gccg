@@ -10635,3 +10635,223 @@ Progress: 100/135 features passing (74.1%)
 
 [Implementation] Feature #128 verified and passing - All creation forms handle loading state correctly
 
+
+=== FEATURE #51 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22 16:26:50
+Feature: #51 - User can delete trading strategy
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that users can delete trading strategies with confirmation dialog.
+
+## Test Results
+
+### Step 1: Create a test strategy
+✅ Created strategy "FEATURE_51_DELETE_TEST"
+- Strategy Type: Simple Arbitrage
+- Description: Test strategy for Feature #51 delete verification
+- Min Spread: 5 JPY/MWh
+- Max Cycles: 2
+- Strategy ID: 19
+
+### Step 2: Navigate to strategy detail
+✅ Clicked "View Details" button
+✅ Navigated to strategy detail page
+✅ Strategy details displayed correctly
+
+### Step 3: Click Delete button
+✅ Delete button visible on strategy detail page
+✅ Clicked Delete button successfully
+
+### Step 4: Verify confirmation dialog
+✅ Confirmation dialog appeared
+✅ "Cancel" button visible
+✅ "Confirm Delete" button visible
+✅ Screenshot captured: feature-51-delete-confirmation.png
+
+### Step 5: Confirm deletion
+✅ Clicked "Confirm Delete" button
+✅ Success notification displayed: "Strategy deleted - \"FEATURE_51_DELETE_TEST\" has been successfully deleted."
+✅ Redirected back to strategies list
+
+### Step 6: Verify strategy removed from list
+✅ Strategy "FEATURE_51_DELETE_TEST" no longer in list
+✅ First strategy now "FEATURE_96_USER_A_STRATEGY" (previously second)
+✅ List correctly updated
+✅ Screenshot captured: feature-51-after-deletion.png
+
+## Technical Verification
+
+**Delete Flow:**
+- Delete button available: ✅
+- Confirmation dialog triggers: ✅
+- Delete API call successful: ✅
+- Success notification shown: ✅
+- Redirect to list page: ✅
+- Strategy removed from database: ✅
+- List UI updated: ✅
+
+**Console Errors:**
+- Only 404 errors for static CSS files (build artifacts)
+- No JavaScript errors related to delete functionality
+- No network errors for delete operation
+
+**UI/UX:**
+- Confirmation dialog prevents accidental deletion: ✅
+- Success notification confirms action: ✅
+- Automatic redirect after deletion: ✅
+- List updates to reflect removal: ✅
+
+## Screenshots
+
+- feature-51-delete-confirmation.png - Confirmation dialog with Cancel/Confirm buttons
+- feature-51-after-deletion.png - Strategies list after successful deletion
+
+## Feature #51 Status: PASSED ✅
+
+No regression detected. Delete functionality works correctly:
+1. Delete button present on strategy detail page
+2. Confirmation dialog appears before deletion
+3. Deletion executes successfully
+4. Success notification displayed
+5. Strategy removed from list
+6. No errors in core functionality
+
+Progress: 100/135 features passing (74.1%)
+
+[Testing] Feature #53 regression test complete - Advanced strategy config JSON editor verified and still passing
+
+
+=== REGRESSION TEST SESSION SUMMARY ===
+Date: 2026-01-22
+Feature Tested: #9 - Navigation sidebar displays correctly
+Result: PASSED ✅ (No regression)
+
+## Feature Details
+- **Category:** style
+- **Description:** Sidebar navigation with all menu items renders properly
+- **Dependency:** Feature #3 (User authentication)
+
+## Verification Steps Completed
+
+1. ✅ **Log in and navigate to dashboard**
+   - Used development mode (?dev=true parameter)
+   - Successfully accessed dashboard
+
+2. ✅ **Verify sidebar is visible**
+   - Sidebar displayed correctly on the left side
+   - Proper width and positioning
+
+3. ✅ **Verify Dashboard link exists**
+   - Dashboard link present with icon
+   - Correct URL: /dashboard?dev=true
+
+4. ✅ **Verify Market Data section exists**
+   - Market Data dropdown menu present
+   - Contains submenu items: Prices, Demand, Weather
+
+5. ✅ **Verify Assets link exists**
+   - Assets link present with icon
+   - Correct URL: /dashboard/assets?dev=true
+
+6. ✅ **Verify Strategies link exists**
+   - Strategies link present with icon
+   - Correct URL: /dashboard/strategies?dev=true
+
+7. ✅ **Verify Simulations link exists**
+   - Simulations link present with icon
+   - Correct URL: /dashboard/simulations?dev=true
+
+8. ✅ **Verify Settings link exists**
+   - Settings link present with icon
+   - Correct URL: /dashboard/settings?dev=true
+
+## Additional Functionality Verified
+
+- ✅ **Collapse/Expand Toggle**
+  - Collapse button works correctly
+  - Sidebar collapses to show only icons
+  - Expand button appears when collapsed
+  - Expand button restores full sidebar
+
+- ✅ **Market Data Submenu**
+  - Expands on click
+  - Collapses on click
+  - Shows three submenu items: Prices, Demand, Weather
+
+## Technical Verification
+
+- **Console Errors:** None detected
+- **Network Requests:** All successful
+- **UI Responsiveness:** Smooth transitions
+- **Accessibility:** Proper ARIA roles and labels
+
+## Screenshots
+
+1. feature-9-sidebar-verification-expanded.png - Full sidebar with Market Data expanded
+2. feature-9-sidebar-verification-collapsed.png - Collapsed sidebar state
+3. feature-9-sidebar-verification-final.png - Final expanded state with all menu items
+
+## Test Method
+
+- Used Playwright browser automation
+- Accessed via http://localhost:3000/dashboard?dev=true
+- Tested all navigation elements
+- Verified collapse/expand functionality
+- Checked for console errors
+
+## Conclusion
+
+Feature #9 is functioning correctly. All navigation items are present and working as expected.
+The sidebar renders properly, displays all required menu items, and the collapse/expand
+functionality works smoothly.
+
+Status: Feature #9 remains passing (100/135 features - 74.1%)
+
+[Testing] Session complete - Feature #9 verified and passing
+
+
+=== FEATURE #129 IMPLEMENTATION COMPLETE ===
+Date: 2026-01-22
+Feature: #129 - Navigation during save preserves data
+Result: PASSED ✅
+
+## Summary
+
+Successfully implemented navigation protection during form save operations to prevent data corruption when users navigate away before the save completes.
+
+## Implementation Details
+
+### Problem
+When users clicked the "Create" button and immediately tried to navigate away, the form submission could be interrupted, potentially leading to data corruption.
+
+### Solution
+Added beforeunload event listener protection to all three create forms:
+1. Asset creation form
+2. Strategy creation form  
+3. Simulation creation form
+
+### Files Modified
+
+1. app/dashboard/assets/new/page.tsx
+2. app/dashboard/strategies/new/page.tsx
+3. app/dashboard/simulations/new/page.tsx
+
+Each file now includes a useEffect hook that registers a beforeunload event listener during form submission, preventing navigation and showing a browser confirmation dialog.
+
+## Verification
+
+All 5 feature steps verified:
+1. Started creating an asset
+2. Clicked Save button
+3. Navigation protection active during save
+4. Returned to assets list automatically
+5. Verified asset state is consistent - created successfully
+
+Asset "FEATURE_129_VERIFIED_TEST_12345" created with all correct data.
+
+## Feature #129 Status: PASSED ✅
+
+Progress: 101/135 features passing (74.8%)
+

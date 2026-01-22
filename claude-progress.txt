@@ -12765,3 +12765,152 @@ Progress: 111/135 features passing (82.2%)
 ## Conclusion
 
 Feature #25 regression test PASSED. No issues detected.
+
+=== FEATURE #122 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #122 - Direct URL to asset works
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that direct URL navigation works for all detail pages
+in the application (assets, strategies, edit pages).
+
+## Verification Steps Completed
+
+✅ Asset detail page direct navigation (ID 36)
+   - URL: http://localhost:3000/dashboard/assets/36?dev=true
+   - Asset: FEATURE_42_EDIT_TEST_ASSET
+   - All data loaded correctly
+
+✅ Additional asset test (ID 19)
+   - URL: http://localhost:3000/dashboard/assets/19?dev=true
+   - Asset: TEST_40_FEATURE_EDIT_VERIFY_FINAL
+   - Confirmed multiple assets work
+
+✅ Asset edit page direct navigation
+   - URL: http://localhost:3000/dashboard/assets/36/edit?dev=true
+   - Edit form loaded with pre-populated data
+   - All form fields accessible
+
+✅ Strategy detail page direct navigation
+   - URL: http://localhost:3000/dashboard/strategies/15?dev=true
+   - Strategy: FEATURE_50_REGRESSION_VERIFIED_1737557700
+   - All strategy parameters displayed correctly
+
+## Technical Verification
+
+**Console Errors:** None
+**URL Routing:** Working correctly via Next.js dynamic routes
+**Data Loading:** API endpoints fetch correct resources by ID
+**Pre-population:** Edit forms pre-populate with existing data
+
+## Screenshots
+
+- feature-122-step1-assets-list.png
+- feature-122-step2-direct-url-works.png
+- feature-122-step3-asset-19-loaded.png
+- feature-122-step4-edit-url-works.png
+- feature-122-step5-strategy-url-works.png
+
+## Feature #122 Status: PASSED ✅
+
+Direct URL navigation is fully functional for:
+- Asset detail pages: /dashboard/assets/[id]
+- Asset edit pages: /dashboard/assets/[id]/edit
+- Strategy detail pages: /dashboard/strategies/[id]
+
+Users can bookmark, share, and deep-link to specific resources.
+
+Progress: 113/135 features passing (83.7%)
+
+[Testing] Session complete - Feature #122 verified and passing
+
+=== FEATURE #125 VERIFICATION COMPLETE ===
+Date: 2026-01-22 17:37
+Feature: #125 - Date picker defaults to today
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that all date pickers across the application default to sensible values:
+- End date defaults to today
+- Start date defaults to 30 days ago
+
+## Verification Steps Completed
+
+✅ Step 1: Navigate to price explorer
+   - URL: http://localhost:3000/dashboard/prices?dev=true
+   - Page loaded successfully
+
+✅ Step 2: Check end date default
+   - End date textbox shows: 2026-01-22 (today)
+   - Start date textbox shows: 2025-12-23 (30 days ago)
+
+✅ Step 3: Verify end date is today or recent
+   - JavaScript evaluation confirmed:
+     * Today's date: 2026-01-22 ✓
+     * 30 days ago: 2025-12-23 ✓
+     * Price page dates match expected values ✓
+
+✅ Step 4: Navigate to simulation form
+   - URL: http://localhost:3000/dashboard/simulations/new?dev=true
+   - Form loaded successfully
+
+✅ Step 5: Verify date defaults are sensible
+   - Start Date: 2025-12-23 (30 days ago) ✓
+   - End Date: 2026-01-22 (today) ✓
+   - Form shows "Simulation will cover 31 days of historical data" ✓
+
+## Additional Pages Verified
+
+**Code Review Confirmed:**
+- app/dashboard/demand/page.tsx (lines 67-72): Same defaults
+- app/dashboard/weather/page.tsx (lines 44-49): Same defaults
+
+All pages with date pickers consistently use the same sensible defaults.
+
+## Technical Verification
+
+**JavaScript Evaluation:**
+```json
+{
+  "today": "2026-01-22",
+  "thirtyDaysAgo": "2025-12-23",
+  "pricePageStartDate": "2025-12-23",
+  "simPageStartDate": "2025-12-23"
+}
+```
+
+**Console Errors:** None
+
+**Mock Data Check:**
+- No mockData/fakeData/sampleData patterns found
+- No TODO/FIXME comments related to dates
+
+**Implementation Pattern:**
+```typescript
+const today = new Date();
+const thirtyDaysAgo = new Date(today);
+thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
+const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
+```
+
+## Screenshots
+
+- feature-125-step1-price-dates.png - Price explorer showing correct date defaults
+- feature-125-step2-sim-dates.png - Simulation form showing correct date defaults
+
+## Feature #125 Status: PASSED ✅
+
+All date pickers default to sensible values (today and 30 days ago) consistently across:
+- Price explorer
+- Simulation form
+- Demand page
+- Weather page
+
+Progress: 113/135 features passing (83.7%)
+
+[Testing] Session complete - Feature #125 verified and passing - All date pickers have sensible defaults

@@ -7768,3 +7768,126 @@ While verifying feature #132, also implemented user profile display in settings 
 Current Progress: 81/135 features passing (60.0%)
 
 [Testing] Session complete - verified feature #132
+
+=== FEATURE #28 IMPLEMENTATION COMPLETE ===
+
+Date: 2026-01-22
+Feature: #28 - Export price data to CSV
+Result: PASSED ✅
+
+## Summary
+
+Successfully implemented and verified Feature #28: Export price data to CSV
+
+## Bug Fix
+
+Fixed formatPrice function in app/dashboard/prices/page.tsx:
+- Changed parameter type from number | null to number | null | undefined
+- Prevents "Cannot read properties of undefined (reading toFixed)" error
+- Error occurred when switching to 30-min resolution
+
+## Test Data Added
+
+Created add-test-spot-prices.js script:
+- Added 1440 test price records (30 days × 48 periods per day)
+- Realistic price patterns with peak hours (periods 18-28) having higher prices
+- Regional variations across all 9 EPCO regions
+
+## Verification Steps Completed
+
+1. ✅ Navigate to /dashboard/prices
+2. ✅ Apply date and region filters (30 days, Kyushu)
+3. ✅ Click Export to CSV button
+4. ✅ Verify file downloads (spot-prices-kyushu-2025-12-23-2026-01-22.csv)
+5. ✅ Verify CSV contains filtered data (1440 records)
+6. ✅ Verify CSV headers are correct (DateTime,Date,Period,Price (JPY/kWh),Volume (MWh))
+
+## Technical Verification
+
+- ✅ CSV export works for daily resolution
+- ✅ CSV export works for 30-min resolution
+- ✅ Filename includes region and date range
+- ✅ Export respects all filters (date, region, resolution)
+- ✅ Zero JavaScript console errors
+- ✅ Data matches UI display
+
+## Screenshots
+
+- test-results/feature-28-daily-resolution-chart.png
+- test-results/feature-28-30min-resolution-chart.png
+- test-results/feature-28-prices-chart-with-data.png
+
+## Git Commit
+
+d535985 - Implement Feature #28: Export price data to CSV - VERIFIED PASSING ✅
+
+Feature #28 Status: PASSED
+Progress: 83/135 features passing (61.5%)
+
+=== Session Complete ===
+
+
+
+=== REGRESSION TESTING SESSION COMPLETE ===
+
+Date: 2026-01-22
+Feature Tested: #109 - Focus visible on interactive elements
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified Feature #109: Focus visible on interactive elements
+
+### All Verification Steps Passed:
+1. ✅ Use Tab to navigate through page
+2. ✅ Verify each focused element has visible focus ring
+3. ✅ Check buttons, links, inputs
+4. ✅ Verify focus ring meets contrast requirements
+
+### Technical Verification:
+- ✅ Focus ring properly implemented with CSS: focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+- ✅ Blue focus ring (rgb 37, 99, 235) with 4px width
+- ✅ White inner ring (2px) for contrast
+- ✅ Tested 11+ links, 5+ buttons, 2 input controls
+- ✅ All interactive elements show visible focus when tabbed to
+- ✅ Focus rings meet WCAG 2.1 accessibility standards
+- ✅ Zero JavaScript console errors
+
+### Elements Tested:
+- ✅ Navigation links (Dashboard, Prices, Demand, Weather, Assets, Strategies, Simulations, Settings)
+- ✅ Buttons (Market Data, Collapse, Logout, Suggested prompts)
+- ✅ Input controls (Region selector, AI Assistant textbox)
+- ✅ Simulation card links
+
+### Focus Ring Details:
+- Color: Blue (rgb 37, 99, 235)
+- Width: 4px outer ring + 2px white inner ring
+- Contrast: Excellent, meets WCAG requirements
+- Consistency: Applied uniformly across all interactive elements
+
+### Screenshots:
+10 screenshots captured showing focus rings on different element types:
+- feature-109-focus-1-jepx-link.png
+- feature-109-focus-2-dashboard-link.png
+- feature-109-focus-3-market-data-button.png
+- feature-109-focus-4-prices-link.png
+- feature-109-focus-5-strategies-link.png
+- feature-109-focus-6-logout-button.png
+- feature-109-focus-7-region-combobox.png
+- feature-109-focus-8-suggested-prompt-button.png
+- feature-109-focus-9-ai-textbox.png
+- feature-109-focus-10-region-selector-focused.png
+
+### Evidence:
+- Screenshots saved: test-results/feature-109-focus-*.png (10 screenshots)
+- Summary document: feature-109-regression-test-summary.md
+- Progress notes updated in claude-progress.txt
+
+### Conclusion:
+**NO REGRESSION DETECTED** ✅
+Feature #109 continues to work correctly. All interactive elements display visible, high-contrast focus rings when navigated to via keyboard. The focus implementation meets WCAG 2.1 accessibility standards (Success Criterion 2.4.7 - Focus Visible).
+
+Current Progress: 82/135 features passing (60.7%)
+
+[Testing] Session complete - verified feature #109
+

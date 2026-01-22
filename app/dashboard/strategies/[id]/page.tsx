@@ -426,6 +426,31 @@ export default function StrategyDetailPage() {
                 </div>
               </CardContent>
             </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>Edit Trading Parameters</CardTitle>
+                <CardDescription>Strategy thresholds and limits</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="minSpreadThreshold">Min Spread Threshold (JPY/MWh)</Label>
+                  <Input
+                    id="minSpreadThreshold"
+                    name="minSpreadThreshold"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={formData.minSpreadThreshold}
+                    onChange={handleInputChange}
+                    className={errors.minSpreadThreshold ? 'border-destructive' : ''}
+                    placeholder="Optional minimum spread threshold"
+                  />
+                  {errors.minSpreadThreshold && <p className="text-sm text-destructive mt-1">{errors.minSpreadThreshold}</p>}
+                  <p className="text-xs text-muted-foreground mt-1">Minimum price spread required to trigger trading</p>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </form>
       )}

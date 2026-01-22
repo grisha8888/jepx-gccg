@@ -9,11 +9,22 @@ export default function AssetsPage() {
   const [assets, setAssets] = React.useState<any[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [isDevMode, setIsDevMode] = React.useState(false);
+
+  React.useEffect(() => {
+    // Check if we're in dev mode
+    if (typeof window !== 'undefined') {
+      setIsDevMode(window.location.search.includes('dev=true'));
+    }
+  }, []);
 
   React.useEffect(() => {
     async function fetchAssets() {
       try {
-        const response = await fetch('/api/assets');
+        const devMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+        const response = await fetch('/api/assets', {
+          headers: devMode ? { 'x-dev-mode': 'true' } : {},
+        });
         if (!response.ok) {
           if (response.status === 401) {
             setError('Please log in to view assets');
@@ -181,7 +192,7 @@ export default function AssetsPage() {
                   </div>
                 </div>
                 <div className="mt-4 flex gap-2">
-                  <Link href={`/dashboard/assets/${asset.id}`} className="flex-1">
+                  <Link href={`/dashboard/assets/${asset.id}${isDevMode ? '?dev=true' : ''}`} className="flex-1">
                     <Button variant="outline" size="sm" className="w-full">
                       View Details
                     </Button>

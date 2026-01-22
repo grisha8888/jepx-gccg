@@ -5,6 +5,6 @@ export default {
   out: './drizzle',
   driver: 'pg',
   dbCredentials: {
-    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/jepx_shadow_trading',
+    connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5433/jepx_shadow_trading',
   },
 } satisfies Config;

@@ -3,6 +3,7 @@ import { db } from '@/lib/db';
 import { simulations, batteryAssets, strategies } from '@/lib/db/schema';
 import { desc, eq, and } from 'drizzle-orm';
 import { requireAuth } from '@/lib/auth-utils';
+import { executeAndSaveSimulation } from '@/lib/simulation-engine';
 
 // GET /api/simulations - List user's simulations
 export async function GET(request: NextRequest) {
@@ -124,7 +125,24 @@ export async function POST(request: NextRequest) {
       })
       .returning();
 
-    return NextResponse.json({ simulation: result[0] }, { status: 201 });
+    const newSimulation = result[0];
+
+    // Run the simulation immediately (for now, synchronously)
+    // In a production app, this would be queued to a background job
+    try {
+      const completedSimulation = await executeAndSaveSimulation(newSimulation.id);
+      return NextResponse.json({ simulation: completedSimulation }, { status: 201 });
+    } catch (simError) {
+      console.error('Simulation execution error:', simError);
+      // Return the created simulation even if execution failed
+      // Status will be 'failed' in the database
+      const [failedSim] = await db
+        .select()
+        .from(simulations)
+        .where(eq(simulations.id, newSimulation.id))
+        .limit(1);
+      return NextResponse.json({ simulation: failedSim }, { status: 201 });
+    }
   } catch (error) {
     console.error('Error creating simulation:', error);
     return NextResponse.json(

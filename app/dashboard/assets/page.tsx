@@ -4,12 +4,47 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+
+// Sanitize search input to prevent regex special characters from causing issues
+function sanitizeSearchInput(input: string): string {
+  // Remove potentially dangerous characters but preserve safe ones for search
+  // This prevents regex injection while allowing most special characters
+  return input.replace(/[\x00-\x1F\x7F]/g, ''); // Remove control characters
+}
+
+// Filter assets based on search query with safe string matching
+function filterAssets(assets: any[], searchQuery: string): any[] {
+  if (!searchQuery.trim()) {
+    return assets;
+  }
+
+  const sanitizedQuery = sanitizeSearchInput(searchQuery).toLowerCase();
+  if (!sanitizedQuery) {
+    return assets;
+  }
+
+  return assets.filter((asset) => {
+    const name = (asset.name || '').toLowerCase();
+    const region = (asset.epcoRegion || '').toLowerCase();
+    const powerCapacity = String(asset.powerCapacityMw || '');
+    const energyCapacity = String(asset.energyCapacityMwh || '');
+
+    return (
+      name.includes(sanitizedQuery) ||
+      region.includes(sanitizedQuery) ||
+      powerCapacity.includes(sanitizedQuery) ||
+      energyCapacity.includes(sanitizedQuery)
+    );
+  });
+}
 
 export default function AssetsPage() {
   const [assets, setAssets] = React.useState<any[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [isDevMode, setIsDevMode] = React.useState(false);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   React.useEffect(() => {
     // Check if we're in dev mode
@@ -44,6 +79,9 @@ export default function AssetsPage() {
     fetchAssets();
   }, []);
 
+  // Filter assets based on search query
+  const filteredAssets = filterAssets(assets, searchQuery);
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -75,6 +113,55 @@ export default function AssetsPage() {
           </Button>
         </Link>
       </div>
+
+      {/* Search Bar */}
+      {!isLoading && !error && assets.length > 0 && (
+        <div className="relative">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <Input
+            type="text"
+            placeholder="Search assets by name, region, or capacity..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Content */}
       {isLoading ? (
@@ -155,9 +242,36 @@ export default function AssetsPage() {
             </Link>
           </CardContent>
         </Card>
+      ) : filteredAssets.length === 0 ? (
+        <Card>
+          <CardContent className="flex flex-col items-center justify-center py-12">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="48"
+              height="48"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-muted-foreground mb-4"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <h3 className="text-lg font-medium text-foreground mb-2">No assets found</h3>
+            <p className="text-muted-foreground text-center mb-4">
+              No assets match your search "{searchQuery}"
+            </p>
+            <Button variant="outline" onClick={() => setSearchQuery('')}>
+              Clear Search
+            </Button>
+          </CardContent>
+        </Card>
       ) : (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {assets.map((asset) => (
+          {filteredAssets.map((asset) => (
             <Card key={asset.id} className="hover:border-primary/50 transition-colors">
               <CardHeader>
                 <div className="flex items-center justify-between">

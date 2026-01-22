@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
 
 // Status badge colors based on simulation status
 function getStatusBadge(status: string) {
@@ -40,10 +41,48 @@ function formatDate(dateStr: string | null | undefined): string {
   });
 }
 
+// Sanitize search input to prevent regex special characters from causing issues
+function sanitizeSearchInput(input: string): string {
+  // Remove potentially dangerous characters but preserve safe ones for search
+  // This prevents regex injection while allowing most special characters
+  return input.replace(/[\x00-\x1F\x7F]/g, ''); // Remove control characters
+}
+
+// Filter simulations based on search query with safe string matching
+function filterSimulations(simulations: any[], searchQuery: string): any[] {
+  if (!searchQuery.trim()) {
+    return simulations;
+  }
+
+  const sanitizedQuery = sanitizeSearchInput(searchQuery).toLowerCase();
+  if (!sanitizedQuery) {
+    return simulations;
+  }
+
+  return simulations.filter((simulation) => {
+    const name = (simulation.name || '').toLowerCase();
+    const status = (simulation.status || '').toLowerCase();
+    const assetName = (simulation.batteryAssetName || '').toLowerCase();
+    const strategyName = (simulation.strategyName || '').toLowerCase();
+    const netPnl = formatCurrency(simulation.netPnl);
+    const totalCycles = String(simulation.totalCycles || '');
+
+    return (
+      name.includes(sanitizedQuery) ||
+      status.includes(sanitizedQuery) ||
+      assetName.includes(sanitizedQuery) ||
+      strategyName.includes(sanitizedQuery) ||
+      netPnl.includes(sanitizedQuery) ||
+      totalCycles.includes(sanitizedQuery)
+    );
+  });
+}
+
 export default function SimulationsPage() {
   const [simulations, setSimulations] = React.useState<any[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   React.useEffect(() => {
     async function fetchSimulations() {
@@ -66,6 +105,9 @@ export default function SimulationsPage() {
     fetchSimulations();
   }, []);
 
+  // Filter simulations based on search query
+  const filteredSimulations = filterSimulations(simulations, searchQuery);
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -85,6 +127,55 @@ export default function SimulationsPage() {
           </Button>
         </Link>
       </div>
+
+      {/* Search Bar */}
+      {!isLoading && !error && simulations.length > 0 && (
+        <div className="relative">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <Input
+            type="text"
+            placeholder="Search simulations by name, status, asset, or strategy..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Content */}
       {isLoading ? (
@@ -121,9 +212,27 @@ export default function SimulationsPage() {
             </div>
           </CardContent>
         </Card>
+      ) : filteredSimulations.length === 0 ? (
+        <Card>
+          <CardContent className="py-12">
+            <div className="text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto mb-4 text-muted-foreground">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <h3 className="text-lg font-medium text-foreground mb-2">No simulations found</h3>
+              <p className="text-muted-foreground mb-4">
+                No simulations match your search "{searchQuery}"
+              </p>
+              <Button variant="outline" onClick={() => setSearchQuery('')}>
+                Clear Search
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       ) : (
         <div className="grid gap-4">
-          {simulations.map((simulation) => (
+          {filteredSimulations.map((simulation) => (
             <Card key={simulation.id} className="hover:border-primary/50 transition-colors">
               <CardHeader>
                 <div className="flex items-center justify-between">

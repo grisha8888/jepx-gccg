@@ -103,6 +103,14 @@ export async function GET(
   }
 }
 
+// Helper function to safely format decimal values
+function formatDecimal(value: string | number | null | undefined, decimals = 2): string {
+  if (value === null || value === undefined) return '0.00';
+  const num = typeof value === 'string' ? parseFloat(value) : value;
+  if (isNaN(num)) return '0.00';
+  return num.toFixed(decimals);
+}
+
 // Helper function to generate CSV export
 function generateCsvExport(simulation: any, dailyResults: any[]) {
   const csvRows: string[] = [];
@@ -112,11 +120,11 @@ function generateCsvExport(simulation: any, dailyResults: any[]) {
   csvRows.push(`Simulation ID: ${simulation.id}`);
   csvRows.push(`Date Range: ${simulation.startDate} to ${simulation.endDate}`);
   csvRows.push(`Status: ${simulation.status}`);
-  csvRows.push(`Total Revenue: ¥${simulation.totalRevenue?.toFixed(2) || '0.00'}`);
-  csvRows.push(`Total Cost: ¥${simulation.totalCost?.toFixed(2) || '0.00'}`);
-  csvRows.push(`Net P&L: ¥${simulation.netPnl?.toFixed(2) || '0.00'}`);
-  csvRows.push(`Total Cycles: ${simulation.totalCycles?.toFixed(2) || '0.00'}`);
-  csvRows.push(`Average Daily P&L: ¥${simulation.avgDailyPnl?.toFixed(2) || '0.00'}`);
+  csvRows.push(`Total Revenue: ¥${formatDecimal(simulation.totalRevenue)}`);
+  csvRows.push(`Total Cost: ¥${formatDecimal(simulation.totalCost)}`);
+  csvRows.push(`Net P&L: ¥${formatDecimal(simulation.netPnl)}`);
+  csvRows.push(`Total Cycles: ${formatDecimal(simulation.totalCycles)}`);
+  csvRows.push(`Average Daily P&L: ¥${formatDecimal(simulation.avgDailyPnl)}`);
   csvRows.push(''); // Empty line
   csvRows.push('Daily Results');
 
@@ -129,14 +137,14 @@ function generateCsvExport(simulation: any, dailyResults: any[]) {
   for (const day of dailyResults) {
     const row = [
       day.date,
-      day.chargeRevenue?.toFixed(2) || '0.00',
-      day.dischargeRevenue?.toFixed(2) || '0.00',
-      day.degradationCost?.toFixed(2) || '0.00',
-      day.netPnl?.toFixed(2) || '0.00',
-      day.cyclesUsed?.toFixed(2) || '0.00',
-      day.avgChargePrice?.toFixed(2) || '0.00',
-      day.avgDischargePrice?.toFixed(2) || '0.00',
-      day.peakSpread?.toFixed(2) || '0.00',
+      formatDecimal(day.chargeRevenue),
+      formatDecimal(day.dischargeRevenue),
+      formatDecimal(day.degradationCost),
+      formatDecimal(day.netPnl),
+      formatDecimal(day.cyclesUsed),
+      formatDecimal(day.avgChargePrice),
+      formatDecimal(day.avgDischargePrice),
+      formatDecimal(day.peakSpread),
     ];
     csvRows.push(row.join(','));
   }

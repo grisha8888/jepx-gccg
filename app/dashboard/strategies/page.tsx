@@ -4,12 +4,49 @@ import * as React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+
+// Sanitize search input to prevent regex special characters from causing issues
+function sanitizeSearchInput(input: string): string {
+  // Remove potentially dangerous characters but preserve safe ones for search
+  // This prevents regex injection while allowing most special characters
+  return input.replace(/[\x00-\x1F\x7F]/g, ''); // Remove control characters
+}
+
+// Filter strategies based on search query with safe string matching
+function filterStrategies(strategies: any[], searchQuery: string): any[] {
+  if (!searchQuery.trim()) {
+    return strategies;
+  }
+
+  const sanitizedQuery = sanitizeSearchInput(searchQuery).toLowerCase();
+  if (!sanitizedQuery) {
+    return strategies;
+  }
+
+  return strategies.filter((strategy) => {
+    const name = (strategy.name || '').toLowerCase();
+    const description = (strategy.description || '').toLowerCase();
+    const type = (strategy.strategy_type || '').toLowerCase();
+    const minSpread = String(strategy.min_spread_threshold || '');
+    const maxCycles = String(strategy.max_cycles_per_day || '');
+
+    return (
+      name.includes(sanitizedQuery) ||
+      description.includes(sanitizedQuery) ||
+      type.includes(sanitizedQuery) ||
+      minSpread.includes(sanitizedQuery) ||
+      maxCycles.includes(sanitizedQuery)
+    );
+  });
+}
 
 // Placeholder for strategies list - will be replaced with real data in future features
 export default function StrategiesPage() {
   const [strategies, setStrategies] = React.useState<any[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = React.useState('');
 
   // Check if we're in dev mode (URL has dev=true)
   const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
@@ -35,6 +72,9 @@ export default function StrategiesPage() {
     fetchStrategies();
   }, []);
 
+  // Filter strategies based on search query
+  const filteredStrategies = filterStrategies(strategies, searchQuery);
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -54,6 +94,55 @@ export default function StrategiesPage() {
           </Button>
         </Link>
       </div>
+
+      {/* Search Bar */}
+      {!isLoading && !error && strategies.length > 0 && (
+        <div className="relative">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <Input
+            type="text"
+            placeholder="Search strategies by name, type, or description..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-10"
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Content */}
       {isLoading ? (
@@ -97,9 +186,27 @@ export default function StrategiesPage() {
             </div>
           </CardContent>
         </Card>
+      ) : filteredStrategies.length === 0 ? (
+        <Card>
+          <CardContent className="py-12">
+            <div className="text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mx-auto mb-4 text-muted-foreground">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <h3 className="text-lg font-medium text-foreground mb-2">No strategies found</h3>
+              <p className="text-muted-foreground mb-4">
+                No strategies match your search "{searchQuery}"
+              </p>
+              <Button variant="outline" onClick={() => setSearchQuery('')}>
+                Clear Search
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       ) : (
         <div className="grid gap-4">
-          {strategies.map((strategy) => (
+          {filteredStrategies.map((strategy) => (
             <Card key={strategy.id}>
               <CardHeader>
                 <div className="flex items-center justify-between">

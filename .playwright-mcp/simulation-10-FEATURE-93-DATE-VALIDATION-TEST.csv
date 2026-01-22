@@ -1,0 +1,17 @@
+Simulation Export: FEATURE_93_DATE_VALIDATION_TEST
+Simulation ID: 10
+Date Range: Tue Dec 23 2025 08:00:00 GMT+0800 (Taiwan Standard Time) to Thu Dec 25 2025 08:00:00 GMT+0800 (Taiwan Standard Time)
+Status: completed
+Total Revenue: ¥2448.12
+Total Cost: ¥2116.30
+Net P&L: ¥331.82
+Total Cycles: 3.00
+Average Daily P&L: ¥165.91
+
+Daily Results
+Date,Charge Revenue (¥),Discharge Revenue (¥),Degradation Cost (¥),Net P&L (¥),Cycles Used,Avg Charge Price (¥/kWh),Avg Discharge Price (¥/kWh),Peak Spread (¥/kWh)
+Wed Dec 24 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1031.39,1137.46,0.00,106.07,1.50,16.07,18.20,18.03
+Thu Dec 25 2025 08:00:00 GMT+0800 (Taiwan Standard Time),-1084.91,1310.67,0.00,225.75,1.50,16.89,20.94,26.59
+
+Total Days,2
+Export Date,2026-01-22T10:05:57.420Z

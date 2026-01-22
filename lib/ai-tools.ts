@@ -1,6 +1,6 @@
 import { db } from '@/lib/db';
 import { spotPrices } from '@/lib/db/schema';
-import { desc, sql, and, gte, lte, eq } from 'drizzle-orm';
+import { desc, asc, sql, and, gte, lte, eq } from 'drizzle-orm';
 
 /**
  * Helper function to get the price column for a given region

@@ -9667,3 +9667,13 @@ Current Progress: 93/135 features passing (68.9%)
 
 [Implementation] Session complete - Feature #102 verified and passing
 
+[Testing] Feature #32 verified - still passing
+[Testing] Feature #126 verified - REGRESSION FOUND AND FIXED
+  - Issue: Prices page displayed raw UTC dates instead of local timezone
+  - Fix: Added formatLocalDateTime() helper function to prices page
+  - Daily prices: Now show 'Jan 22, 2026' instead of '2026-01-22T00:00:00.000Z'
+  - 30-min prices: Now show 'Jan 22, 2026, 00:00' with local timezone
+  - Verified consistency across prices and simulations pages
+  - Zero console errors
+
+Current Progress: 94/135 features passing (69.6%)

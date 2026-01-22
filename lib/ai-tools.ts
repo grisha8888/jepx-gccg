@@ -1219,7 +1219,7 @@ export async function generateSimulationExplanation(
     const hasApiKey = process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim() !== '';
 
     if (!hasApiKey) {
-      // Fallback: Generate a template-based explanation without AI
+      // Fallback: Generate a simple template-based explanation without AI
       const explanation = generateFallbackExplanation(context);
       return { success: true, explanation };
     }

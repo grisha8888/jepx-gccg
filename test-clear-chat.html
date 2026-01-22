@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Chat Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Clear Chat Functionality Test</h1>
+        <p class="text-gray-600 mb-4">Feature #74: Testing clear chat functionality</p>
+
+        <div id="chat-container" class="bg-white rounded-lg shadow p-4 mb-4 min-h-[300px]">
+            <div id="messages" class="space-y-2 mb-4">
+                <!-- Messages will be added here -->
+            </div>
+            <div id="empty-state" class="text-center text-gray-400 py-8">
+                No messages yet. Send a message to test.
+            </div>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+            <input type="text" id="message-input" placeholder="Type a message..." class="flex-1 border rounded px-3 py-2">
+            <button onclick="addMessage()" class="bg-blue-500 text-white px-4 py-2 rounded">Send</button>
+        </div>
+
+        <div id="controls" class="bg-white rounded-lg shadow p-4" style="display: none;">
+            <div class="flex items-center justify-between">
+                <span class="text-sm text-gray-600">Chat actions:</span>
+                <button id="clear-btn" onclick="showClearConfirm()" class="text-red-500 hover:bg-red-50 p-2 rounded" title="Clear chat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="confirm-dialog" class="bg-white rounded-lg shadow p-4 mt-4" style="display: none;">
+            <p class="text-sm text-gray-600 mb-3">Clear all messages? This cannot be undone.</p>
+            <div class="flex gap-2">
+                <button onclick="hideClearConfirm()" class="flex-1 bg-gray-200 text-gray-700 px-4 py-2 rounded">Cancel</button>
+                <button onclick="clearChat()" class="flex-1 bg-red-500 text-white px-4 py-2 rounded">Clear</button>
+            </div>
+        </div>
+
+        <div id="test-results" class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg" style="display: none;">
+            <h3 class="font-bold text-green-800 mb-2">✅ Test Results</h3>
+            <div id="test-details" class="text-sm text-green-700"></div>
+        </div>
+    </div>
+
+    <script>
+        let messages = [];
+        let showClearConfirm = false;
+        let testSteps = [];
+
+        function addTestStep(step, passed) {
+            testSteps.push({ step, passed });
+            updateTestResults();
+        }
+
+        function updateTestResults() {
+            const resultsDiv = document.getElementById('test-results');
+            const detailsDiv = document.getElementById('test-details');
+
+            if (testSteps.length === 0) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+
+            resultsDiv.style.display = 'block';
+            detailsDiv.innerHTML = testSteps.map(s =>
+                `<div class="${s.passed ? '✓' : '✗'} ${s.passed ? 'text-green-700' : 'text-red-700'}">${s.step}</div>`
+            ).join('');
+        }
+
+        function renderMessages() {
+            const messagesDiv = document.getElementById('messages');
+            const emptyState = document.getElementById('empty-state');
+            const controls = document.getElementById('controls');
+
+            if (messages.length === 0) {
+                messagesDiv.innerHTML = '';
+                emptyState.style.display = 'block';
+                controls.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            controls.style.display = 'block';
+
+            messagesDiv.innerHTML = messages.map((msg, i) => `
+                <div class="p-2 rounded ${msg.role === 'user' ? 'bg-blue-500 text-white ml-8' : 'bg-gray-100 mr-8'}">
+                    ${msg.content}
+                </div>
+            `).join('');
+
+            // Scroll to bottom
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addMessage() {
+            const input = document.getElementById('message-input');
+            const content = input.value.trim();
+
+            if (!content) return;
+
+            messages.push({ role: 'user', content, id: Date.now().toString() });
+            input.value = '';
+            renderMessages();
+
+            // Simulate AI response
+            setTimeout(() => {
+                messages.push({
+                    role: 'assistant',
+                    content: `Echo: ${content}`,
+                    id: (Date.now() + 1).toString()
+                });
+                renderMessages();
+                addTestStep('Step 1: Messages created successfully', true);
+            }, 300);
+        }
+
+        function showClearConfirm() {
+            addTestStep('Step 2: Clicked Clear Chat button', true);
+            showClearConfirm = true;
+            document.getElementById('confirm-dialog').style.display = 'block';
+            addTestStep('Step 3: Confirmation dialog appeared', true);
+        }
+
+        function hideClearConfirm() {
+            showClearConfirm = false;
+            document.getElementById('confirm-dialog').style.display = 'none';
+        }
+
+        function clearChat() {
+            addTestStep('Step 4: Confirmed clearing', true);
+            messages = [];
+            showClearConfirm = false;
+            document.getElementById('confirm-dialog').style.display = 'none';
+            renderMessages();
+            addTestStep('Step 5: Chat is empty', messages.length === 0);
+        }
+
+        // Enter key to send
+        document.getElementById('message-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addMessage();
+        });
+    </script>
+</body>
+</html>

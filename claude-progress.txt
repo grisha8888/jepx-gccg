@@ -11435,3 +11435,54 @@ Progress: 105/135 features passing (77.8%)
 
 [Verification] Feature #40 verified and passing - User can create battery assets
 [Testing] Feature #9 regression test complete - All verification steps passed
+
+=== FEATURE #93 VERIFICATION COMPLETE ===
+Date: 2026-01-22 17:05
+Feature: #93 - Date range validation
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that date pickers validate that start date is before end date in the simulation creation form.
+
+## Feature Steps Verified
+
+### Step 1: Navigate to simulation form
+- Successfully navigated to simulation creation form
+- Form loaded with default date range (2025-12-23 to 2026-01-22)
+
+### Step 2: Set end date before start date
+- Changed end date from 2026-01-22 to 2025-12-20
+- Now end date (Dec 20) is before start date (Dec 23)
+
+### Step 3: Verify validation error
+- Validation error appeared: "Start date must be before end date"
+- Error displayed in red below date fields
+- Form submission blocked
+
+### Step 4: Fix dates so start is before end
+- Changed end date from 2025-12-20 to 2025-12-25
+- Now start date (2025-12-23) is before end date (2025-12-25)
+
+### Step 5: Verify error clears
+- Validation error message disappeared
+- Form accepted submission attempt
+
+## Technical Verification
+
+Code Location: app/dashboard/simulations/new/page.tsx
+- Lines 181-188: Date range validation logic
+- Lines 435-437: Error message display
+- Lines 201-204: Auto-clear on date change
+
+Console Errors: None related to date validation
+
+Screenshots:
+- feature-93-step1-initial-state.png
+- feature-93-step3-error-message.png
+- feature-93-step5-error-cleared.png
+
+Feature #93 Status: PASSED ✅
+
+Progress: 108/135 features passing (80.0%)
+

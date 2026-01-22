@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -354,24 +353,29 @@ export default function EditAssetPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div className="flex items-center gap-4">
-        <Link href={`/dashboard/assets/${assetId}`}>
-          <Button variant="ghost" size="icon">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m12 19-7-7 7-7" />
-              <path d="M19 12H5" />
-            </svg>
-          </Button>
-        </Link>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => {
+            const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+            router.push(isDevMode ? `/dashboard/assets/${assetId}?dev=true` : `/dashboard/assets/${assetId}`);
+          }}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+          </svg>
+        </Button>
         <div>
           <h1 className="text-2xl font-bold text-foreground">Edit Asset</h1>
           <p className="text-muted-foreground">
@@ -586,11 +590,16 @@ export default function EditAssetPage() {
 
             {/* Form Actions */}
             <div className="flex justify-end gap-4 pt-4 border-t">
-              <Link href={`/dashboard/assets/${assetId}`}>
-                <Button type="button" variant="outline">
-                  Cancel
-                </Button>
-              </Link>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+                  router.push(isDevMode ? `/dashboard/assets/${assetId}?dev=true` : `/dashboard/assets/${assetId}`);
+                }}
+              >
+                Cancel
+              </Button>
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>

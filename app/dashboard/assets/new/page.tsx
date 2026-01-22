@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -15,6 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useToast } from '@/components/ui/use-toast';
+import { getDefaultRegion } from '@/lib/user-settings';
 
 const EPCO_REGIONS = [
   { value: 'hokkaido', label: 'Hokkaido' },
@@ -29,6 +29,7 @@ const EPCO_REGIONS = [
 ];
 
 // Default values for common battery configurations
+// Note: epcoRegion will be set from user preference in component
 const DEFAULT_VALUES = {
   powerCapacityMw: '10',
   energyCapacityMwh: '40',
@@ -37,7 +38,6 @@ const DEFAULT_VALUES = {
   minSoc: '0.1',
   maxSoc: '0.9',
   degradationCost: '0',
-  epcoRegion: 'kyushu',
 };
 
 interface FormErrors {
@@ -58,11 +58,13 @@ export default function NewAssetPage() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [isMounted, setIsMounted] = React.useState(false);
 
   // Form state with default values
+  // Note: epcoRegion will be initialized from user preference in useEffect
   const [formData, setFormData] = React.useState({
     name: '',
-    epcoRegion: DEFAULT_VALUES.epcoRegion,
+    epcoRegion: 'kyushu', // Fallback default, will be overridden by user preference
     powerCapacityMw: DEFAULT_VALUES.powerCapacityMw,
     energyCapacityMwh: DEFAULT_VALUES.energyCapacityMwh,
     durationHours: DEFAULT_VALUES.durationHours,
@@ -71,6 +73,16 @@ export default function NewAssetPage() {
     maxSoc: DEFAULT_VALUES.maxSoc,
     degradationCost: DEFAULT_VALUES.degradationCost,
   });
+
+  // Load user's default region preference on mount
+  React.useEffect(() => {
+    setIsMounted(true);
+    const userDefaultRegion = getDefaultRegion();
+    setFormData((prev) => ({
+      ...prev,
+      epcoRegion: userDefaultRegion,
+    }));
+  }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -215,24 +227,29 @@ export default function NewAssetPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/assets">
-          <Button variant="ghost" size="icon">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="m12 19-7-7 7-7" />
-              <path d="M19 12H5" />
-            </svg>
-          </Button>
-        </Link>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => {
+            const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+            router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets');
+          }}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+          </svg>
+        </Button>
         <div>
           <h1 className="text-2xl font-bold text-foreground">Create New Asset</h1>
           <p className="text-muted-foreground">
@@ -447,11 +464,16 @@ export default function NewAssetPage() {
 
             {/* Form Actions */}
             <div className="flex justify-end gap-4 pt-4 border-t">
-              <Link href="/dashboard/assets">
-                <Button type="button" variant="outline">
-                  Cancel
-                </Button>
-              </Link>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+                  router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets');
+                }}
+              >
+                Cancel
+              </Button>
               <Button type="submit" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>

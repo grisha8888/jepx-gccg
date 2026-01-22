@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { SessionActivityProvider } from '@/components/session-provider';
+import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,10 +28,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <SessionActivityProvider>
-          {children}
-          <Toaster />
-        </SessionActivityProvider>
+        <ThemeProvider defaultTheme="system" storageKey="jepx-theme">
+          <SessionActivityProvider>
+            {children}
+            <Toaster />
+          </SessionActivityProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

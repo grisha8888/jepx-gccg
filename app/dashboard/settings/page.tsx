@@ -11,6 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useTheme } from '@/components/theme-provider';
 
 // EPCO regions from app_spec.txt
 const EPCO_REGIONS = [
@@ -26,8 +27,7 @@ const EPCO_REGIONS = [
 ];
 
 export default function SettingsPage() {
-  // Local state for settings (will be persisted in future features)
-  const [theme, setTheme] = React.useState<'light' | 'dark' | 'system'>('system');
+  const { theme, setTheme } = useTheme();
   const [defaultRegion, setDefaultRegion] = React.useState('kyushu');
   const [defaultDateRange, setDefaultDateRange] = React.useState('30');
 
@@ -35,13 +35,10 @@ export default function SettingsPage() {
   const handleThemeChange = (checked: boolean) => {
     const newTheme = checked ? 'dark' : 'light';
     setTheme(newTheme);
-    // Apply theme to document
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
   };
+
+  // Check if dark mode is enabled
+  const isDarkMode = theme === 'dark' || (theme === 'system' && typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   return (
     <div className="space-y-6">
@@ -86,7 +83,7 @@ export default function SettingsPage() {
             </div>
             <Switch
               id="dark-mode"
-              checked={theme === 'dark'}
+              checked={isDarkMode}
               onCheckedChange={handleThemeChange}
             />
           </div>

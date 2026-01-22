@@ -1,0 +1,212 @@
+### Page state
+- Page URL: http://localhost:3000/dashboard/prices?dev=true
+- Page Title: JEPX Shadow Trading
+- Page Snapshot:
+```yaml
+- generic [ref=e1]:
+  - status [ref=e486]:
+    - generic [ref=e487]:
+      - img [ref=e489]
+      - generic [ref=e491]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e492] [cursor=pointer]:
+          - img [ref=e493]
+  - alert [ref=e178]
+  - generic [ref=e247]: "0"
+  - generic [ref=e315]:
+    - complementary [ref=e316]:
+      - link "JEPX Trading" [ref=e318] [cursor=pointer]:
+        - /url: /dashboard?dev=true
+        - img [ref=e320]
+        - generic [ref=e322]: JEPX Trading
+      - navigation [ref=e323]:
+        - list [ref=e324]:
+          - listitem [ref=e325]:
+            - link "Dashboard" [ref=e326] [cursor=pointer]:
+              - /url: /dashboard?dev=true
+              - img [ref=e328]
+              - generic [ref=e333]: Dashboard
+          - listitem [ref=e334]:
+            - generic [ref=e335]:
+              - button "Market Data" [ref=e336] [cursor=pointer]:
+                - img [ref=e338]
+                - generic [ref=e341]: Market Data
+                - img [ref=e342]
+              - list [ref=e344]:
+                - listitem [ref=e345]:
+                  - link "Prices" [ref=e346] [cursor=pointer]:
+                    - /url: /dashboard/prices?dev=true
+                    - text: Prices
+                - listitem [ref=e348]:
+                  - link "Demand" [ref=e349] [cursor=pointer]:
+                    - /url: /dashboard/demand?dev=true
+                    - text: Demand
+                - listitem [ref=e351]:
+                  - link "Weather" [ref=e352] [cursor=pointer]:
+                    - /url: /dashboard/weather?dev=true
+                    - text: Weather
+          - listitem [ref=e354]:
+            - link "Assets" [ref=e355] [cursor=pointer]:
+              - /url: /dashboard/assets?dev=true
+              - img [ref=e357]
+              - generic [ref=e360]: Assets
+          - listitem [ref=e361]:
+            - link "Strategies" [ref=e362] [cursor=pointer]:
+              - /url: /dashboard/strategies?dev=true
+              - img [ref=e364]
+              - generic [ref=e371]: Strategies
+          - listitem [ref=e372]:
+            - link "Simulations" [ref=e373] [cursor=pointer]:
+              - /url: /dashboard/simulations?dev=true
+              - img [ref=e375]
+              - generic [ref=e377]: Simulations
+          - listitem [ref=e378]:
+            - link "Settings" [ref=e379] [cursor=pointer]:
+              - /url: /dashboard/settings?dev=true
+              - img [ref=e381]
+              - generic [ref=e384]: Settings
+      - button "Collapse" [ref=e386] [cursor=pointer]:
+        - img [ref=e387]
+        - generic [ref=e389]: Collapse
+    - generic [ref=e390]:
+      - banner [ref=e391]:
+        - heading "Dashboard" [level=2] [ref=e393]
+        - generic [ref=e394]:
+          - generic [ref=e395]: "Region: Kyushu"
+          - generic [ref=e396]:
+            - generic [ref=e398]: DU
+            - generic [ref=e399]:
+              - generic [ref=e400]: Dev User
+              - generic [ref=e401]: dev@example.com
+          - button "Logout" [ref=e402] [cursor=pointer]:
+            - img [ref=e403]
+            - text: Logout
+      - main [ref=e406]:
+        - generic [ref=e407]:
+          - generic [ref=e408]:
+            - generic [ref=e409]:
+              - heading "Spot Prices" [level=1] [ref=e410]
+              - paragraph [ref=e411]: Explore JEPX wholesale electricity spot prices by region and date range
+            - button "Export to CSV" [ref=e496] [cursor=pointer]:
+              - img [ref=e497]
+              - text: Export to CSV
+          - generic [ref=e412]:
+            - generic [ref=e413]:
+              - heading "Filters" [level=3] [ref=e414]
+              - paragraph [ref=e415]: Select date range, region, and resolution
+            - generic [ref=e417]:
+              - generic [ref=e418]:
+                - generic [ref=e419]: "From:"
+                - textbox [ref=e420]: 2024-01-01
+              - generic [ref=e421]:
+                - generic [ref=e422]: "To:"
+                - textbox [active] [ref=e423]: 2024-01-31
+              - generic [ref=e424]:
+                - generic [ref=e425]: "Region:"
+                - combobox [ref=e426]:
+                  - option "System"
+                  - option "Hokkaido"
+                  - option "Tohoku"
+                  - option "Tokyo" [selected]
+                  - option "Chuubu"
+                  - option "Hokuriku"
+                  - option "Kansai"
+                  - option "Chuugoku"
+                  - option "Shikoku"
+                  - option "Kyushu"
+              - generic [ref=e427]:
+                - generic [ref=e428]: "Resolution:"
+                - generic [ref=e429]:
+                  - button "Daily" [ref=e430] [cursor=pointer]
+                  - button "30-min" [ref=e431] [cursor=pointer]
+          - generic [ref=e432]:
+            - generic [ref=e433]:
+              - heading "Price Chart - Tokyo" [level=3] [ref=e564]
+              - paragraph [ref=e435]: Daily average prices from 2024-01-01 to 2024-01-31
+            - generic [ref=e566]:
+              - img [ref=e567]:
+                - generic [ref=e572]:
+                  - generic [ref=e574]: Jan 1
+                  - generic [ref=e576]: Jan 15
+                - generic [ref=e577]:
+                  - generic [ref=e578]:
+                    - generic [ref=e580]: "0"
+                    - generic [ref=e582]: "4"
+                    - generic [ref=e584]: "8"
+                    - generic [ref=e586]: "12"
+                    - generic [ref=e588]: "16"
+                  - generic [ref=e589]: Price (JPY/kWh)
+              - list [ref=e601]:
+                - listitem [ref=e602]:
+                  - img [ref=e603]
+                  - text: Max
+                - listitem [ref=e605]:
+                  - img [ref=e606]
+                  - text: Min Band
+                - listitem [ref=e608]:
+                  - img [ref=e609]
+                  - text: Average
+                - listitem [ref=e611]:
+                  - img [ref=e612]
+                  - text: Min
+                - listitem [ref=e614]:
+                  - img [ref=e615]
+                  - text: Max
+              - generic:
+                - generic:
+                  - paragraph: "Date: Jan 1"
+                  - list:
+                    - listitem: ": 15.20 JPY/kWh"
+                    - listitem: ": 13.50 JPY/kWh"
+                    - listitem: ": 14.32 JPY/kWh"
+                    - listitem: ": 13.50 JPY/kWh"
+                    - listitem: ": 15.20 JPY/kWh"
+          - generic [ref=e444]:
+            - generic [ref=e445]:
+              - paragraph [ref=e447]: Price Spread
+              - generic [ref=e448]:
+                - generic [ref=e449]: "1.70"
+                - paragraph [ref=e450]: JPY/kWh
+            - generic [ref=e451]:
+              - paragraph [ref=e453]: Average Price
+              - generic [ref=e454]:
+                - generic [ref=e455]: "14.32"
+                - paragraph [ref=e456]: JPY/kWh
+            - generic [ref=e457]:
+              - paragraph [ref=e459]: Min Price
+              - generic [ref=e460]:
+                - generic [ref=e461]: "13.50"
+                - paragraph [ref=e462]: JPY/kWh
+            - generic [ref=e463]:
+              - paragraph [ref=e465]: Max Price
+              - generic [ref=e466]:
+                - generic [ref=e467]: "15.20"
+                - paragraph [ref=e468]: JPY/kWh
+          - generic [ref=e469]:
+            - generic [ref=e470]:
+              - heading "Price Data" [level=3] [ref=e471]
+              - paragraph [ref=e472]: Detailed price data with sorting and filtering
+            - table [ref=e475]:
+              - rowgroup [ref=e476]:
+                - row "Date Avg Price (JPY/kWh) Min (JPY/kWh) Max (JPY/kWh) Volume (MWh)" [ref=e477]:
+                  - columnheader "Date" [ref=e478]
+                  - columnheader "Avg Price (JPY/kWh)" [ref=e479]
+                  - columnheader "Min (JPY/kWh)" [ref=e480]
+                  - columnheader "Max (JPY/kWh)" [ref=e481]
+                  - columnheader "Volume (MWh)" [ref=e482]
+              - rowgroup [ref=e483]:
+                - row "2024-01-01T00:00:00.000Z 14.32 13.50 15.20 1774500" [ref=e617]:
+                  - cell "2024-01-01T00:00:00.000Z" [ref=e553]
+                  - cell "14.32" [ref=e618]
+                  - cell "13.50" [ref=e619]
+                  - cell "15.20" [ref=e620]
+                  - cell "1774500" [ref=e557]
+                - row "2024-01-15T00:00:00.000Z -- -- -- --" [ref=e558]:
+                  - cell "2024-01-15T00:00:00.000Z" [ref=e559]
+                  - cell "--" [ref=e560]
+                  - cell "--" [ref=e561]
+                  - cell "--" [ref=e562]
+                  - cell "--" [ref=e563]
+  - region "Notifications (F8)":
+    - list
+```

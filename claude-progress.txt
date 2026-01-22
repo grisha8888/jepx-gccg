@@ -1,5 +1,44 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-22 18:30 - Feature #95 Verification
+
+### Feature #95: Cannot access other user's simulations - PASSED ✅
+
+**Summary:**
+Verified that user data isolation is properly enforced for simulations. Users can only access their own simulations and cannot view, edit, or delete simulations owned by other users.
+
+**Key Findings:**
+1. **Initial Concern:** Test data had misleading names (USER1_SECURITY_TEST_SIM_135) but all were owned by dev-test-user-001
+2. **Security Working:** Created test simulation owned by 'different-user-123' and verified proper access denial
+3. **API Protection:** GET /api/simulations filters by userId, GET /api/simulations/[id] returns 403 for unauthorized access
+4. **Frontend Handling:** Properly displays "Failed to load simulation" error when access is denied
+
+**Testing Steps Completed:**
+✅ Step 1: Verified simulation list filters by userId (only shows own simulations)
+✅ Step 2: Attempted direct URL access to simulation owned by different user
+✅ Step 3: Confirmed API returns 403 Forbidden with proper error message
+✅ Step 4: Verified frontend gracefully handles 403/404 errors
+✅ Step 5: Confirmed simulation list doesn't show other users' data
+
+**Technical Verification:**
+- API: GET /api/simulations has WHERE eq(simulations.userId, userId) clause
+- API: GET /api/simulations/[id] checks if (simulationExists[0].userId !== userId)
+- Returns: 403 Forbidden with error message "You do not have permission to access this simulation"
+- Frontend: Displays "Failed to load simulation" on 403/404 responses
+
+**Screenshots:**
+- feature-95-step3-403-forbidden-access-denied.png - Access denied screen
+- feature-95-step4-sim-list-does-not-show-other-users.png - List filtering works
+
+**Progress Update:**
+- Before: 120/135 features passing (88.9%)
+- After: 121/135 features passing (89.6%)
+- Change: +1 feature completed
+
+**Git Commit:** 01f7499 - "Feature #95: Cannot access other user's simulations - VERIFIED PASSING ✅"
+
+---
+
 ## Session - 2026-01-22 09:50 - Feature #41 Verification
 
 ### Feature #41: View battery asset detail - PASSED ✅

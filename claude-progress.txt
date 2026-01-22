@@ -8710,3 +8710,273 @@ Feature #124 Status: PASSED ✅
 Current Progress: 87/135 features passing (64.4%)
 
 [Implementation] Session complete - Feature #124 verified and passing
+
+=== REGRESSION TESTING SESSION COMPLETE ===
+Date: 2026-01-22
+Feature Tested: #38 - Create new battery asset form loads
+Result: PASSED ✅ (No regression detected)
+
+## Summary
+
+Successfully verified Feature #38: Create new battery asset form loads
+
+### Test Environment:
+- Server: http://localhost:3003 (Next.js dev server)
+- Browser: Playwright automation
+- Database: PostgreSQL (jepx_shadow_trading)
+
+### Verification Results:
+
+All 10 verification steps completed successfully:
+
+1. ✅ Navigate to /dashboard/assets
+   - Assets page loaded with title 'Battery Assets'
+   - 'Create New Asset' button present
+
+2. ✅ Click 'Create New Asset' button
+   - Navigation triggered successfully
+   - Zero JavaScript errors
+
+3. ✅ Verify URL is /dashboard/assets/new
+   - URL changed correctly
+   - Query parameters preserved
+
+4. ✅ Verify name field is present
+   - 'Asset Name *' field with placeholder
+
+5. ✅ Verify EPCO region dropdown is present
+   - 'EPCO Region *' combobox with default value
+
+6. ✅ Verify power capacity field is present
+   - 'Power Capacity (MW) *' with default value 10
+
+7. ✅ Verify energy capacity field is present
+   - 'Energy Capacity (MWh) *' with default value 40
+
+8. ✅ Verify efficiency field is present
+   - 'Round Trip Efficiency (0-1) *' with default value 0.85
+
+9. ✅ Verify min/max SOC fields are present
+   - Both 'Minimum SOC (0-1) *' and 'Maximum SOC (0-1) *' visible
+
+10. ✅ Verify degradation cost field is present
+    - 'Degradation Cost (JPY/MWh)' with default value 0
+
+### Additional Elements Verified:
+- Cancel button
+- Create Asset button
+- Helper text for complex fields
+- Proper form layout and spacing
+- Required field indicators
+
+### Technical Verification:
+
+- ✅ Browser console: Zero errors
+- ✅ Network requests: All successful
+- ✅ Page structure: Correct and complete
+- ✅ Navigation: Smooth and proper
+- ✅ UI elements: All functional
+
+### Evidence:
+- Screenshots: test-results/feature-38-*.png (2 screenshots)
+- Summary document: feature-38-regression-test-summary.md
+- Progress notes updated in claude-progress.txt
+
+### Conclusion:
+
+**NO REGRESSION DETECTED** ✅
+
+Feature #38 continues to work correctly. The battery asset creation form loads with all required fields, proper labels, helper text, default values, and a clean, functional UI.
+
+Current Progress: 87/135 features passing (64.4%)
+
+[Testing] Session complete - verified feature #38 (no regression)
+
+=== REGRESSION TESTING SESSION COMPLETE ===
+Date: 2026-01-22
+Feature Tested: #49 - Strategy type selection options
+Result: PASSED ✅ (No regression detected)
+
+## Summary
+
+Successfully verified Feature #49: Strategy type selection options
+
+### Test Environment:
+- Server: http://localhost:3003 (Next.js dev server)
+- Browser: Playwright automation
+- Database: PostgreSQL (jepx_shadow_trading)
+
+### Verification Results:
+
+All 5 verification steps completed successfully:
+
+1. ✅ Step 1: Navigate to /dashboard/strategies/new
+   - Page loaded successfully
+   - Title: 'Create New Strategy'
+   - Form displayed correctly
+
+2. ✅ Step 2: Open strategy type dropdown
+   - Clicked on 'Strategy Type *' combobox
+   - Dropdown opened successfully
+   - Listbox displayed with options
+
+3. ✅ Step 3: Verify 'simple_arbitrage' option exists
+   - Found option with display label: 'Simple Arbitrage'
+   - Code confirms internal value: 'simple_arbitrage'
+   - Option properly configured in SelectItem component
+
+4. ✅ Step 4: Verify 'threshold' option exists
+   - Found option with display label: 'Threshold Based'
+   - Code confirms internal value: 'threshold'
+   - Option properly configured in SelectItem component
+
+5. ✅ Step 5: Verify 'ai_optimized' option exists
+   - Found option with display label: 'AI Optimized'
+   - Code confirms internal value: 'ai_optimized'
+   - Option properly configured in SelectItem component
+
+### Technical Verification:
+
+- ✅ Browser console: Only minor dev server errors (webpack hot reload, session check)
+- ✅ Dropdown UI: Rendered correctly with shadcn/ui Select component
+- ✅ Options: All three required strategy types present
+- ✅ Value mapping: Internal values correctly mapped to human-readable labels
+- ✅ Component structure: Follows React Hook Form + shadcn/ui patterns
+
+### Code Verification:
+
+File: app/dashboard/strategies/new/page.tsx (lines 257-259)
+
+```tsx
+<SelectItem value="simple_arbitrage">Simple Arbitrage</SelectItem>
+<SelectItem value="threshold">Threshold Based</SelectItem>
+<SelectItem value="ai_optimized">AI Optimized</SelectItem>
+```
+
+### Evidence:
+- Screenshots: 
+  - test-results/feature-49-strategy-type-dropdown.png
+  - test-results/feature-49-full-form.png
+- Code review confirms all three options exist
+- Browser automation verified dropdown functionality
+
+### Conclusion:
+
+**NO REGRESSION DETECTED** ✅
+
+Feature #49 continues to work correctly. The strategy form offers all three required strategy type options (simple_arbitrage, threshold, ai_optimized) with proper display labels and internal value mappings.
+
+Current Progress: 88/135 features passing (65.2%)
+
+[Testing] Session complete - verified feature #49 (no regression)
+
+
+=== FEATURE #53 VERIFICATION COMPLETE ===
+
+Date: 2026-01-22
+Feature: #53 - Advanced strategy config JSON editor
+Result: PASSED ✅
+
+## Summary
+
+Successfully implemented and verified Feature #53: User can edit advanced strategy config via JSON editor
+
+## Implementation
+
+### Files Modified:
+1. app/dashboard/strategies/[id]/page.tsx - Strategy edit page
+2. app/dashboard/strategies/new/page.tsx - Strategy create page
+
+### Changes Made:
+
+1. **Added JSON editor state and interfaces:**
+   - Added `configJson` field to FormData interface
+   - Added `configJson` field to FormErrors interface
+   - Added `showAdvancedConfig` state for toggling editor visibility
+   - Reset state on cancel edit
+
+2. **Added JSON validation:**
+   - Validates JSON format when provided
+   - Shows "Invalid JSON format" error for malformed JSON
+   - Clear error when user starts typing
+
+3. **Added JSON editor UI (both create and edit pages):**
+   - Advanced Configuration section with Show/Hide toggle
+   - JSON Configuration textarea with monospace font
+   - Example JSON to guide users
+   - Helper text explaining the purpose
+
+4. **Updated form handlers:**
+   - handleEditClick: Populates configJson from strategy data
+   - handleSave/handleSubmit: Parses JSON and includes in API request
+   - Empty configJson sets to null in database
+
+5. **View mode displays existing config:**
+   - Already implemented - shows formatted JSON in Advanced Configuration card
+
+## Test Results
+
+### All Verification Steps Passed:
+
+1. ✅ Navigate to strategy create form (/dashboard/strategies/new?dev=true)
+2. ✅ Locate Advanced Configuration section with "Show" button
+3. ✅ Click "Show" to expand JSON editor
+4. ✅ Enter valid JSON: {"testParam": "feature53", "customValue": 123.45, "enabled": true}
+5. ✅ Create strategy - redirects to strategies list
+6. ✅ Strategy created with ID 16
+7. ✅ Navigate to strategy detail page
+8. ✅ Verify JSON config displayed in Advanced Configuration section
+9. ✅ Click Edit button to enter edit mode
+10. ✅ Locate Advanced Configuration section with "Show" button
+11. ✅ Click "Show" to expand JSON editor
+12. ✅ Verify previously saved JSON is pre-populated in editor
+13. ✅ Edit JSON to: {"testParam": "feature53_edited", "customValue": 999.99, "enabled": false, "newField": "edited_value"}
+14. ✅ Save Changes - success toast displayed
+15. ✅ Verify edited JSON displayed in view mode
+16. ✅ Test invalid JSON: {invalid json: missing quotes, bad syntax}
+17. ✅ Verify "Invalid JSON format" error displayed
+18. ✅ Save with valid JSON: {"testParam": "feature53_final", "customValue": 123.45, "enabled": true}
+19. ✅ Verify changes persist correctly
+
+## Technical Verification
+
+- ✅ JSON editor expands/collapses with Show/Hide button
+- ✅ JSON data pre-populates correctly in edit mode
+- ✅ JSON validation prevents invalid data submission
+- ✅ Valid JSON saves to database via PUT/POST endpoints
+- ✅ JSON persists across page refreshes and edit sessions
+- ✅ Zero JavaScript console errors
+- ✅ Toast notifications for successful save
+- ✅ User-friendly example JSON provided
+- ✅ Monospace font for better JSON readability
+
+## Screenshots
+
+- test-results/feature-53-create-form-with-json.png - Create form with JSON editor
+- test-results/feature-53-edit-json-config.png - Edit form with JSON config
+- test-results/feature-53-json-validation-error.png - Invalid JSON error message
+- test-results/feature-53-after-json-save.png - After saving with valid JSON
+
+## Database Verification
+
+Strategy ID 16 created with:
+- name: FEATURE_53_JSON_CONFIG_TEST
+- strategyType: simple_arbitrage
+- configJson: {"testParam":"feature53_final","customValue":123.45,"enabled":true}
+
+Successfully updated with edited JSON values.
+
+## Feature #53 Status: PASSED ✅
+
+The advanced strategy config JSON editor is fully functional:
+1. Users can expand the Advanced Configuration section
+2. JSON editor accepts valid JSON input
+3. Validation prevents invalid JSON from being saved
+4. JSON config persists correctly in database
+5. Pre-populates with existing config in edit mode
+6. Provides helpful example JSON for guidance
+
+Current Progress: 87/135 features passing (64.4%)
+
+[Implementation] Session complete - Feature #53 verified and passing
+

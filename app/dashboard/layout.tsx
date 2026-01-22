@@ -7,6 +7,7 @@ import { Sidebar } from '@/components/dashboard/sidebar';
 import { signOut, useSession } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Toaster } from '@/components/ui/toaster';
 
 // Helper function to get initials from name
 function getInitials(name: string | undefined | null): string {
@@ -214,6 +215,7 @@ function DashboardLayoutContent({
           {children}
         </main>
       </div>
+      <Toaster />
     </div>
   );
 }

@@ -6,8 +6,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { MessageSquare, Send, Sparkles, Bot, User, AlertCircle, RefreshCw, BarChart3, LineChart, Zap } from 'lucide-react';
+import { MessageSquare, Send, Sparkles, Bot, User, AlertCircle, RefreshCw, BarChart3, LineChart, Zap, Copy, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+import { useToast } from '@/components/ui/use-toast';
 
 // Context types for AI chat
 export type ChatContext = 'general' | 'simulation' | 'analysis';
@@ -75,6 +76,9 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
     },
   });
 
+  const { toast } = useToast();
+  const [copiedMessageId, setCopiedMessageId] = React.useState<string | null>(null);
+
   const contextConfig = CONTEXT_CONFIG[context];
   const ContextIcon = contextConfig.icon;
   const suggestedPrompts = SUGGESTED_PROMPTS[context];
@@ -91,6 +95,31 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
 
   const handleSuggestedPrompt = (prompt: string) => {
     setInput(prompt);
+  };
+
+  const handleCopyToClipboard = async (content: string, messageId: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedMessageId(messageId);
+      toast({
+        title: 'Copied to clipboard',
+        description: 'Response text has been copied successfully.',
+        duration: 2000,
+      });
+
+      // Reset the copied state after 2 seconds
+      setTimeout(() => {
+        setCopiedMessageId(null);
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy to clipboard:', error);
+      toast({
+        title: 'Copy failed',
+        description: 'Failed to copy text to clipboard.',
+        variant: 'destructive',
+        duration: 3000,
+      });
+    }
   };
 
   return (
@@ -162,7 +191,7 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex gap-3 ${
+                className={`flex gap-3 group ${
                   message.role === 'assistant' ? 'justify-start' : 'justify-end'
                 }`}
               >
@@ -171,19 +200,35 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
                     <Bot className="h-4 w-4 text-primary" />
                   </div>
                 )}
-                <div
-                  className={`rounded-lg px-4 py-2 max-w-[80%] ${
-                    message.role === 'assistant'
-                      ? 'bg-muted text-foreground'
-                      : 'bg-primary text-primary-foreground'
-                  }`}
-                >
-                  {message.role === 'assistant' ? (
-                    <div className="prose prose-sm dark:prose-invert max-w-none">
-                      <ReactMarkdown>{message.content}</ReactMarkdown>
-                    </div>
-                  ) : (
-                    <p className="text-sm">{message.content}</p>
+                <div className="relative">
+                  <div
+                    className={`rounded-lg px-4 py-2 max-w-[80%] ${
+                      message.role === 'assistant'
+                        ? 'bg-muted text-foreground'
+                        : 'bg-primary text-primary-foreground'
+                    }`}
+                  >
+                    {message.role === 'assistant' ? (
+                      <div className="prose prose-sm dark:prose-invert max-w-none">
+                        <ReactMarkdown>{message.content}</ReactMarkdown>
+                      </div>
+                    ) : (
+                      <p className="text-sm">{message.content}</p>
+                    )}
+                  </div>
+                  {message.role === 'assistant' && (
+                    <button
+                      onClick={() => handleCopyToClipboard(message.content, message.id)}
+                      className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-background border border-border rounded-md p-1 shadow-sm hover:bg-accent"
+                      title="Copy to clipboard"
+                      type="button"
+                    >
+                      {copiedMessageId === message.id ? (
+                        <Check className="h-3.5 w-3.5 text-green-600" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
                   )}
                 </div>
                 {message.role === 'user' && (

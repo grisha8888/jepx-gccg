@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
 import sqlite3
-import json
 
-db = sqlite3.connect('features.db')
-db.row_factory = sqlite3.Row
-cursor = db.cursor()
+conn = sqlite3.connect('features.db')
+cursor = conn.cursor()
 
 cursor.execute("""
-  SELECT id, category, name, description, steps, dependencies, passes, in_progress
-  FROM features
-  WHERE id = 120
+    SELECT id, priority, category, name, description, steps, passes, in_progress
+    FROM features
+    WHERE id = 120
 """)
 
-row = cursor.fetchone()
+result = cursor.fetchone()
 
-if row:
-  feature = {
-    'id': row[0],
-    'category': row[1],
-    'name': row[2],
-    'description': row[3],
-    'steps': row[4],
-    'dependencies': row[5],
-    'passes': bool(row[6]),
-    'in_progress': bool(row[7])
-  }
-  print(json.dumps(feature, indent=2))
+if result:
+    id, priority, category, name, description, steps, passes, in_progress = result
+    print(f"ID: {id}")
+    print(f"Priority: {priority}")
+    print(f"Category: {category}")
+    print(f"Name: {name}")
+    print(f"Description: {description}")
+    print(f"Steps: {steps}")
+    print(f"Passes: {passes}")
+    print(f"In Progress: {in_progress}")
 else:
-  print('Feature #120 not found')
+    print("Feature #120 not found")
 
-db.close()
+conn.close()

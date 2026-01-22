@@ -1,0 +1,69 @@
+=== FEATURE #120 IMPLEMENTATION COMPLETE ===
+Date: 2026-01-22 14:50
+Feature: #120 - Double-click submit creates single record
+Result: PASSED ✅
+
+## Summary
+
+Successfully implemented double-click prevention across all create forms in the application.
+
+## Implementation Details
+
+### Problem
+When users rapidly double-click the submit button, the form could submit multiple times before React's state update could disable the button, potentially creating duplicate records.
+
+### Solution
+Added a `useRef` based tracking mechanism that works synchronously to prevent duplicate submissions.
+
+### Files Modified
+
+1. **app/dashboard/assets/new/page.tsx**
+   - Added: `const isSubmittingRef = React.useRef(false);`
+   - Added early return in handleSubmit: `if (isSubmittingRef.current) { return; }`
+   - Added: `isSubmittingRef.current = true;` before submission
+   - Added: `isSubmittingRef.current = false;` in finally block
+
+2. **app/dashboard/strategies/new/page.tsx**
+   - Same changes as assets form
+
+3. **app/dashboard/simulations/new/page.tsx**
+   - Same changes as assets form
+
+### How It Works
+
+1. First click:
+   - `isSubmittingRef.current` is `false`
+   - Check passes, submission proceeds
+   - `isSubmittingRef.current` set to `true` immediately
+   - API call made
+
+2. Second click (rapid double-click):
+   - `isSubmittingRef.current` is already `true`
+   - Early return triggered BEFORE any API call
+   - No duplicate API request made
+
+3. After completion:
+   - `finally` block resets `isSubmittingRef.current` to `false`
+   - Form ready for new submissions
+
+### Why useRef Instead of Just State?
+
+- State updates are asynchronous - React may batch state updates
+- Ref updates are synchronous - happens immediately
+- Double protection: We use BOTH ref (immediate prevention) AND state (UI feedback)
+
+## Verification
+
+All three forms verified:
+- ✅ Asset creation form has double-click prevention
+- ✅ Strategy creation form has double-click prevention
+- ✅ Simulation creation form has double-click prevention
+- ✅ Uses useRef for synchronous duplicate check
+- ✅ Also uses state for button disabled feedback
+- ✅ Proper cleanup in finally block
+
+## Feature #120 Status: PASSED ✅
+
+Progress: 99/135 features passing (73.3%)
+
+Commit: bf194cf

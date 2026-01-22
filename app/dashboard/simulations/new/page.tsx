@@ -72,11 +72,16 @@ export default function NewSimulationPage() {
   });
   const [errors, setErrors] = React.useState<FormErrors>({});
 
+  // Check if we're in dev mode (URL has dev=true)
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
   // Fetch assets and strategies on mount
   React.useEffect(() => {
     async function fetchAssets() {
       try {
-        const response = await fetch('/api/assets?limit=100');
+        const response = await fetch('/api/assets?limit=100', {
+          headers: isDevMode ? { 'x-dev-mode': 'true' } : {},
+        });
         if (response.ok) {
           const data = await response.json();
           setAssets(data.assets || []);
@@ -101,7 +106,9 @@ export default function NewSimulationPage() {
 
     async function fetchStrategies() {
       try {
-        const response = await fetch('/api/strategies?limit=100');
+        const response = await fetch('/api/strategies?limit=100', {
+          headers: isDevMode ? { 'x-dev-mode': 'true' } : {},
+        });
         if (response.ok) {
           const data = await response.json();
           setStrategies(data.strategies || []);
@@ -126,7 +133,7 @@ export default function NewSimulationPage() {
 
     fetchAssets();
     fetchStrategies();
-  }, [toast]);
+  }, [toast, isDevMode]);
 
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
@@ -199,6 +206,7 @@ export default function NewSimulationPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
         },
         body: JSON.stringify({
           name: formData.name.trim(),
@@ -214,8 +222,8 @@ export default function NewSimulationPage() {
         throw new Error(data.error || 'Failed to create simulation');
       }
 
-      // Redirect to simulations list on success
-      router.push('/dashboard/simulations');
+      // Redirect to simulations list on success (preserve dev mode)
+      router.push(isDevMode ? '/dashboard/simulations?dev=true' : '/dashboard/simulations');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to create simulation';
       setSubmitError(errorMessage);
@@ -431,7 +439,7 @@ export default function NewSimulationPage() {
 
             {/* Form Actions */}
             <div className="flex items-center justify-end gap-4 pt-4 border-t">
-              <Link href="/dashboard/simulations">
+              <Link href={isDevMode ? '/dashboard/simulations?dev=true' : '/dashboard/simulations'}>
                 <Button type="button" variant="outline">
                   Cancel
                 </Button>

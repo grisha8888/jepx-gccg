@@ -1,7 +1,7 @@
 # Regression Test: Feature #16 - Strategies link navigates correctly
 
 ## Test Date
-2026-01-22 12:15
+2026-01-22 13:15 (Re-test)
 
 ## Feature Details
 - **ID**: 16
@@ -12,10 +12,11 @@
 ## Verification Summary
 
 ### Test Environment
-- **URL**: http://localhost:3001
+- **URL**: http://localhost:3000
 - **Mode**: Development mode with dev=true parameter
 - **Authentication**: Dev mode bypass (Dev User)
 - **Browser**: Playwright automation
+- **Server Status**: Fresh server restart after .next cleanup
 
 ### Feature Steps Verified
 
@@ -30,7 +31,7 @@
 - Sidebar updated to show Strategies as active
 
 ✅ **Step 3: Verify URL is /dashboard/strategies**
-- URL changed to: `http://localhost:3001/dashboard/strategies?dev=true`
+- URL changed to: `http://localhost:3000/dashboard/strategies?dev=true`
 - URL correctly contains `/dashboard/strategies` path
 - Dev mode parameter preserved during navigation
 
@@ -39,7 +40,7 @@
 - Page description visible: "Manage your BESS trading strategies for arbitrage simulations"
 - "Create New Strategy" button present and functional
 - Search box visible: "Search strategies by name, type, or description..."
-- Strategy list populated with 10 existing strategies
+- Strategy list populated with 12 existing strategies
 - All strategies displayed with proper formatting (name, description, status, view details button)
 
 ## Technical Verification
@@ -112,9 +113,14 @@ Feature #16 "Strategies link navigates correctly" has been thoroughly tested and
 
 ## Session Summary
 
-**Testing Agent Session**: 2026-01-22 12:15
+**Testing Agent Session**: 2026-01-22 13:15 (Re-test after server rebuild)
 **Feature Tested**: #16 (Strategies link navigates correctly)
 **Result**: PASSED ✅
-**Time to Test**: ~2 minutes
+**Time to Test**: ~5 minutes (including server restart)
 **Method**: Browser automation with Playwright
 **Verification Method**: All 4 feature steps verified via automated testing
+
+### Additional Notes
+- Server had corrupted .next build requiring full rebuild
+- After clean rebuild, all functionality working correctly
+- No regressions detected in this feature

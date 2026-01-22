@@ -73,8 +73,8 @@ export async function GET(request: NextRequest) {
 
       // Build row with city values
       const cityValues = selectedCities.flatMap(city => {
-        const tmax = row[`${city}Tmax`];
-        const tmin = row[`${city}Tmin`];
+        const tmax = (row as any)[`${city}Tmax`];
+        const tmin = (row as any)[`${city}Tmin`];
         return [
           tmax !== null && tmax !== undefined ? tmax.toString() : '',
           tmin !== null && tmin !== undefined ? tmin.toString() : ''

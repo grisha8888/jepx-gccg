@@ -97,6 +97,8 @@ export default function StrategyDetailPage() {
     maxCyclesPerDay: '',
   });
   const [errors, setErrors] = React.useState<FormErrors>({});
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
 
   // Check if we're in dev mode
   const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
@@ -259,6 +261,44 @@ export default function StrategyDetailPage() {
     }
   };
 
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      const response = await fetch(`/api/strategies/${params.id}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
+        },
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to delete strategy');
+      }
+
+      toast({
+        title: 'Strategy deleted',
+        description: `"${strategy?.name}" has been successfully deleted.`,
+      });
+
+      // Redirect to strategies list after a short delay
+      setTimeout(() => {
+        const redirectUrl = isDevMode ? '/dashboard/strategies?dev=true' : '/dashboard/strategies';
+        router.push(redirectUrl);
+      }, 1000);
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to delete strategy';
+      toast({
+        title: 'Delete failed',
+        description: errorMessage,
+        variant: 'destructive',
+      });
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -336,6 +376,46 @@ export default function StrategyDetailPage() {
                 </svg>
                 Edit
               </Button>
+              {!showDeleteConfirm ? (
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={() => setShowDeleteConfirm(true)}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                    <path d="M3 6h18" />
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                  </svg>
+                  Delete
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowDeleteConfirm(false)}
+                    disabled={isDeleting}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={handleDelete}
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? (
+                      <>
+                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                        Deleting...
+                      </>
+                    ) : (
+                      'Confirm Delete'
+                    )}
+                  </Button>
+                </>
+              )}
             </>
           ) : (
             <>

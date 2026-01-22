@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import { useToast } from '@/components/ui/use-toast';
 
 // Status badge colors based on simulation status
 function getStatusBadge(status: string) {
@@ -83,6 +84,9 @@ export default function SimulationsPage() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [searchQuery, setSearchQuery] = React.useState('');
+  const [deletingId, setDeletingId] = React.useState<number | null>(null);
+  const [showDeleteConfirm, setShowDeleteConfirm] = React.useState<number | null>(null);
+  const { toast } = useToast();
 
   React.useEffect(() => {
     async function fetchSimulations() {
@@ -104,6 +108,39 @@ export default function SimulationsPage() {
     }
     fetchSimulations();
   }, []);
+
+  // Handle delete simulation
+  const handleDelete = async (simulationId: number) => {
+    setDeletingId(simulationId);
+    try {
+      const response = await fetch(`/api/simulations/${simulationId}`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to delete simulation');
+      }
+
+      // Remove simulation from state
+      setSimulations(simulations.filter(s => s.id !== simulationId));
+      setShowDeleteConfirm(null);
+
+      toast({
+        title: 'Simulation deleted',
+        description: 'The simulation has been deleted successfully.',
+      });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to delete simulation';
+      toast({
+        title: 'Delete failed',
+        description: errorMessage,
+        variant: 'destructive',
+      });
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   // Filter simulations based on search query
   const filteredSimulations = filterSimulations(simulations, searchQuery);
@@ -246,7 +283,7 @@ export default function SimulationsPage() {
                 </div>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4 text-sm">
+                <div className="grid grid-cols-2 md:grid-cols-6 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground block">Asset</span>
                     <span className="font-medium">{simulation.batteryAssetName || '-'}</span>
@@ -271,10 +308,51 @@ export default function SimulationsPage() {
                     <span className="text-muted-foreground block">Total Cycles</span>
                     <span className="font-medium">{simulation.totalCycles ?? '-'}</span>
                   </div>
-                  <div className="flex items-end justify-end">
+                  <div className="flex items-end justify-end gap-2">
                     <Link href={`/dashboard/simulations/${simulation.id}`}>
                       <Button variant="outline" size="sm">View Results</Button>
                     </Link>
+                    {showDeleteConfirm === simulation.id ? (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setShowDeleteConfirm(null)}
+                          disabled={deletingId === simulation.id}
+                        >
+                          Cancel
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          onClick={() => handleDelete(simulation.id)}
+                          disabled={deletingId === simulation.id}
+                        >
+                          {deletingId === simulation.id ? (
+                            <>
+                              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                              Deleting...
+                            </>
+                          ) : (
+                            'Confirm'
+                          )}
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowDeleteConfirm(simulation.id)}
+                        disabled={deletingId !== null}
+                        className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M3 6h18" />
+                          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                        </svg>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </CardContent>

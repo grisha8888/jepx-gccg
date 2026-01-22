@@ -53,6 +53,9 @@ export default function EditAssetPage() {
 
   const assetId = params?.id as string;
 
+  // Dev mode detection
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
   // Form state
   const [formData, setFormData] = React.useState({
     name: '',
@@ -260,24 +263,26 @@ export default function EditAssetPage() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard/assets">
-            <Button variant="ghost" size="icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets')}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
               >
                 <path d="m12 19-7-7 7-7" />
                 <path d="M19 12H5" />
               </svg>
             </Button>
-          </Link>
           <div>
             <div className="h-8 w-48 bg-muted animate-pulse rounded"></div>
             <div className="h-4 w-32 bg-muted animate-pulse rounded mt-2"></div>
@@ -299,24 +304,26 @@ export default function EditAssetPage() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard/assets">
-            <Button variant="ghost" size="icon">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="m12 19-7-7 7-7" />
-                <path d="M19 12H5" />
-              </svg>
-            </Button>
-          </Link>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets')}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+          </Button>
           <div>
             <h1 className="text-2xl font-bold text-foreground">Edit Asset</h1>
           </div>
@@ -340,9 +347,12 @@ export default function EditAssetPage() {
               <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
             <p className="text-muted-foreground mb-4">{error}</p>
-            <Link href="/dashboard/assets">
-              <Button variant="outline">Back to Assets</Button>
-            </Link>
+            <Button
+              variant="outline"
+              onClick={() => router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets')}
+            >
+              Back to Assets
+            </Button>
           </CardContent>
         </Card>
       </div>

@@ -75,7 +75,7 @@ export async function getSpotPrices(params: GetSpotPricesParams = {}): Promise<{
       if (isNaN(start.getTime())) {
         return { success: false, error: `Invalid startDate: ${startDate}` };
       }
-      conditions.push(gte(spotPrices.date, start));
+      conditions.push(gte(spotPrices.date, startDate));
     }
 
     if (endDate) {
@@ -83,7 +83,7 @@ export async function getSpotPrices(params: GetSpotPricesParams = {}): Promise<{
       if (isNaN(end.getTime())) {
         return { success: false, error: `Invalid endDate: ${endDate}` };
       }
-      conditions.push(lte(spotPrices.date, end));
+      conditions.push(lte(spotPrices.date, endDate));
     }
 
     // Build the WHERE clause
@@ -137,14 +137,14 @@ export async function getSpotPrices(params: GetSpotPricesParams = {}): Promise<{
       min: prices.length > 0 ? Math.min(...prices) : undefined,
       max: prices.length > 0 ? Math.max(...prices) : undefined,
       avg: prices.length > 0 ? prices.reduce((a, b) => a + b, 0) / prices.length : undefined,
-      startDate: results[results.length - 1]?.date.toISOString().split('T')[0],
-      endDate: results[0]?.date.toISOString().split('T')[0],
+      startDate: results[results.length - 1]?.date,
+      endDate: results[0]?.date,
     };
 
     // Format data for AI response - convert all decimal strings to numbers
     const data: SpotPriceData[] = results.map(r => ({
-      date: r.date.toISOString().split('T')[0],
-      datetime: r.datetime.toISOString(),
+      date: r.date,
+      datetime: r.datetime instanceof Date ? r.datetime.toISOString() : new Date(r.datetime).toISOString(),
       systemPrice: r.systemPrice ? Number(r.systemPrice) : undefined,
       hokkaidoPrice: r.hokkaidoPrice ? Number(r.hokkaidoPrice) : undefined,
       tohokuPrice: r.tohokuPrice ? Number(r.tohokuPrice) : undefined,

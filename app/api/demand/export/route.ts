@@ -88,7 +88,7 @@ export async function GET(request: NextRequest) {
 
       // Build row with region values
       const regionValues = selectedRegions.map(region => {
-        const value = row[region];
+        const value = (row as any)[region];
         return value !== null && value !== undefined ? value.toString() : '';
       });
 

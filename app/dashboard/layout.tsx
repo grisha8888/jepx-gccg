@@ -126,6 +126,17 @@ function DashboardLayoutContent({
     }
   }, [session, devMode]);
 
+  // Redirect to home if not authenticated in dev mode (after logout)
+  React.useEffect(() => {
+    if (devMode && !isLoading && !isAuthenticated) {
+      // User is in dev mode but not authenticated (logged out)
+      // Check if we're not already on the home page
+      if (window.location.pathname !== '/') {
+        router.push('/');
+      }
+    }
+  }, [devMode, isLoading, isAuthenticated, router]);
+
   // Show loading state while checking auth
   if (isLoading) {
     return (

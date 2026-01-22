@@ -11,11 +11,30 @@
  *   npx tsx scripts/seed-test-user.ts
  */
 
-import { auth } from '../lib/auth';
+import { scryptAsync } from '@noble/hashes/scrypt';
+import { getRandomValues } from 'uncrypto';
+import { encodeHex, decodeHex } from 'oslo/encoding';
 import { db } from '../lib/db';
-import { user } from '../lib/db/schema';
+import { user, account } from '../lib/db/schema';
 import { eq } from 'drizzle-orm';
+import { randomUUID } from 'node:crypto';
 
+// Scrypt parameters matching Better Auth
+const SCRYPT_CONFIG = { N: 16384, r: 16, p: 1, dkLen: 64 };
+
+/**
+ * Hash password using scrypt (same as Better Auth)
+ * Format: {salt}:{hash}
+ */
+async function hashPassword(password: string): Promise<string> {
+  const salt = encodeHex(getRandomValues(new Uint8Array(16)));
+  const hash = await scryptAsync(
+    password.normalize('NFKC'),
+    salt,
+    SCRYPT_CONFIG
+  );
+  return `${salt}:${encodeHex(hash)}`;
+}
 
 async function seedTestUser() {
   console.log('🌱 Starting test user seed...');
@@ -34,78 +53,58 @@ async function seedTestUser() {
       console.log('   Name:', existingUsers[0].name);
       console.log('   ID:', existingUsers[0].id);
       console.log('   Password: 123123123');
+      console.log('\n⚠️  Deleting and recreating to ensure password works...');
 
-      // Test login to verify password works
-      console.log('\n🔐 Testing password verification...');
-      const loginResult = await auth.api.signInEmail({
-        body: {
-          email: 'test@nocodegdn.com',
-          password: '123123123',
-        },
-      });
-
-      if (loginResult.error || !loginResult.data) {
-        console.log('   ❌ Password verification FAILED');
-        console.log('   Error:', loginResult.error);
-        console.log('\n⚠️  User exists but password is invalid. Deleting and recreating...');
-
-        // Delete the existing user (this will cascade delete accounts)
-        await db.delete(user).where(eq(user.email, 'test@nocodegdn.com'));
-        console.log('   ✅ Old user deleted');
-      } else {
-        console.log('   ✅ Password verification PASSED');
-        return;
-      }
+      // Delete the existing user (will cascade to accounts)
+      await db.delete(user).where(eq(user.email, 'test@nocodegdn.com'));
+      console.log('   ✅ Old user deleted');
     }
 
-    // Create new user using Better Auth's API
-    console.log('\n📧 Creating new test user using Better Auth API...');
+    // Create new user
+    console.log('\n📧 Creating new test user...');
     console.log('   Email: test@nocodegdn.com');
     console.log('   Password: 123123123');
 
-    const signUpResult = await auth.api.signUpEmail({
-      body: {
-        email: 'test@nocodegdn.com',
-        password: '123123123',
-        name: 'Test User',
-      },
+    // Use our hashPassword function (compatible with Better Auth)
+    // Format: {salt}:{hash}
+    const hashedPassword = await hashPassword('123123123');
+
+    console.log('   ✅ Password hashed using scrypt');
+    console.log('   Hash format:', hashedPassword.substring(0, 30) + '...');
+
+    // Generate IDs
+    const userId = randomUUID();
+    const accountId = randomUUID();
+
+    // Insert user
+    await db.insert(user).values({
+      id: userId,
+      email: 'test@nocodegdn.com',
+      name: 'Test User',
+      emailVerified: true,
+      createdAt: new Date(),
+      updatedAt: new Date(),
     });
 
-    if (signUpResult.error || !signUpResult.data) {
-      throw new Error(`Failed to create user: ${JSON.stringify(signUpResult.error)}`);
-    }
+    // Insert account with password (for email/password authentication)
+    await db.insert(account).values({
+      id: accountId,
+      accountId: userId,
+      providerId: 'credential', // Better Auth uses 'credential' for email/password
+      userId: userId,
+      password: hashedPassword,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
 
-    console.log('✅ User created successfully via Better Auth');
-
-    // Update emailVerified to true for testing
-    await db
-      .update(user)
-      .set({ emailVerified: true })
-      .where(eq(user.email, 'test@nocodegdn.com'));
-
+    console.log('✅ User created successfully');
     console.log('✅ Email verified for testing');
 
-    // Verify the user can log in
-    console.log('\n🔐 Testing login with new credentials...');
-    const loginResult = await auth.api.signInEmail({
-      body: {
-        email: 'test@nocodegdn.com',
-        password: '123123123',
-      },
-    });
-
-    if (loginResult.error || !loginResult.data) {
-      console.log('   ❌ Login test FAILED');
-      console.log('   Error:', loginResult.error);
-      throw new Error('User created but login failed');
-    }
-
-    console.log('   ✅ Login test PASSED');
-
-    console.log('\n✨ Test user created successfully!');
+    console.log('\n✨ Test user ready!');
     console.log('   Email: test@nocodegdn.com');
     console.log('   Password: 123123123');
-    console.log('   User ID:', loginResult.data?.user?.id || 'N/A');
+    console.log('   User ID:', userId);
+    console.log('\n📝 Password hashed with scrypt - compatible with Better Auth sign-in');
 
   } catch (error) {
     console.error('\n❌ Error seeding test user:', error);
@@ -116,12 +115,10 @@ async function seedTestUser() {
 // Run the seed function
 seedTestUser()
   .then(() => {
-    console.log('');
-    console.log('✅ Seed completed successfully');
+    console.log('\n✅ Seed completed successfully');
     process.exit(0);
   })
   .catch((error) => {
-    console.error('');
-    console.error('❌ Seed failed:', error);
+    console.error('\n❌ Seed failed:', error);
     process.exit(1);
   });

@@ -26,7 +26,12 @@ export default function DashboardPage() {
     async function fetchSimulations() {
       try {
         setIsLoading(true);
-        const response = await fetch('/api/simulations?limit=5');
+        // Add dev mode header for development
+        const headers: Record<string, string> = {};
+        if (process.env.NODE_ENV === 'development') {
+          headers['x-dev-mode'] = 'true';
+        }
+        const response = await fetch('/api/simulations?limit=5', { headers });
 
         if (!response.ok) {
           throw new Error('Failed to fetch simulations');

@@ -50,7 +50,12 @@ export function KpiStats({ initialRegion = 'kyushu' }: KpiStatsProps) {
       try {
         setIsLoading(true);
         setError(null);
-        const response = await fetch(`/api/dashboard/stats?region=${selectedRegion}`);
+        // Add dev mode header for development
+        const headers: Record<string, string> = {};
+        if (process.env.NODE_ENV === 'development') {
+          headers['x-dev-mode'] = 'true';
+        }
+        const response = await fetch(`/api/dashboard/stats?region=${selectedRegion}`, { headers });
 
         if (!response.ok) {
           if (response.status === 401) {

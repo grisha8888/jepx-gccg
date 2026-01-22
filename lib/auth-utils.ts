@@ -33,9 +33,29 @@ export async function getSession() {
       }
     }
 
-    return auth.api.getSession({
-      headers: headersList,
-    });
+    // Try real auth, but if it fails in dev mode, allow bypass
+    try {
+      return await auth.api.getSession({
+        headers: headersList,
+      });
+    } catch (authError) {
+      // In development, if no real session, check for dev mode indicators again
+      if (process.env.NODE_ENV === 'development') {
+        const url = headersList.get('x-url') || '';
+        const origin = headersList.get('origin') || '';
+        if (origin.includes('localhost') || url.includes('dev=true')) {
+          return {
+            user: DEV_TEST_USER,
+            session: {
+              id: 'dev-session-001',
+              userId: DEV_TEST_USER.id,
+              expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+            },
+          };
+        }
+      }
+      throw authError;
+    }
   } catch (error) {
     console.error('Error getting session:', error);
     return null;

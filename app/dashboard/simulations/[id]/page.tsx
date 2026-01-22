@@ -601,8 +601,9 @@ export default function SimulationDetailPage() {
                     <th className="text-right py-2 px-2">Discharge Price</th>
                     <th className="text-right py-2 px-2">Spread</th>
                     <th className="text-right py-2 px-2">Cycles</th>
-                    <th className="text-right py-2 px-2">Revenue</th>
-                    <th className="text-right py-2 px-2">Cost</th>
+                    <th className="text-right py-2 px-2">Discharge Revenue</th>
+                    <th className="text-right py-2 px-2">Charge Cost</th>
+                    <th className="text-right py-2 px-2">Degradation Cost</th>
                     <th className="text-right py-2 px-2">Net P&L</th>
                   </tr>
                 </thead>
@@ -621,9 +622,12 @@ export default function SimulationDetailPage() {
                       </td>
                       <td className="text-right py-2 px-2">{Number(day.cyclesUsed).toFixed(2)}</td>
                       <td className="text-right py-2 px-2 text-green-600 dark:text-green-400">
-                        {formatCurrency(day.dischargeRevenue - day.chargeRevenue)}
+                        {formatCurrency(day.dischargeRevenue)}
                       </td>
                       <td className="text-right py-2 px-2 text-red-600 dark:text-red-400">
+                        {formatCurrency(day.chargeRevenue)}
+                      </td>
+                      <td className="text-right py-2 px-2 text-orange-600 dark:text-orange-400">
                         {formatCurrency(day.degradationCost)}
                       </td>
                       <td className={`text-right py-2 px-2 font-medium ${

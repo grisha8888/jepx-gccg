@@ -17,6 +17,7 @@ export default function Home() {
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [loginError, setLoginError] = useState('');
   const [isLoadingEmail, setIsLoadingEmail] = useState(false);
   const [isLoadingGoogle, setIsLoadingGoogle] = useState(false);
 
@@ -95,6 +96,9 @@ export default function Home() {
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Clear previous login error
+    setLoginError('');
+
     // Validate form before submission
     if (!validateForm()) {
       return;
@@ -109,37 +113,12 @@ export default function Home() {
     });
 
     if (signInResult.error) {
-      // Check if user doesn't exist - try to sign up
-      const errorText = signInResult.error?.message || typeof signInResult.error === 'string' ? signInResult.error as string : 'Sign in failed';
-
-      if (errorText.includes('not found') || errorText.includes('Invalid')) {
-        // User doesn't exist, try to sign them up
-        const signUpResult = await authClient.signUp.email({
-          email,
-          password,
-          name: email.split('@')[0], // Use part of email as name
-        });
-
-        if (signUpResult.error) {
-          toast({
-            variant: 'destructive',
-            title: 'Sign up failed',
-            description: signUpResult.error?.message || 'Failed to create account. Please try again.',
-          });
-          setIsLoadingEmail(false);
-          return;
-        }
-        // Success - user will be redirected by useEffect
-      } else {
-        toast({
-          variant: 'destructive',
-          title: 'Sign in failed',
-          description: errorText,
-        });
-        setIsLoadingEmail(false);
-        return;
-      }
+      // Generic error message - don't reveal whether email exists or password is wrong
+      setLoginError('Invalid email or password');
+      setIsLoadingEmail(false);
+      return;
     }
+
     // Success - user will be redirected by useEffect
   };
 
@@ -171,6 +150,7 @@ export default function Home() {
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (emailError) setEmailError('');
+                  if (loginError) setLoginError('');
                 }}
                 className={emailError ? 'border-destructive' : ''}
                 disabled={isLoadingEmail || isLoadingGoogle || isLoading}
@@ -193,6 +173,7 @@ export default function Home() {
                 onChange={(e) => {
                   setPassword(e.target.value);
                   if (passwordError) setPasswordError('');
+                  if (loginError) setLoginError('');
                 }}
                 className={passwordError ? 'border-destructive' : ''}
                 disabled={isLoadingEmail || isLoadingGoogle || isLoading}

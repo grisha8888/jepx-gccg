@@ -47,6 +47,8 @@ export default function NewStrategyPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
+  // Use ref to track submission state immediately to prevent double-click
+  const isSubmittingRef = React.useRef(false);
   const [formData, setFormData] = React.useState<FormData>({
     name: '',
     description: '',
@@ -139,10 +141,17 @@ export default function NewStrategyPage() {
     e.preventDefault();
     setSubmitError(null);
 
+    // Prevent double-click submission using ref check
+    if (isSubmittingRef.current) {
+      return;
+    }
+
     if (!validateForm()) {
       return;
     }
 
+    // Set both ref and state to prevent duplicate submissions
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -193,6 +202,8 @@ export default function NewStrategyPage() {
       });
     } finally {
       setIsSubmitting(false);
+      // Reset ref to allow new submissions after completion
+      isSubmittingRef.current = false;
     }
   };
 

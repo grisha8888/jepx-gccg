@@ -59,6 +59,8 @@ export default function NewAssetPage() {
   const [errors, setErrors] = React.useState<FormErrors>({});
   const [submitError, setSubmitError] = React.useState<string | null>(null);
   const [isMounted, setIsMounted] = React.useState(false);
+  // Use ref to track submission state immediately to prevent double-click
+  const isSubmittingRef = React.useRef(false);
 
   // Form state with default values
   // Note: epcoRegion will be initialized from user preference in useEffect
@@ -168,10 +170,18 @@ export default function NewAssetPage() {
     e.preventDefault();
     setSubmitError(null);
 
+    // Prevent double-click submission using ref check
+    // This is checked immediately before state update
+    if (isSubmittingRef.current) {
+      return;
+    }
+
     if (!validateForm()) {
       return;
     }
 
+    // Set both ref and state to prevent duplicate submissions
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -220,6 +230,8 @@ export default function NewAssetPage() {
       });
     } finally {
       setIsSubmitting(false);
+      // Reset ref to allow new submissions after completion
+      isSubmittingRef.current = false;
     }
   };
 

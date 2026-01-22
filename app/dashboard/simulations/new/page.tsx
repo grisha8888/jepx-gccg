@@ -53,6 +53,8 @@ export default function NewSimulationPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [submitError, setSubmitError] = React.useState<string | null>(null);
+  // Use ref to track submission state immediately to prevent double-click
+  const isSubmittingRef = React.useRef(false);
   const [assets, setAssets] = React.useState<Asset[]>([]);
   const [strategies, setStrategies] = React.useState<Strategy[]>([]);
   const [isLoadingAssets, setIsLoadingAssets] = React.useState(true);
@@ -195,10 +197,17 @@ export default function NewSimulationPage() {
     e.preventDefault();
     setSubmitError(null);
 
+    // Prevent double-click submission using ref check
+    if (isSubmittingRef.current) {
+      return;
+    }
+
     if (!validateForm()) {
       return;
     }
 
+    // Set both ref and state to prevent duplicate submissions
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
 
     try {
@@ -234,6 +243,8 @@ export default function NewSimulationPage() {
       });
     } finally {
       setIsSubmitting(false);
+      // Reset ref to allow new submissions after completion
+      isSubmittingRef.current = false;
     }
   };
 

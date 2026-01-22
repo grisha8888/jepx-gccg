@@ -17,9 +17,21 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    // Redirect authenticated users to dashboard
-    if (mounted && session?.user) {
-      router.push('/dashboard');
+    // Check for dev mode bypass
+    if (mounted && typeof window !== 'undefined') {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isDevMode = urlParams.get('dev') === 'true';
+
+      // In dev mode, bypass authentication and redirect to dashboard
+      if (isDevMode && process.env.NODE_ENV === 'development') {
+        router.push('/dashboard?dev=true');
+        return;
+      }
+
+      // Redirect authenticated users to dashboard
+      if (session?.user) {
+        router.push('/dashboard');
+      }
     }
   }, [session, router, mounted]);
 

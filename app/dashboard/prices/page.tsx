@@ -54,6 +54,14 @@ interface PriceStats {
   max: number | null;
 }
 
+type SortField = 'date' | 'datetime' | 'avgPrice' | 'minPrice' | 'maxPrice' | 'totalVolume' | 'price' | 'volume';
+type SortDirection = 'asc' | 'desc';
+
+interface SortState {
+  field: SortField;
+  direction: SortDirection;
+}
+
 export default function PricesPage() {
   const [selectedRegion, setSelectedRegion] = React.useState('kyushu');
   const [resolution, setResolution] = React.useState<'daily' | '30min'>('daily');
@@ -62,6 +70,7 @@ export default function PricesPage() {
   const [error, setError] = React.useState<string | null>(null);
   const [priceData, setPriceData] = React.useState<DailyPriceData[] | PeriodPriceData[]>([]);
   const [stats, setStats] = React.useState<PriceStats>({ spread: null, average: null, min: null, max: null });
+  const [sort, setSort] = React.useState<SortState>({ field: 'date', direction: 'desc' });
 
   // Default date range: last 30 days
   const today = new Date();
@@ -196,6 +205,99 @@ export default function PricesPage() {
 
     fetchPriceData();
   }, [selectedRegion, startDate, endDate, resolution]);
+
+  // Handle sort changes
+  const handleSort = (field: SortField) => {
+    setSort(prevSort => ({
+      field,
+      direction: prevSort.field === field && prevSort.direction === 'asc' ? 'desc' : 'asc'
+    }));
+  };
+
+  // Sort the data
+  const sortedData = React.useMemo(() => {
+    if (!priceData || priceData.length === 0) return priceData;
+
+    const dataCopy = [...priceData];
+    const { field, direction } = sort;
+
+    dataCopy.sort((a: any, b: any) => {
+      let aVal = a[field];
+      let bVal = b[field];
+
+      // Handle null values
+      if (aVal === null && bVal === null) return 0;
+      if (aVal === null) return 1;
+      if (bVal === null) return -1;
+
+      // For date fields, convert to Date objects
+      if (field === 'date' || field === 'datetime') {
+        aVal = new Date(aVal).getTime();
+        bVal = new Date(bVal).getTime();
+      }
+
+      if (aVal < bVal) return direction === 'asc' ? -1 : 1;
+      if (aVal > bVal) return direction === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return dataCopy;
+  }, [priceData, sort]);
+
+  // Render sort icon
+  const renderSortIcon = (field: SortField) => {
+    if (sort.field !== field) {
+      return (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="inline-block ml-1 text-muted-foreground opacity-30"
+        >
+          <path d="m7 15 5 5 5-5" />
+          <path d="m7 9 5-5 5 5" />
+        </svg>
+      );
+    }
+
+    return sort.direction === 'asc' ? (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="inline-block ml-1 text-primary"
+      >
+        <path d="m7 15 5 5 5-5" />
+      </svg>
+    ) : (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="inline-block ml-1 text-primary"
+      >
+        <path d="m7 9 5-5 5 5" />
+      </svg>
+    );
+  };
 
   // Format the data for the chart
   const chartData = React.useMemo(() => {
@@ -573,31 +675,54 @@ export default function PricesPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b">
-                  <th className="text-left py-3 px-4 font-medium text-muted-foreground">Date</th>
+                  <th
+                    className="text-left py-3 px-4 font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                    onClick={() => handleSort(resolution === '30min' ? 'datetime' : 'date')}
+                  >
+                    Date {renderSortIcon(resolution === '30min' ? 'datetime' : 'date')}
+                  </th>
                   {resolution === '30min' && (
                     <th className="text-right py-3 px-4 font-medium text-muted-foreground">Period</th>
                   )}
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">
-                    {resolution === 'daily' ? 'Avg Price' : 'Price'} (JPY/kWh)
+                  <th
+                    className="text-right py-3 px-4 font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                    onClick={() => handleSort(resolution === '30min' ? 'price' : 'avgPrice')}
+                  >
+                    {resolution === 'daily' ? 'Avg Price' : 'Price'} (JPY/kWh) {renderSortIcon(resolution === '30min' ? 'price' : 'avgPrice')}
                   </th>
                   {resolution === 'daily' && (
                     <>
-                      <th className="text-right py-3 px-4 font-medium text-muted-foreground">Min (JPY/kWh)</th>
-                      <th className="text-right py-3 px-4 font-medium text-muted-foreground">Max (JPY/kWh)</th>
+                      <th
+                        className="text-right py-3 px-4 font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                        onClick={() => handleSort('minPrice')}
+                      >
+                        Min (JPY/kWh) {renderSortIcon('minPrice')}
+                      </th>
+                      <th
+                        className="text-right py-3 px-4 font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                        onClick={() => handleSort('maxPrice')}
+                      >
+                        Max (JPY/kWh) {renderSortIcon('maxPrice')}
+                      </th>
                     </>
                   )}
-                  <th className="text-right py-3 px-4 font-medium text-muted-foreground">Volume (MWh)</th>
+                  <th
+                    className="text-right py-3 px-4 font-medium text-muted-foreground cursor-pointer hover:text-foreground transition-colors"
+                    onClick={() => handleSort('totalVolume')}
+                  >
+                    Volume (MWh) {renderSortIcon('totalVolume')}
+                  </th>
                 </tr>
               </thead>
               <tbody>
-                {priceData.length === 0 ? (
+                {sortedData.length === 0 ? (
                   <tr>
                     <td colSpan={resolution === 'daily' ? 5 : 4} className="text-center py-8 text-muted-foreground">
                       No price data available. Import data via CSV to see prices.
                     </td>
                   </tr>
                 ) : resolution === 'daily' ? (
-                  (priceData as DailyPriceData[]).slice(0, 50).map((row, idx) => (
+                  (sortedData as DailyPriceData[]).slice(0, 50).map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/50">
                       <td className="py-3 px-4">{row.date}</td>
                       <td className="text-right py-3 px-4 font-mono">{formatPrice(row.avgPrice)}</td>
@@ -609,7 +734,7 @@ export default function PricesPage() {
                     </tr>
                   ))
                 ) : (
-                  (priceData as PeriodPriceData[]).slice(0, 100).map((row, idx) => (
+                  (sortedData as PeriodPriceData[]).slice(0, 100).map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/50">
                       <td className="py-3 px-4">{row.date}</td>
                       <td className="text-right py-3 px-4">{row.periodId}</td>
@@ -622,9 +747,9 @@ export default function PricesPage() {
                 )}
               </tbody>
             </table>
-            {priceData.length > (resolution === 'daily' ? 50 : 100) && (
+            {sortedData.length > (resolution === 'daily' ? 50 : 100) && (
               <p className="text-center py-4 text-sm text-muted-foreground">
-                Showing first {resolution === 'daily' ? 50 : 100} of {priceData.length} records
+                Showing first {resolution === 'daily' ? 50 : 100} of {sortedData.length} records
               </p>
             )}
           </div>

@@ -5,6 +5,17 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useToast } from '@/components/ui/use-toast';
 
 interface Strategy {
   id: number;
@@ -39,6 +50,29 @@ function formatStrategyType(type: string): string {
     ai_optimized: 'AI Optimized',
   };
   return typeMap[type] || type;
+}
+
+interface FormData {
+  name: string;
+  description: string;
+  strategyType: string;
+  minSpreadThreshold: string;
+  chargeStartPeriod: string;
+  chargeEndPeriod: string;
+  dischargeStartPeriod: string;
+  dischargeEndPeriod: string;
+  maxCyclesPerDay: string;
+}
+
+interface FormErrors {
+  name?: string;
+  strategyType?: string;
+  minSpreadThreshold?: string;
+  chargeStartPeriod?: string;
+  chargeEndPeriod?: string;
+  dischargeStartPeriod?: string;
+  dischargeEndPeriod?: string;
+  maxCyclesPerDay?: string;
 }
 
 export default function StrategyDetailPage() {

@@ -57,6 +57,9 @@ export default function NewStrategyPage() {
   });
   const [errors, setErrors] = React.useState<FormErrors>({});
 
+  // Check if we're in dev mode (URL has dev=true)
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -133,6 +136,7 @@ export default function NewStrategyPage() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
         },
         body: JSON.stringify({
           name: formData.name.trim(),
@@ -153,7 +157,7 @@ export default function NewStrategyPage() {
       }
 
       // Redirect to strategies list on success
-      router.push('/dashboard/strategies');
+      router.push(isDevMode ? '/dashboard/strategies?dev=true' : '/dashboard/strategies');
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to create strategy';
       setSubmitError(errorMessage);
@@ -398,7 +402,7 @@ export default function NewStrategyPage() {
 
             {/* Form Actions */}
             <div className="flex items-center justify-end gap-4 pt-4 border-t">
-              <Link href="/dashboard/strategies">
+              <Link href={`/dashboard/strategies${isDevMode ? '?dev=true' : ''}`}>
                 <Button type="button" variant="outline">
                   Cancel
                 </Button>

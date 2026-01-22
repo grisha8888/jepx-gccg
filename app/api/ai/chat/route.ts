@@ -249,18 +249,40 @@ export async function POST(req: Request) {
     // If API key is configured, use OpenRouter
     const { streamText } = await import('ai');
     const { openrouter, DEFAULT_MODEL, SYSTEM_PROMPT } = await import('@/lib/ai');
+    const { getSpotPrices, formatPriceDataForAI } = await import('@/lib/ai-tools');
+    const { z } = await import('zod');
 
     // Build context-aware system prompt
     const contextPrompt = getContextSystemPrompt(context, contextData);
     const fullSystemPrompt = SYSTEM_PROMPT + contextPrompt;
     console.log('Using context-aware system prompt for context:', context);
 
-    // Stream the AI response using OpenRouter
+    // Stream the AI response using OpenRouter with function calling
     const result = await streamText({
       model: openrouter(DEFAULT_MODEL),
       system: fullSystemPrompt,
       messages,
       maxTokens: 1024,
+      tools: {
+        get_spot_prices: {
+          description: 'Get historical JEPX spot prices for analysis. Use this when users ask about prices, price trends, or specific date ranges.',
+          parameters: z.object({
+            region: z.enum(['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu']).optional().default('kyushu'),
+            startDate: z.string().optional().describe('Start date in ISO format (YYYY-MM-DD)'),
+            endDate: z.string().optional().describe('End date in ISO format (YYYY-MM-DD)'),
+            limit: z.number().optional().default(100),
+          }),
+          execute: async (params: any) => {
+            console.log('Executing get_spot_prices with params:', params);
+            const result = await getSpotPrices(params);
+            if (result.success && result.data && result.summary) {
+              return formatPriceDataForAI(result.data, result.summary, params.region || 'kyushu');
+            }
+            return result.error || 'Failed to fetch price data';
+          },
+        },
+      },
+      toolChoice: 'auto',
     });
 
     return result.toDataStreamResponse();

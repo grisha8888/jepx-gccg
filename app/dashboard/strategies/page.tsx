@@ -11,6 +11,9 @@ export default function StrategiesPage() {
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
+  // Check if we're in dev mode (URL has dev=true)
+  const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
   React.useEffect(() => {
     async function fetchStrategies() {
       try {
@@ -42,7 +45,7 @@ export default function StrategiesPage() {
             Manage your BESS trading strategies for arbitrage simulations
           </p>
         </div>
-        <Link href="/dashboard/strategies/new">
+        <Link href={`/dashboard/strategies/new${isDevMode ? '?dev=true' : ''}`}>
           <Button className="flex items-center gap-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 5v14M5 12h14" />
@@ -88,7 +91,7 @@ export default function StrategiesPage() {
               <p className="text-muted-foreground mb-4">
                 Create your first trading strategy to start running simulations.
               </p>
-              <Link href="/dashboard/strategies/new">
+              <Link href={`/dashboard/strategies/new${isDevMode ? '?dev=true' : ''}`}>
                 <Button>Create Your First Strategy</Button>
               </Link>
             </div>
@@ -130,7 +133,7 @@ export default function StrategiesPage() {
                     <span className="ml-2 font-medium">{strategy.max_cycles_per_day}</span>
                   </div>
                   <div className="flex justify-end">
-                    <Link href={`/dashboard/strategies/${strategy.id}`}>
+                    <Link href={`/dashboard/strategies/${strategy.id}${isDevMode ? '?dev=true' : ''}`}>
                       <Button variant="outline" size="sm">View Details</Button>
                     </Link>
                   </div>

@@ -11283,3 +11283,49 @@ Progress: 105/135 features passing (77.8%)
 
 [Implementation] Feature #60 verified and passing - P&L charts display correctly with cumulative line and daily bars
 
+
+
+=== FEATURE #40 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22 16:57
+Feature: #40 - Battery asset form validation
+Result: PASSED ✅ (Regression Fixed)
+
+## Summary
+
+Discovered and fixed a regression in Feature #40. The asset creation form was not loading due to a TypeScript compilation error in lib/ai-tools.ts.
+
+## Root Cause
+
+Dynamic column access in findSimilarDays function:
+- Code used: spotPrices[${region}Price] as keyof typeof spotPrices
+- TypeScript could not validate this dynamic access pattern
+- Caused build failure: 'boolean | {...}' is not assignable to SQL type
+
+## Fix Applied
+
+Created type-safe helper function getPriceColumn():
+- Returns correct PgColumn type for each region
+- Eliminates dynamic key access
+- Maintains type safety while allowing region-based queries
+
+## Verification
+
+All validation steps tested and verified:
+1. ✅ Empty name field shows 'Asset name is required'
+2. ✅ Empty power capacity shows 'Power capacity must be a positive number'
+3. ✅ Form submission blocked when validation fails
+4. ✅ Valid data submits successfully - asset created
+5. ✅ Success notification displayed
+6. ✅ Redirected to assets list with new asset visible
+
+## Technical Verification
+
+- Console Errors: None
+- Network Requests: All successful
+- UI Responsiveness: Smooth
+- Form Validation: Working correctly
+
+Progress: 104/135 features passing (77.0%)
+
+[Testing] Session complete - Feature #40 regression fixed and verified
+

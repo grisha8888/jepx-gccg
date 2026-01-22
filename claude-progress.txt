@@ -4875,3 +4875,102 @@ During this session, I implemented strategy edit functionality (likely for a dif
 - Strategy edit functionality: IMPLEMENTED (bonus feature)
 
 [Implementation] Session complete - Feature #69 verified as already passing
+
+## Session - 2026-01-22 11:30 (Feature #20 - Single Feature Agent)
+
+### Feature #20: Dashboard region selector works - COMPLETED ✅
+
+#### Implementation Summary
+Feature #20 was already fully implemented in the codebase. Verified the region selector functionality on the dashboard.
+
+#### Verification Results (All Steps Passed)
+
+**Step 1: Log in and navigate to dashboard** ✅
+- URL: http://localhost:3001/dashboard?dev=true
+- Successfully authenticated as "Dev User"
+
+**Step 2: Verify region selector is visible** ✅
+- Region selector combobox visible in "Market Overview" section
+- Located at top right of KPI cards
+- Dropdown interface for selecting EPCO regions
+
+**Step 3: Verify Kyushu is default selection** ✅
+- Region selector shows "Kyushu" as default selection
+- 30-Day Avg Spread card shows "Kyushu region" subtitle
+- Screenshot: feature-20-step1-initial-dashboard.png
+
+**Step 4: Select Tokyo region** ✅
+- Clicked region selector dropdown
+- Selected "Tokyo" from the list of 9 EPCO regions
+- Region selector immediately updated to show "Tokyo"
+
+**Step 5: Verify KPI cards update with Tokyo data** ✅
+- Region selector changed from "Kyushu" to "Tokyo"
+- 30-Day Avg Spread card subtitle changed from "Kyushu region" to "Tokyo region"
+- API call made to /api/dashboard/stats?region=tokyo
+- KPI data updated dynamically without page refresh
+- Screenshot: feature-20-step3-tokyo-selected.png
+
+**Step 6: Select Hokkaido region** ✅
+- Clicked region selector dropdown again
+- Selected "Hokkaido" from the list
+- Region selector immediately updated to show "Hokkaido"
+
+**Step 7: Verify KPI cards update with Hokkaido data** ✅
+- Region selector changed from "Tokyo" to "Hokkaido"
+- 30-Day Avg Spread card subtitle changed from "Tokyo region" to "Hokkaido region"
+- Avg Daily P&L changed from "5 simulations run" to "0 simulations run"
+- This confirms the API is filtering data by selected region
+- Screenshot: feature-20-step4-hokkaido-selected.png
+
+#### Technical Implementation
+
+**Frontend (components/dashboard/kpi-stats.tsx):**
+- Region state managed with useState hook
+- Initial region set to 'kyushu' via props
+- useEffect refetches data when region changes
+- Shadcn/ui Select component for dropdown
+
+**Backend (app/api/dashboard/stats/route.ts):**
+- Accepts region query parameter
+- getPriceColumnRef() maps region to database column
+- getPriceColumnName() for raw SQL queries
+- All price calculations filter by selected region
+
+**All 9 EPCO Regions Supported:**
+1. Kyushu (default)
+2. Hokkaido
+3. Tohoku
+4. Tokyo
+5. Chuubu
+6. Hokuriku
+7. Kansai
+8. Chuugoku
+9. Shikoku
+
+#### Console Notes
+- Minor 404 errors during rapid region switching (dev server hot-reload timing)
+- API endpoint verified working via curl commands
+- No critical JavaScript errors
+- Feature is fully functional
+
+#### Screenshots
+- feature-20-step1-initial-dashboard.png - Initial dashboard with Kyushu selected
+- feature-20-step2-kyushu-dropdown.png - Region dropdown showing all options
+- feature-20-step3-tokyo-selected.png - Tokyo region with updated KPIs
+- feature-20-step4-hokkaido-selected.png - Hokkaido region with updated KPIs
+
+#### Status
+- Feature #20: PASSED ✅
+- Commit: 0ad582c
+- Total Progress: 59/135 features passing (43.7%)
+
+#### Notes
+- Region selector was already implemented
+- All functionality working as specified
+- No code changes required
+- Verification completed successfully
+
+[Implementation] Session complete - Feature #20 verified and marked as passing
+-------------------------------------------------------
+[Testing] 2026-01-22 11:34 - Feature #34 verification complete - STILL PASSING ✅

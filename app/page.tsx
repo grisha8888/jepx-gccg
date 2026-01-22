@@ -24,17 +24,19 @@ export default function Home() {
   }, [session, router, mounted]);
 
   const handleGoogleSignIn = async () => {
-    try {
-      await signIn.social({
-        provider: 'google',
-        callbackURL: '/dashboard',
-      });
-    } catch (error) {
-      console.error('Sign in error:', error);
+    const result = await signIn.social({
+      provider: 'google',
+      callbackURL: '/dashboard',
+    });
+
+    // better-auth returns {data, error} - check if there's an error
+    if (result.error) {
+      console.error('Sign in error:', result.error);
+      const errorMessage = result.error?.message || typeof result.error === 'string' ? result.error : 'An error occurred during sign in. Please try again.';
       toast({
         variant: 'destructive',
         title: 'Sign in failed',
-        description: error instanceof Error ? error.message : 'An error occurred during sign in. Please try again.',
+        description: errorMessage,
       });
     }
   };

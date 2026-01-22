@@ -1,0 +1,2639 @@
+### Page state
+- Page URL: http://localhost:3002/dashboard/simulations/9?dev=true
+- Page Title: JEPX Shadow Trading
+- Page Snapshot:
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - link "JEPX Trading" [ref=e6] [cursor=pointer]:
+        - /url: /dashboard?dev=true
+        - img [ref=e8]
+        - generic [ref=e10]: JEPX Trading
+      - navigation [ref=e11]:
+        - list [ref=e12]:
+          - listitem [ref=e13]:
+            - link "Dashboard" [ref=e14] [cursor=pointer]:
+              - /url: /dashboard?dev=true
+              - img [ref=e16]
+              - generic [ref=e21]: Dashboard
+          - listitem [ref=e22]:
+            - generic [ref=e23]:
+              - button "Market Data" [ref=e24] [cursor=pointer]:
+                - img [ref=e26]
+                - generic [ref=e29]: Market Data
+                - img [ref=e30]
+              - list [ref=e32]:
+                - listitem [ref=e33]:
+                  - link "Prices" [ref=e34] [cursor=pointer]:
+                    - /url: /dashboard/prices?dev=true
+                    - text: Prices
+                - listitem [ref=e36]:
+                  - link "Demand" [ref=e37] [cursor=pointer]:
+                    - /url: /dashboard/demand?dev=true
+                    - text: Demand
+                - listitem [ref=e39]:
+                  - link "Weather" [ref=e40] [cursor=pointer]:
+                    - /url: /dashboard/weather?dev=true
+                    - text: Weather
+          - listitem [ref=e42]:
+            - link "Assets" [ref=e43] [cursor=pointer]:
+              - /url: /dashboard/assets?dev=true
+              - img [ref=e45]
+              - generic [ref=e48]: Assets
+          - listitem [ref=e49]:
+            - link "Strategies" [ref=e50] [cursor=pointer]:
+              - /url: /dashboard/strategies?dev=true
+              - img [ref=e52]
+              - generic [ref=e59]: Strategies
+          - listitem [ref=e60]:
+            - link "Simulations" [ref=e61] [cursor=pointer]:
+              - /url: /dashboard/simulations?dev=true
+              - img [ref=e63]
+              - generic [ref=e65]: Simulations
+          - listitem [ref=e66]:
+            - link "Settings" [ref=e67] [cursor=pointer]:
+              - /url: /dashboard/settings?dev=true
+              - img [ref=e69]
+              - generic [ref=e72]: Settings
+      - button "Collapse" [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e77]: Collapse
+    - generic [ref=e78]:
+      - banner [ref=e79]:
+        - heading "Dashboard" [level=2] [ref=e81]
+        - generic [ref=e82]:
+          - generic [ref=e83]: "Region: Kyushu"
+          - generic [ref=e84]:
+            - generic [ref=e86]: DU
+            - generic [ref=e87]:
+              - generic [ref=e88]: Dev User
+              - generic [ref=e89]: dev@example.com
+          - button "Logout" [ref=e90] [cursor=pointer]:
+            - img [ref=e91]
+            - text: Logout
+      - main [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e98]:
+              - link "Back to Simulations" [ref=e99] [cursor=pointer]:
+                - /url: /dashboard/simulations
+                - button "Back to Simulations" [ref=e100]:
+                  - img [ref=e101]
+                  - text: Back to Simulations
+              - generic [ref=e103]:
+                - heading "FEATURE_21_REGRESSION_TEST" [level=1] [ref=e104]
+                - generic [ref=e105]: Completed
+              - paragraph [ref=e106]: 2025年12月23日 - 2026年1月22日
+            - generic [ref=e107]:
+              - button "Export CSV" [ref=e108] [cursor=pointer]:
+                - img [ref=e109]
+                - text: Export CSV
+              - button "Re-run Simulation" [ref=e112] [cursor=pointer]:
+                - img [ref=e113]
+                - text: Re-run Simulation
+              - button "Delete Simulation" [ref=e116] [cursor=pointer]
+          - generic [ref=e117]:
+            - generic [ref=e118]:
+              - paragraph [ref=e120]: Net P&L
+              - generic [ref=e122]: +¥1,701
+            - generic [ref=e123]:
+              - paragraph [ref=e125]: Total Revenue
+              - generic [ref=e127]: +¥31,278
+            - generic [ref=e128]:
+              - paragraph [ref=e130]: Total Cost
+              - generic [ref=e132]: +¥29,577
+            - generic [ref=e133]:
+              - paragraph [ref=e135]: Total Cycles
+              - generic [ref=e137]: "45.0"
+            - generic [ref=e138]:
+              - paragraph [ref=e140]: Average Daily P&L
+              - generic [ref=e142]: +¥57
+          - generic [ref=e143]:
+            - generic [ref=e144]:
+              - heading "Battery Asset" [level=3] [ref=e146]
+              - generic [ref=e147]:
+                - generic [ref=e148]:
+                  - generic [ref=e149]: Name
+                  - generic [ref=e150]: FEATURE_129_VERIFIED_TEST_12345
+                - generic [ref=e151]:
+                  - generic [ref=e152]: Region
+                  - generic [ref=e153]: kyushu
+                - generic [ref=e154]:
+                  - generic [ref=e155]: Power Capacity
+                  - generic [ref=e156]: 10.00 MW
+                - generic [ref=e157]:
+                  - generic [ref=e158]: Energy Capacity
+                  - generic [ref=e159]: 40.00 MWh
+                - generic [ref=e160]:
+                  - generic [ref=e161]: Round Trip Efficiency
+                  - generic [ref=e162]: 85.0%
+            - generic [ref=e163]:
+              - heading "Trading Strategy" [level=3] [ref=e165]
+              - generic [ref=e166]:
+                - generic [ref=e167]:
+                  - generic [ref=e168]: Name
+                  - generic [ref=e169]: FEATURE_96_USER_A_STRATEGY
+                - generic [ref=e170]:
+                  - generic [ref=e171]: Type
+                  - generic [ref=e172]: simple arbitrage
+                - generic [ref=e173]: "Security test strategy for Feature #96 - User ownership validation"
+          - generic [ref=e174]:
+            - generic [ref=e175]:
+              - heading "P&L Over Time" [level=3] [ref=e176]
+              - paragraph [ref=e177]: Daily and cumulative P&L throughout the simulation period
+            - generic [ref=e180]:
+              - img [ref=e181]:
+                - generic [ref=e186]:
+                  - generic [ref=e188]: 12月24日
+                  - generic [ref=e190]: 12月26日
+                  - generic [ref=e192]: 12月28日
+                  - generic [ref=e194]: 12月30日
+                  - generic [ref=e196]: 1月1日
+                  - generic [ref=e198]: 1月3日
+                  - generic [ref=e200]: 1月5日
+                  - generic [ref=e202]: 1月7日
+                  - generic [ref=e204]: 1月9日
+                  - generic [ref=e206]: 1月11日
+                  - generic [ref=e208]: 1月13日
+                  - generic [ref=e210]: 1月15日
+                  - generic [ref=e212]: 1月17日
+                  - generic [ref=e214]: 1月19日
+                  - generic [ref=e216]: 1月22日
+                - generic [ref=e218]:
+                  - generic [ref=e220]: "-30"
+                  - generic [ref=e222]: "0"
+                  - generic [ref=e224]: "30"
+                  - generic [ref=e226]: "60"
+                  - generic [ref=e228]: "90"
+              - list [ref=e292]:
+                - listitem [ref=e293]:
+                  - img [ref=e294]
+                  - text: Daily P&L
+                - listitem [ref=e296]:
+                  - img [ref=e297]
+                  - text: Cumulative P&L
+          - generic [ref=e299]:
+            - generic [ref=e300]:
+              - heading "Daily Results Breakdown" [level=3] [ref=e301]
+              - paragraph [ref=e302]: Detailed performance metrics for each day in the simulation
+            - table [ref=e305]:
+              - rowgroup [ref=e306]:
+                - row "Date Charge Price Discharge Price Spread Cycles Revenue Cost Net P&L" [ref=e307]:
+                  - columnheader "Date" [ref=e308]
+                  - columnheader "Charge Price" [ref=e309]
+                  - columnheader "Discharge Price" [ref=e310]
+                  - columnheader "Spread" [ref=e311]
+                  - columnheader "Cycles" [ref=e312]
+                  - columnheader "Revenue" [ref=e313]
+                  - columnheader "Cost" [ref=e314]
+                  - columnheader "Net P&L" [ref=e315]
+              - rowgroup [ref=e316]:
+                - row "2025年12月24日 ¥18.28 ¥18.20 ¥18.03 1.50 +¥1,895 ¥0 -¥130" [ref=e317]:
+                  - cell "2025年12月24日" [ref=e318]
+                  - cell "¥18.28" [ref=e319]
+                  - cell "¥18.20" [ref=e320]
+                  - cell "¥18.03" [ref=e321]
+                  - cell "1.50" [ref=e322]
+                  - cell "+¥1,895" [ref=e323]
+                  - cell "¥0" [ref=e324]
+                  - cell "-¥130" [ref=e325]
+                - row "2025年12月25日 ¥18.54 ¥20.94 ¥26.59 1.50 +¥2,055 ¥0 -¥10" [ref=e326]:
+                  - cell "2025年12月25日" [ref=e327]
+                  - cell "¥18.54" [ref=e328]
+                  - cell "¥20.94" [ref=e329]
+                  - cell "¥26.59" [ref=e330]
+                  - cell "1.50" [ref=e331]
+                  - cell "+¥2,055" [ref=e332]
+                  - cell "¥0" [ref=e333]
+                  - cell "-¥10" [ref=e334]
+                - row "2025年12月26日 ¥15.67 ¥20.98 ¥33.19 1.50 +¥1,883 ¥0 +¥171" [ref=e335]:
+                  - cell "2025年12月26日" [ref=e336]
+                  - cell "¥15.67" [ref=e337]
+                  - cell "¥20.98" [ref=e338]
+                  - cell "¥33.19" [ref=e339]
+                  - cell "1.50" [ref=e340]
+                  - cell "+¥1,883" [ref=e341]
+                  - cell "¥0" [ref=e342]
+                  - cell "+¥171" [ref=e343]
+                - row "2025年12月27日 ¥18.89 ¥18.34 ¥32.02 1.50 +¥1,960 ¥0 -¥158" [ref=e344]:
+                  - cell "2025年12月27日" [ref=e345]
+                  - cell "¥18.89" [ref=e346]
+                  - cell "¥18.34" [ref=e347]
+                  - cell "¥32.02" [ref=e348]
+                  - cell "1.50" [ref=e349]
+                  - cell "+¥1,960" [ref=e350]
+                  - cell "¥0" [ref=e351]
+                  - cell "-¥158" [ref=e352]
+                - row "2025年12月28日 ¥18.07 ¥20.13 ¥24.72 1.50 +¥1,989 ¥0 -¥21" [ref=e353]:
+                  - cell "2025年12月28日" [ref=e354]
+                  - cell "¥18.07" [ref=e355]
+                  - cell "¥20.13" [ref=e356]
+                  - cell "¥24.72" [ref=e357]
+                  - cell "1.50" [ref=e358]
+                  - cell "+¥1,989" [ref=e359]
+                  - cell "¥0" [ref=e360]
+                  - cell "-¥21" [ref=e361]
+                - row "2025年12月29日 ¥16.81 ¥23.18 ¥29.93 1.50 +¥2,058 ¥0 +¥194" [ref=e362]:
+                  - cell "2025年12月29日" [ref=e363]
+                  - cell "¥16.81" [ref=e364]
+                  - cell "¥23.18" [ref=e365]
+                  - cell "¥29.93" [ref=e366]
+                  - cell "1.50" [ref=e367]
+                  - cell "+¥2,058" [ref=e368]
+                  - cell "¥0" [ref=e369]
+                  - cell "+¥194" [ref=e370]
+                - row "2025年12月30日 ¥18.19 ¥21.49 ¥31.89 1.50 +¥2,061 ¥0 +¥31" [ref=e371]:
+                  - cell "2025年12月30日" [ref=e372]
+                  - cell "¥18.19" [ref=e373]
+                  - cell "¥21.49" [ref=e374]
+                  - cell "¥31.89" [ref=e375]
+                  - cell "1.50" [ref=e376]
+                  - cell "+¥2,061" [ref=e377]
+                  - cell "¥0" [ref=e378]
+                  - cell "+¥31" [ref=e379]
+                - row "2025年12月31日 ¥13.47 ¥19.86 ¥34.90 1.50 +¥1,719 ¥0 +¥216" [ref=e380]:
+                  - cell "2025年12月31日" [ref=e381]
+                  - cell "¥13.47" [ref=e382]
+                  - cell "¥19.86" [ref=e383]
+                  - cell "¥34.90" [ref=e384]
+                  - cell "1.50" [ref=e385]
+                  - cell "+¥1,719" [ref=e386]
+                  - cell "¥0" [ref=e387]
+                  - cell "+¥216" [ref=e388]
+                - row "2026年1月1日 ¥16.53 ¥20.81 ¥21.65 1.50 +¥1,922 ¥0 +¥88" [ref=e389]:
+                  - cell "2026年1月1日" [ref=e390]
+                  - cell "¥16.53" [ref=e391]
+                  - cell "¥20.81" [ref=e392]
+                  - cell "¥21.65" [ref=e393]
+                  - cell "1.50" [ref=e394]
+                  - cell "+¥1,922" [ref=e395]
+                  - cell "¥0" [ref=e396]
+                  - cell "+¥88" [ref=e397]
+                - row "2026年1月2日 ¥17.50 ¥23.61 ¥27.81 1.50 +¥2,131 ¥0 +¥176" [ref=e398]:
+                  - cell "2026年1月2日" [ref=e399]
+                  - cell "¥17.50" [ref=e400]
+                  - cell "¥23.61" [ref=e401]
+                  - cell "¥27.81" [ref=e402]
+                  - cell "1.50" [ref=e403]
+                  - cell "+¥2,131" [ref=e404]
+                  - cell "¥0" [ref=e405]
+                  - cell "+¥176" [ref=e406]
+                - row "2026年1月3日 ¥17.95 ¥21.56 ¥28.04 1.50 +¥2,047 ¥0 +¥46" [ref=e407]:
+                  - cell "2026年1月3日" [ref=e408]
+                  - cell "¥17.95" [ref=e409]
+                  - cell "¥21.56" [ref=e410]
+                  - cell "¥28.04" [ref=e411]
+                  - cell "1.50" [ref=e412]
+                  - cell "+¥2,047" [ref=e413]
+                  - cell "¥0" [ref=e414]
+                  - cell "+¥46" [ref=e415]
+                - row "2026年1月4日 ¥19.66 ¥19.15 ¥19.06 1.50 +¥2,024 ¥0 -¥165" [ref=e416]:
+                  - cell "2026年1月4日" [ref=e417]
+                  - cell "¥19.66" [ref=e418]
+                  - cell "¥19.15" [ref=e419]
+                  - cell "¥19.06" [ref=e420]
+                  - cell "1.50" [ref=e421]
+                  - cell "+¥2,024" [ref=e422]
+                  - cell "¥0" [ref=e423]
+                  - cell "-¥165" [ref=e424]
+                - row "2026年1月5日 ¥18.47 ¥18.47 ¥17.61 1.50 +¥1,934 ¥0 -¥126" [ref=e425]:
+                  - cell "2026年1月5日" [ref=e426]
+                  - cell "¥18.47" [ref=e427]
+                  - cell "¥18.47" [ref=e428]
+                  - cell "¥17.61" [ref=e429]
+                  - cell "1.50" [ref=e430]
+                  - cell "+¥1,934" [ref=e431]
+                  - cell "¥0" [ref=e432]
+                  - cell "-¥126" [ref=e433]
+                - row "2026年1月6日 ¥17.10 ¥20.69 ¥18.63 1.50 +¥1,947 ¥0 +¥63" [ref=e434]:
+                  - cell "2026年1月6日" [ref=e435]
+                  - cell "¥17.10" [ref=e436]
+                  - cell "¥20.69" [ref=e437]
+                  - cell "¥18.63" [ref=e438]
+                  - cell "1.50" [ref=e439]
+                  - cell "+¥1,947" [ref=e440]
+                  - cell "¥0" [ref=e441]
+                  - cell "+¥63" [ref=e442]
+                - row "2026年1月7日 ¥18.38 ¥20.93 ¥30.64 1.50 +¥2,037 ¥0 -¥4" [ref=e443]:
+                  - cell "2026年1月7日" [ref=e444]
+                  - cell "¥18.38" [ref=e445]
+                  - cell "¥20.93" [ref=e446]
+                  - cell "¥30.64" [ref=e447]
+                  - cell "1.50" [ref=e448]
+                  - cell "+¥2,037" [ref=e449]
+                  - cell "¥0" [ref=e450]
+                  - cell "-¥4" [ref=e451]
+                - row "2026年1月8日 ¥19.86 ¥26.35 ¥34.07 1.50 +¥2,397 ¥0 +¥181" [ref=e452]:
+                  - cell "2026年1月8日" [ref=e453]
+                  - cell "¥19.86" [ref=e454]
+                  - cell "¥26.35" [ref=e455]
+                  - cell "¥34.07" [ref=e456]
+                  - cell "1.50" [ref=e457]
+                  - cell "+¥2,397" [ref=e458]
+                  - cell "¥0" [ref=e459]
+                  - cell "+¥181" [ref=e460]
+                - row "2026年1月9日 ¥18.69 ¥23.24 ¥21.98 1.50 +¥2,171 ¥0 +¥73" [ref=e461]:
+                  - cell "2026年1月9日" [ref=e462]
+                  - cell "¥18.69" [ref=e463]
+                  - cell "¥23.24" [ref=e464]
+                  - cell "¥21.98" [ref=e465]
+                  - cell "1.50" [ref=e466]
+                  - cell "+¥2,171" [ref=e467]
+                  - cell "¥0" [ref=e468]
+                  - cell "+¥73" [ref=e469]
+                - row "2026年1月10日 ¥15.97 ¥25.91 ¥31.01 1.50 +¥2,146 ¥0 +¥363" [ref=e470]:
+                  - cell "2026年1月10日" [ref=e471]
+                  - cell "¥15.97" [ref=e472]
+                  - cell "¥25.91" [ref=e473]
+                  - cell "¥31.01" [ref=e474]
+                  - cell "1.50" [ref=e475]
+                  - cell "+¥2,146" [ref=e476]
+                  - cell "¥0" [ref=e477]
+                  - cell "+¥363" [ref=e478]
+                - row "2026年1月11日 ¥15.19 ¥20.02 ¥21.89 1.50 +¥1,812 ¥0 +¥139" [ref=e479]:
+                  - cell "2026年1月11日" [ref=e480]
+                  - cell "¥15.19" [ref=e481]
+                  - cell "¥20.02" [ref=e482]
+                  - cell "¥21.89" [ref=e483]
+                  - cell "1.50" [ref=e484]
+                  - cell "+¥1,812" [ref=e485]
+                  - cell "¥0" [ref=e486]
+                  - cell "+¥139" [ref=e487]
+                - row "2026年1月12日 ¥16.46 ¥19.69 ¥19.40 1.50 +¥1,869 ¥0 +¥48" [ref=e488]:
+                  - cell "2026年1月12日" [ref=e489]
+                  - cell "¥16.46" [ref=e490]
+                  - cell "¥19.69" [ref=e491]
+                  - cell "¥19.40" [ref=e492]
+                  - cell "1.50" [ref=e493]
+                  - cell "+¥1,869" [ref=e494]
+                  - cell "¥0" [ref=e495]
+                  - cell "+¥48" [ref=e496]
+                - row "2026年1月13日 ¥20.58 ¥21.01 ¥25.99 1.50 +¥2,159 ¥0 -¥128" [ref=e497]:
+                  - cell "2026年1月13日" [ref=e498]
+                  - cell "¥20.58" [ref=e499]
+                  - cell "¥21.01" [ref=e500]
+                  - cell "¥25.99" [ref=e501]
+                  - cell "1.50" [ref=e502]
+                  - cell "+¥2,159" [ref=e503]
+                  - cell "¥0" [ref=e504]
+                  - cell "-¥128" [ref=e505]
+                - row "2026年1月14日 ¥15.89 ¥20.19 ¥20.29 1.50 +¥1,880 ¥0 +¥88" [ref=e506]:
+                  - cell "2026年1月14日" [ref=e507]
+                  - cell "¥15.89" [ref=e508]
+                  - cell "¥20.19" [ref=e509]
+                  - cell "¥20.29" [ref=e510]
+                  - cell "1.50" [ref=e511]
+                  - cell "+¥1,880" [ref=e512]
+                  - cell "¥0" [ref=e513]
+                  - cell "+¥88" [ref=e514]
+                - row "2026年1月15日 ¥20.02 ¥19.19 ¥20.64 1.50 +¥2,049 ¥0 -¥191" [ref=e515]:
+                  - cell "2026年1月15日" [ref=e516]
+                  - cell "¥20.02" [ref=e517]
+                  - cell "¥19.19" [ref=e518]
+                  - cell "¥20.64" [ref=e519]
+                  - cell "1.50" [ref=e520]
+                  - cell "+¥2,049" [ref=e521]
+                  - cell "¥0" [ref=e522]
+                  - cell "-¥191" [ref=e523]
+                - row "2026年1月16日 ¥16.75 ¥18.01 ¥15.44 1.50 +¥1,790 ¥0 -¥42" [ref=e524]:
+                  - cell "2026年1月16日" [ref=e525]
+                  - cell "¥16.75" [ref=e526]
+                  - cell "¥18.01" [ref=e527]
+                  - cell "¥15.44" [ref=e528]
+                  - cell "1.50" [ref=e529]
+                  - cell "+¥1,790" [ref=e530]
+                  - cell "¥0" [ref=e531]
+                  - cell "-¥42" [ref=e532]
+                - row "2026年1月17日 ¥15.20 ¥21.57 ¥27.27 1.50 +¥1,885 ¥0 +¥210" [ref=e533]:
+                  - cell "2026年1月17日" [ref=e534]
+                  - cell "¥15.20" [ref=e535]
+                  - cell "¥21.57" [ref=e536]
+                  - cell "¥27.27" [ref=e537]
+                  - cell "1.50" [ref=e538]
+                  - cell "+¥1,885" [ref=e539]
+                  - cell "¥0" [ref=e540]
+                  - cell "+¥210" [ref=e541]
+                - row "2026年1月18日 ¥19.30 ¥21.60 ¥17.24 1.50 +¥2,130 ¥0 -¥20" [ref=e542]:
+                  - cell "2026年1月18日" [ref=e543]
+                  - cell "¥19.30" [ref=e544]
+                  - cell "¥21.60" [ref=e545]
+                  - cell "¥17.24" [ref=e546]
+                  - cell "1.50" [ref=e547]
+                  - cell "+¥2,130" [ref=e548]
+                  - cell "¥0" [ref=e549]
+                  - cell "-¥20" [ref=e550]
+                - row "2026年1月19日 ¥17.84 ¥25.69 ¥37.16 1.50 +¥2,251 ¥0 +¥259" [ref=e551]:
+                  - cell "2026年1月19日" [ref=e552]
+                  - cell "¥17.84" [ref=e553]
+                  - cell "¥25.69" [ref=e554]
+                  - cell "¥37.16" [ref=e555]
+                  - cell "1.50" [ref=e556]
+                  - cell "+¥2,251" [ref=e557]
+                  - cell "¥0" [ref=e558]
+                  - cell "+¥259" [ref=e559]
+                - row "2026年1月20日 ¥15.29 ¥21.35 ¥34.46 1.50 +¥1,876 ¥0 +¥204" [ref=e560]:
+                  - cell "2026年1月20日" [ref=e561]
+                  - cell "¥15.29" [ref=e562]
+                  - cell "¥21.35" [ref=e563]
+                  - cell "¥34.46" [ref=e564]
+                  - cell "1.50" [ref=e565]
+                  - cell "+¥1,876" [ref=e566]
+                  - cell "¥0" [ref=e567]
+                  - cell "+¥204" [ref=e568]
+                - row "2026年1月21日 ¥20.74 ¥26.19 ¥24.97 1.50 +¥2,436 ¥0 +¥118" [ref=e569]:
+                  - cell "2026年1月21日" [ref=e570]
+                  - cell "¥20.74" [ref=e571]
+                  - cell "¥26.19" [ref=e572]
+                  - cell "¥24.97" [ref=e573]
+                  - cell "1.50" [ref=e574]
+                  - cell "+¥2,436" [ref=e575]
+                  - cell "¥0" [ref=e576]
+                  - cell "+¥118" [ref=e577]
+                - row "2026年1月22日 ¥20.76 ¥24.39 ¥39.63 1.50 +¥2,344 ¥0 +¥30" [ref=e578]:
+                  - cell "2026年1月22日" [ref=e579]
+                  - cell "¥20.76" [ref=e580]
+                  - cell "¥24.39" [ref=e581]
+                  - cell "¥39.63" [ref=e582]
+                  - cell "1.50" [ref=e583]
+                  - cell "+¥2,344" [ref=e584]
+                  - cell "¥0" [ref=e585]
+                  - cell "+¥30" [ref=e586]
+          - generic [ref=e587]:
+            - generic [ref=e589]:
+              - heading "Dispatch Schedule Visualization" [level=3] [ref=e590]
+              - paragraph [ref=e591]: Battery charging (blue) and discharging (green) schedule across 48 periods per day
+            - generic [ref=e592]:
+              - generic [ref=e594]:
+                - generic [ref=e595]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e596]
+                  - paragraph [ref=e597]: 2025年12月24日
+                - generic [ref=e598]:
+                  - generic [ref=e599]: Charge (11)
+                  - generic [ref=e601]: Discharge (12)
+                  - generic [ref=e603]: Idle (25)
+              - generic [ref=e606]:
+                - generic [ref=e607]:
+                  - generic [ref=e608]: 00:00
+                  - generic [ref=e609]: 06:00
+                  - generic [ref=e610]: 12:00
+                  - generic [ref=e611]: 18:00
+                  - generic [ref=e612]: 24:00
+                - generic [ref=e613]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e614] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e615] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e616] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e617] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e618] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e619] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e620] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Idle" [ref=e621] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e622] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e623] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e624] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e625] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e626] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e627] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e628] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e629] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e630] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e631] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e632] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e633] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e634] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e635] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e636] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e637] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e638] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e639] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e640] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e641] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e642] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e643] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e644] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e645] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e646] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e647] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e648] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e649] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e650] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e651] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e652] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e653] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e654] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e655] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e656] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e657] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e658] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e659] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e660] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e661] [cursor=pointer]'
+                - generic [ref=e662]:
+                  - generic [ref=e663]: Period 1
+                  - generic [ref=e664]: Period 24 (12:00)
+                  - generic [ref=e665]: Period 48
+                - generic [ref=e666]:
+                  - generic [ref=e667]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e668]: Each cell = 30 minutes
+            - generic [ref=e669]:
+              - generic [ref=e671]:
+                - generic [ref=e672]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e673]
+                  - paragraph [ref=e674]: 2025年12月25日
+                - generic [ref=e675]:
+                  - generic [ref=e676]: Charge (11)
+                  - generic [ref=e678]: Discharge (12)
+                  - generic [ref=e680]: Idle (25)
+              - generic [ref=e683]:
+                - generic [ref=e684]:
+                  - generic [ref=e685]: 00:00
+                  - generic [ref=e686]: 06:00
+                  - generic [ref=e687]: 12:00
+                  - generic [ref=e688]: 18:00
+                  - generic [ref=e689]: 24:00
+                - generic [ref=e690]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e691] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e692] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e693] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e694] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e695] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e696] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e697] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e698] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e699] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Idle" [ref=e700] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e701] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e702] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e703] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e704] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e705] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e706] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e707] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e708] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e709] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e710] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e711] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e712] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e713] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e714] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e715] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e716] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e717] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e718] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e719] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e720] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e721] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e722] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e723] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e724] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e725] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e726] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e727] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e728] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e729] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e730] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e731] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e732] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e733] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e734] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e735] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e736] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e737] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e738] [cursor=pointer]'
+                - generic [ref=e739]:
+                  - generic [ref=e740]: Period 1
+                  - generic [ref=e741]: Period 24 (12:00)
+                  - generic [ref=e742]: Period 48
+                - generic [ref=e743]:
+                  - generic [ref=e744]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e745]: Each cell = 30 minutes
+            - generic [ref=e746]:
+              - generic [ref=e748]:
+                - generic [ref=e749]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e750]
+                  - paragraph [ref=e751]: 2025年12月26日
+                - generic [ref=e752]:
+                  - generic [ref=e753]: Charge (11)
+                  - generic [ref=e755]: Discharge (12)
+                  - generic [ref=e757]: Idle (25)
+              - generic [ref=e760]:
+                - generic [ref=e761]:
+                  - generic [ref=e762]: 00:00
+                  - generic [ref=e763]: 06:00
+                  - generic [ref=e764]: 12:00
+                  - generic [ref=e765]: 18:00
+                  - generic [ref=e766]: 24:00
+                - generic [ref=e767]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e768] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e769] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e770] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e771] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e772] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e773] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e774] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e775] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e776] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e777] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e778] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Idle" [ref=e779] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e780] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e781] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e782] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e783] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e784] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e785] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e786] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e787] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e788] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e789] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e790] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e791] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e792] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e793] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e794] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e795] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e796] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e797] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e798] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e799] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e800] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e801] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e802] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e803] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e804] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e805] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e806] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e807] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e808] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e809] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e810] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e811] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e812] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e813] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e814] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e815] [cursor=pointer]'
+                - generic [ref=e816]:
+                  - generic [ref=e817]: Period 1
+                  - generic [ref=e818]: Period 24 (12:00)
+                  - generic [ref=e819]: Period 48
+                - generic [ref=e820]:
+                  - generic [ref=e821]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e822]: Each cell = 30 minutes
+            - generic [ref=e823]:
+              - generic [ref=e825]:
+                - generic [ref=e826]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e827]
+                  - paragraph [ref=e828]: 2025年12月27日
+                - generic [ref=e829]:
+                  - generic [ref=e830]: Charge (11)
+                  - generic [ref=e832]: Discharge (12)
+                  - generic [ref=e834]: Idle (25)
+              - generic [ref=e837]:
+                - generic [ref=e838]:
+                  - generic [ref=e839]: 00:00
+                  - generic [ref=e840]: 06:00
+                  - generic [ref=e841]: 12:00
+                  - generic [ref=e842]: 18:00
+                  - generic [ref=e843]: 24:00
+                - generic [ref=e844]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e845] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e846] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e847] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e848] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e849] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e850] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e851] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e852] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e853] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e854] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e855] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Idle" [ref=e856] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e857] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e858] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e859] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e860] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e861] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e862] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e863] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e864] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e865] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e866] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e867] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e868] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e869] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e870] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e871] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e872] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e873] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e874] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e875] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e876] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e877] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e878] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e879] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e880] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e881] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e882] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e883] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e884] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e885] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e886] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e887] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e888] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e889] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e890] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e891] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e892] [cursor=pointer]'
+                - generic [ref=e893]:
+                  - generic [ref=e894]: Period 1
+                  - generic [ref=e895]: Period 24 (12:00)
+                  - generic [ref=e896]: Period 48
+                - generic [ref=e897]:
+                  - generic [ref=e898]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e899]: Each cell = 30 minutes
+            - generic [ref=e900]:
+              - generic [ref=e902]:
+                - generic [ref=e903]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e904]
+                  - paragraph [ref=e905]: 2025年12月28日
+                - generic [ref=e906]:
+                  - generic [ref=e907]: Charge (11)
+                  - generic [ref=e909]: Discharge (12)
+                  - generic [ref=e911]: Idle (25)
+              - generic [ref=e914]:
+                - generic [ref=e915]:
+                  - generic [ref=e916]: 00:00
+                  - generic [ref=e917]: 06:00
+                  - generic [ref=e918]: 12:00
+                  - generic [ref=e919]: 18:00
+                  - generic [ref=e920]: 24:00
+                - generic [ref=e921]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e922] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e923] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e924] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e925] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e926] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e927] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e928] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e929] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e930] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e931] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e932] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Idle" [ref=e933] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e934] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e935] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e936] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e937] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e938] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e939] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e940] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e941] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e942] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e943] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e944] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e945] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e946] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e947] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e948] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e949] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e950] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e951] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e952] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e953] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e954] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e955] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e956] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e957] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e958] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e959] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e960] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e961] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e962] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e963] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e964] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e965] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e966] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e967] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e968] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e969] [cursor=pointer]'
+                - generic [ref=e970]:
+                  - generic [ref=e971]: Period 1
+                  - generic [ref=e972]: Period 24 (12:00)
+                  - generic [ref=e973]: Period 48
+                - generic [ref=e974]:
+                  - generic [ref=e975]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e976]: Each cell = 30 minutes
+            - generic [ref=e977]:
+              - generic [ref=e979]:
+                - generic [ref=e980]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e981]
+                  - paragraph [ref=e982]: 2025年12月29日
+                - generic [ref=e983]:
+                  - generic [ref=e984]: Charge (11)
+                  - generic [ref=e986]: Discharge (12)
+                  - generic [ref=e988]: Idle (25)
+              - generic [ref=e991]:
+                - generic [ref=e992]:
+                  - generic [ref=e993]: 00:00
+                  - generic [ref=e994]: 06:00
+                  - generic [ref=e995]: 12:00
+                  - generic [ref=e996]: 18:00
+                  - generic [ref=e997]: 24:00
+                - generic [ref=e998]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e999] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1000] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1001] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1002] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1003] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Idle" [ref=e1004] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1005] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1006] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1007] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1008] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1009] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1010] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1011] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1012] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1013] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1014] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1015] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1016] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1017] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1018] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1019] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1020] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1021] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1022] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1023] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1024] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1025] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1026] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1027] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1028] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1029] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1030] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1031] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1032] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1033] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1034] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1035] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1036] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1037] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1038] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1039] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1040] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1041] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1042] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1043] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1044] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1045] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1046] [cursor=pointer]'
+                - generic [ref=e1047]:
+                  - generic [ref=e1048]: Period 1
+                  - generic [ref=e1049]: Period 24 (12:00)
+                  - generic [ref=e1050]: Period 48
+                - generic [ref=e1051]:
+                  - generic [ref=e1052]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1053]: Each cell = 30 minutes
+            - generic [ref=e1054]:
+              - generic [ref=e1056]:
+                - generic [ref=e1057]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1058]
+                  - paragraph [ref=e1059]: 2025年12月30日
+                - generic [ref=e1060]:
+                  - generic [ref=e1061]: Charge (11)
+                  - generic [ref=e1063]: Discharge (12)
+                  - generic [ref=e1065]: Idle (25)
+              - generic [ref=e1068]:
+                - generic [ref=e1069]:
+                  - generic [ref=e1070]: 00:00
+                  - generic [ref=e1071]: 06:00
+                  - generic [ref=e1072]: 12:00
+                  - generic [ref=e1073]: 18:00
+                  - generic [ref=e1074]: 24:00
+                - generic [ref=e1075]:
+                  - 'gridcell "Period 1 from 00:00: Idle" [ref=e1076] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1077] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1078] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1079] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1080] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1081] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1082] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1083] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1084] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1085] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1086] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1087] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1088] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1089] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1090] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1091] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1092] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1093] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1094] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1095] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1096] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1097] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1098] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1099] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1100] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1101] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1102] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1103] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1104] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1105] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1106] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1107] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1108] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1109] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1110] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1111] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1112] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1113] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1114] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1115] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1116] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1117] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1118] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1119] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1120] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1121] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1122] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1123] [cursor=pointer]'
+                - generic [ref=e1124]:
+                  - generic [ref=e1125]: Period 1
+                  - generic [ref=e1126]: Period 24 (12:00)
+                  - generic [ref=e1127]: Period 48
+                - generic [ref=e1128]:
+                  - generic [ref=e1129]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1130]: Each cell = 30 minutes
+            - generic [ref=e1131]:
+              - generic [ref=e1133]:
+                - generic [ref=e1134]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1135]
+                  - paragraph [ref=e1136]: 2025年12月31日
+                - generic [ref=e1137]:
+                  - generic [ref=e1138]: Charge (11)
+                  - generic [ref=e1140]: Discharge (12)
+                  - generic [ref=e1142]: Idle (25)
+              - generic [ref=e1145]:
+                - generic [ref=e1146]:
+                  - generic [ref=e1147]: 00:00
+                  - generic [ref=e1148]: 06:00
+                  - generic [ref=e1149]: 12:00
+                  - generic [ref=e1150]: 18:00
+                  - generic [ref=e1151]: 24:00
+                - generic [ref=e1152]:
+                  - 'gridcell "Period 1 from 00:00: Idle" [ref=e1153] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1154] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1155] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1156] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1157] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1158] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1159] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1160] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1161] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1162] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1163] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1164] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1165] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1166] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1167] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1168] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1169] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1170] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1171] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1172] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1173] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1174] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1175] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1176] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1177] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1178] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1179] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1180] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1181] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1182] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1183] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1184] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1185] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1186] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1187] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1188] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1189] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1190] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1191] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1192] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1193] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1194] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1195] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1196] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1197] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1198] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1199] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1200] [cursor=pointer]'
+                - generic [ref=e1201]:
+                  - generic [ref=e1202]: Period 1
+                  - generic [ref=e1203]: Period 24 (12:00)
+                  - generic [ref=e1204]: Period 48
+                - generic [ref=e1205]:
+                  - generic [ref=e1206]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1207]: Each cell = 30 minutes
+            - generic [ref=e1208]:
+              - generic [ref=e1210]:
+                - generic [ref=e1211]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1212]
+                  - paragraph [ref=e1213]: 2026年1月1日
+                - generic [ref=e1214]:
+                  - generic [ref=e1215]: Charge (11)
+                  - generic [ref=e1217]: Discharge (12)
+                  - generic [ref=e1219]: Idle (25)
+              - generic [ref=e1222]:
+                - generic [ref=e1223]:
+                  - generic [ref=e1224]: 00:00
+                  - generic [ref=e1225]: 06:00
+                  - generic [ref=e1226]: 12:00
+                  - generic [ref=e1227]: 18:00
+                  - generic [ref=e1228]: 24:00
+                - generic [ref=e1229]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1230] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1231] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1232] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1233] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1234] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1235] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1236] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1237] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Idle" [ref=e1238] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1239] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1240] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1241] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1242] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1243] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1244] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1245] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1246] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1247] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1248] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1249] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1250] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1251] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1252] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1253] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1254] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1255] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1256] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1257] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1258] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1259] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1260] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1261] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1262] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1263] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1264] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1265] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1266] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1267] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1268] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1269] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1270] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1271] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1272] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1273] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1274] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1275] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1276] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1277] [cursor=pointer]'
+                - generic [ref=e1278]:
+                  - generic [ref=e1279]: Period 1
+                  - generic [ref=e1280]: Period 24 (12:00)
+                  - generic [ref=e1281]: Period 48
+                - generic [ref=e1282]:
+                  - generic [ref=e1283]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1284]: Each cell = 30 minutes
+            - generic [ref=e1285]:
+              - generic [ref=e1287]:
+                - generic [ref=e1288]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1289]
+                  - paragraph [ref=e1290]: 2026年1月2日
+                - generic [ref=e1291]:
+                  - generic [ref=e1292]: Charge (11)
+                  - generic [ref=e1294]: Discharge (12)
+                  - generic [ref=e1296]: Idle (25)
+              - generic [ref=e1299]:
+                - generic [ref=e1300]:
+                  - generic [ref=e1301]: 00:00
+                  - generic [ref=e1302]: 06:00
+                  - generic [ref=e1303]: 12:00
+                  - generic [ref=e1304]: 18:00
+                  - generic [ref=e1305]: 24:00
+                - generic [ref=e1306]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1307] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1308] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1309] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1310] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1311] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1312] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e1313] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1314] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1315] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1316] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1317] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1318] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1319] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1320] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1321] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1322] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1323] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1324] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1325] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1326] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1327] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1328] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1329] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1330] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1331] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1332] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1333] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1334] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1335] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1336] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1337] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1338] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1339] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1340] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1341] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1342] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1343] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1344] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1345] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1346] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1347] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1348] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1349] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1350] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1351] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1352] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1353] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1354] [cursor=pointer]'
+                - generic [ref=e1355]:
+                  - generic [ref=e1356]: Period 1
+                  - generic [ref=e1357]: Period 24 (12:00)
+                  - generic [ref=e1358]: Period 48
+                - generic [ref=e1359]:
+                  - generic [ref=e1360]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1361]: Each cell = 30 minutes
+            - generic [ref=e1362]:
+              - generic [ref=e1364]:
+                - generic [ref=e1365]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1366]
+                  - paragraph [ref=e1367]: 2026年1月3日
+                - generic [ref=e1368]:
+                  - generic [ref=e1369]: Charge (11)
+                  - generic [ref=e1371]: Discharge (12)
+                  - generic [ref=e1373]: Idle (25)
+              - generic [ref=e1376]:
+                - generic [ref=e1377]:
+                  - generic [ref=e1378]: 00:00
+                  - generic [ref=e1379]: 06:00
+                  - generic [ref=e1380]: 12:00
+                  - generic [ref=e1381]: 18:00
+                  - generic [ref=e1382]: 24:00
+                - generic [ref=e1383]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1384] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1385] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1386] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1387] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1388] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1389] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1390] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1391] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1392] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1393] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1394] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Idle" [ref=e1395] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1396] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1397] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1398] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1399] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1400] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1401] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1402] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1403] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1404] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1405] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1406] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1407] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1408] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1409] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1410] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1411] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1412] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1413] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1414] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1415] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1416] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1417] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1418] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1419] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1420] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1421] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1422] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1423] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1424] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1425] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1426] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1427] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1428] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1429] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1430] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1431] [cursor=pointer]'
+                - generic [ref=e1432]:
+                  - generic [ref=e1433]: Period 1
+                  - generic [ref=e1434]: Period 24 (12:00)
+                  - generic [ref=e1435]: Period 48
+                - generic [ref=e1436]:
+                  - generic [ref=e1437]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1438]: Each cell = 30 minutes
+            - generic [ref=e1439]:
+              - generic [ref=e1441]:
+                - generic [ref=e1442]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1443]
+                  - paragraph [ref=e1444]: 2026年1月4日
+                - generic [ref=e1445]:
+                  - generic [ref=e1446]: Charge (11)
+                  - generic [ref=e1448]: Discharge (12)
+                  - generic [ref=e1450]: Idle (25)
+              - generic [ref=e1453]:
+                - generic [ref=e1454]:
+                  - generic [ref=e1455]: 00:00
+                  - generic [ref=e1456]: 06:00
+                  - generic [ref=e1457]: 12:00
+                  - generic [ref=e1458]: 18:00
+                  - generic [ref=e1459]: 24:00
+                - generic [ref=e1460]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1461] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1462] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1463] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1464] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1465] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1466] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1467] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1468] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1469] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1470] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Idle" [ref=e1471] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1472] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1473] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1474] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1475] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1476] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1477] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1478] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1479] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1480] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1481] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1482] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1483] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1484] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1485] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1486] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1487] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1488] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1489] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1490] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1491] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1492] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1493] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1494] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1495] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1496] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1497] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1498] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1499] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1500] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1501] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1502] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1503] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1504] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1505] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1506] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1507] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1508] [cursor=pointer]'
+                - generic [ref=e1509]:
+                  - generic [ref=e1510]: Period 1
+                  - generic [ref=e1511]: Period 24 (12:00)
+                  - generic [ref=e1512]: Period 48
+                - generic [ref=e1513]:
+                  - generic [ref=e1514]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1515]: Each cell = 30 minutes
+            - generic [ref=e1516]:
+              - generic [ref=e1518]:
+                - generic [ref=e1519]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1520]
+                  - paragraph [ref=e1521]: 2026年1月5日
+                - generic [ref=e1522]:
+                  - generic [ref=e1523]: Charge (11)
+                  - generic [ref=e1525]: Discharge (12)
+                  - generic [ref=e1527]: Idle (25)
+              - generic [ref=e1530]:
+                - generic [ref=e1531]:
+                  - generic [ref=e1532]: 00:00
+                  - generic [ref=e1533]: 06:00
+                  - generic [ref=e1534]: 12:00
+                  - generic [ref=e1535]: 18:00
+                  - generic [ref=e1536]: 24:00
+                - generic [ref=e1537]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1538] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1539] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1540] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1541] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1542] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1543] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e1544] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1545] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1546] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1547] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1548] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1549] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1550] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1551] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1552] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1553] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1554] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1555] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1556] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1557] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1558] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1559] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1560] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1561] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1562] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1563] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1564] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1565] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1566] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1567] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1568] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1569] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1570] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1571] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1572] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1573] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1574] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1575] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1576] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1577] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1578] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1579] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1580] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1581] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1582] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1583] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1584] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1585] [cursor=pointer]'
+                - generic [ref=e1586]:
+                  - generic [ref=e1587]: Period 1
+                  - generic [ref=e1588]: Period 24 (12:00)
+                  - generic [ref=e1589]: Period 48
+                - generic [ref=e1590]:
+                  - generic [ref=e1591]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1592]: Each cell = 30 minutes
+            - generic [ref=e1593]:
+              - generic [ref=e1595]:
+                - generic [ref=e1596]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1597]
+                  - paragraph [ref=e1598]: 2026年1月6日
+                - generic [ref=e1599]:
+                  - generic [ref=e1600]: Charge (11)
+                  - generic [ref=e1602]: Discharge (12)
+                  - generic [ref=e1604]: Idle (25)
+              - generic [ref=e1607]:
+                - generic [ref=e1608]:
+                  - generic [ref=e1609]: 00:00
+                  - generic [ref=e1610]: 06:00
+                  - generic [ref=e1611]: 12:00
+                  - generic [ref=e1612]: 18:00
+                  - generic [ref=e1613]: 24:00
+                - generic [ref=e1614]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1615] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1616] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1617] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1618] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Idle" [ref=e1619] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1620] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1621] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1622] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1623] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1624] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1625] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1626] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1627] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1628] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1629] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1630] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1631] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1632] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1633] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1634] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1635] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1636] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1637] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1638] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1639] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1640] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1641] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1642] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1643] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1644] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1645] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1646] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1647] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1648] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1649] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1650] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1651] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1652] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1653] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1654] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1655] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1656] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1657] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1658] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1659] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1660] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1661] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1662] [cursor=pointer]'
+                - generic [ref=e1663]:
+                  - generic [ref=e1664]: Period 1
+                  - generic [ref=e1665]: Period 24 (12:00)
+                  - generic [ref=e1666]: Period 48
+                - generic [ref=e1667]:
+                  - generic [ref=e1668]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1669]: Each cell = 30 minutes
+            - generic [ref=e1670]:
+              - generic [ref=e1672]:
+                - generic [ref=e1673]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1674]
+                  - paragraph [ref=e1675]: 2026年1月7日
+                - generic [ref=e1676]:
+                  - generic [ref=e1677]: Charge (11)
+                  - generic [ref=e1679]: Discharge (12)
+                  - generic [ref=e1681]: Idle (25)
+              - generic [ref=e1684]:
+                - generic [ref=e1685]:
+                  - generic [ref=e1686]: 00:00
+                  - generic [ref=e1687]: 06:00
+                  - generic [ref=e1688]: 12:00
+                  - generic [ref=e1689]: 18:00
+                  - generic [ref=e1690]: 24:00
+                - generic [ref=e1691]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1692] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1693] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1694] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1695] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1696] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1697] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e1698] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1699] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1700] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1701] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1702] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1703] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1704] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1705] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1706] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1707] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1708] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1709] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1710] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1711] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1712] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1713] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1714] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1715] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1716] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1717] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1718] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1719] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1720] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1721] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1722] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1723] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1724] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1725] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1726] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1727] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1728] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1729] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1730] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1731] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1732] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1733] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1734] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1735] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1736] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1737] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1738] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1739] [cursor=pointer]'
+                - generic [ref=e1740]:
+                  - generic [ref=e1741]: Period 1
+                  - generic [ref=e1742]: Period 24 (12:00)
+                  - generic [ref=e1743]: Period 48
+                - generic [ref=e1744]:
+                  - generic [ref=e1745]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1746]: Each cell = 30 minutes
+            - generic [ref=e1747]:
+              - generic [ref=e1749]:
+                - generic [ref=e1750]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1751]
+                  - paragraph [ref=e1752]: 2026年1月8日
+                - generic [ref=e1753]:
+                  - generic [ref=e1754]: Charge (11)
+                  - generic [ref=e1756]: Discharge (12)
+                  - generic [ref=e1758]: Idle (25)
+              - generic [ref=e1761]:
+                - generic [ref=e1762]:
+                  - generic [ref=e1763]: 00:00
+                  - generic [ref=e1764]: 06:00
+                  - generic [ref=e1765]: 12:00
+                  - generic [ref=e1766]: 18:00
+                  - generic [ref=e1767]: 24:00
+                - generic [ref=e1768]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1769] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1770] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1771] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1772] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1773] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Idle" [ref=e1774] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1775] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1776] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1777] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1778] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1779] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1780] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1781] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1782] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1783] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1784] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1785] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1786] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1787] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1788] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1789] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1790] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1791] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1792] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1793] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1794] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1795] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1796] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1797] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1798] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1799] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1800] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1801] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1802] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1803] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1804] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1805] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1806] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1807] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1808] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1809] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1810] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1811] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1812] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1813] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1814] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1815] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1816] [cursor=pointer]'
+                - generic [ref=e1817]:
+                  - generic [ref=e1818]: Period 1
+                  - generic [ref=e1819]: Period 24 (12:00)
+                  - generic [ref=e1820]: Period 48
+                - generic [ref=e1821]:
+                  - generic [ref=e1822]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1823]: Each cell = 30 minutes
+            - generic [ref=e1824]:
+              - generic [ref=e1826]:
+                - generic [ref=e1827]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1828]
+                  - paragraph [ref=e1829]: 2026年1月9日
+                - generic [ref=e1830]:
+                  - generic [ref=e1831]: Charge (11)
+                  - generic [ref=e1833]: Discharge (12)
+                  - generic [ref=e1835]: Idle (25)
+              - generic [ref=e1838]:
+                - generic [ref=e1839]:
+                  - generic [ref=e1840]: 00:00
+                  - generic [ref=e1841]: 06:00
+                  - generic [ref=e1842]: 12:00
+                  - generic [ref=e1843]: 18:00
+                  - generic [ref=e1844]: 24:00
+                - generic [ref=e1845]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e1846] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1847] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1848] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1849] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1850] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1851] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1852] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Idle" [ref=e1853] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1854] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1855] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1856] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1857] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1858] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1859] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1860] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1861] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1862] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1863] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1864] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1865] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1866] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1867] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1868] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1869] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1870] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1871] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1872] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1873] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1874] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1875] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1876] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1877] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1878] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1879] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1880] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1881] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1882] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1883] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1884] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1885] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1886] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1887] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1888] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1889] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1890] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1891] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1892] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1893] [cursor=pointer]'
+                - generic [ref=e1894]:
+                  - generic [ref=e1895]: Period 1
+                  - generic [ref=e1896]: Period 24 (12:00)
+                  - generic [ref=e1897]: Period 48
+                - generic [ref=e1898]:
+                  - generic [ref=e1899]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1900]: Each cell = 30 minutes
+            - generic [ref=e1901]:
+              - generic [ref=e1903]:
+                - generic [ref=e1904]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1905]
+                  - paragraph [ref=e1906]: 2026年1月10日
+                - generic [ref=e1907]:
+                  - generic [ref=e1908]: Charge (11)
+                  - generic [ref=e1910]: Discharge (12)
+                  - generic [ref=e1912]: Idle (25)
+              - generic [ref=e1915]:
+                - generic [ref=e1916]:
+                  - generic [ref=e1917]: 00:00
+                  - generic [ref=e1918]: 06:00
+                  - generic [ref=e1919]: 12:00
+                  - generic [ref=e1920]: 18:00
+                  - generic [ref=e1921]: 24:00
+                - generic [ref=e1922]:
+                  - 'gridcell "Period 1 from 00:00: Idle" [ref=e1923] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e1924] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e1925] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e1926] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e1927] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e1928] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e1929] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e1930] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e1931] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e1932] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e1933] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e1934] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e1935] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e1936] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e1937] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e1938] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e1939] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e1940] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e1941] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e1942] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e1943] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e1944] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e1945] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e1946] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e1947] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e1948] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e1949] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e1950] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e1951] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e1952] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e1953] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e1954] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e1955] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e1956] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e1957] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e1958] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e1959] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e1960] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e1961] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e1962] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e1963] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e1964] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e1965] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e1966] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e1967] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e1968] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e1969] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e1970] [cursor=pointer]'
+                - generic [ref=e1971]:
+                  - generic [ref=e1972]: Period 1
+                  - generic [ref=e1973]: Period 24 (12:00)
+                  - generic [ref=e1974]: Period 48
+                - generic [ref=e1975]:
+                  - generic [ref=e1976]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e1977]: Each cell = 30 minutes
+            - generic [ref=e1978]:
+              - generic [ref=e1980]:
+                - generic [ref=e1981]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e1982]
+                  - paragraph [ref=e1983]: 2026年1月11日
+                - generic [ref=e1984]:
+                  - generic [ref=e1985]: Charge (11)
+                  - generic [ref=e1987]: Discharge (12)
+                  - generic [ref=e1989]: Idle (25)
+              - generic [ref=e1992]:
+                - generic [ref=e1993]:
+                  - generic [ref=e1994]: 00:00
+                  - generic [ref=e1995]: 06:00
+                  - generic [ref=e1996]: 12:00
+                  - generic [ref=e1997]: 18:00
+                  - generic [ref=e1998]: 24:00
+                - generic [ref=e1999]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2000] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2001] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2002] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2003] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2004] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2005] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2006] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2007] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2008] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2009] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Idle" [ref=e2010] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2011] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2012] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2013] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2014] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2015] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2016] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2017] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2018] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2019] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2020] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2021] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2022] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2023] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2024] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2025] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2026] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2027] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2028] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2029] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2030] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2031] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2032] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2033] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2034] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2035] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2036] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2037] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2038] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2039] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2040] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2041] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2042] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2043] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2044] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2045] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2046] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2047] [cursor=pointer]'
+                - generic [ref=e2048]:
+                  - generic [ref=e2049]: Period 1
+                  - generic [ref=e2050]: Period 24 (12:00)
+                  - generic [ref=e2051]: Period 48
+                - generic [ref=e2052]:
+                  - generic [ref=e2053]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2054]: Each cell = 30 minutes
+            - generic [ref=e2055]:
+              - generic [ref=e2057]:
+                - generic [ref=e2058]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2059]
+                  - paragraph [ref=e2060]: 2026年1月12日
+                - generic [ref=e2061]:
+                  - generic [ref=e2062]: Charge (11)
+                  - generic [ref=e2064]: Discharge (12)
+                  - generic [ref=e2066]: Idle (25)
+              - generic [ref=e2069]:
+                - generic [ref=e2070]:
+                  - generic [ref=e2071]: 00:00
+                  - generic [ref=e2072]: 06:00
+                  - generic [ref=e2073]: 12:00
+                  - generic [ref=e2074]: 18:00
+                  - generic [ref=e2075]: 24:00
+                - generic [ref=e2076]:
+                  - 'gridcell "Period 1 from 00:00: Idle" [ref=e2077] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2078] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2079] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2080] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2081] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2082] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2083] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2084] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2085] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2086] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2087] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2088] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2089] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2090] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2091] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2092] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2093] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2094] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2095] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2096] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2097] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2098] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2099] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2100] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2101] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2102] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2103] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2104] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2105] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2106] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2107] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2108] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2109] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2110] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2111] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2112] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2113] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2114] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2115] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2116] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2117] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2118] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2119] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2120] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2121] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2122] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2123] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2124] [cursor=pointer]'
+                - generic [ref=e2125]:
+                  - generic [ref=e2126]: Period 1
+                  - generic [ref=e2127]: Period 24 (12:00)
+                  - generic [ref=e2128]: Period 48
+                - generic [ref=e2129]:
+                  - generic [ref=e2130]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2131]: Each cell = 30 minutes
+            - generic [ref=e2132]:
+              - generic [ref=e2134]:
+                - generic [ref=e2135]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2136]
+                  - paragraph [ref=e2137]: 2026年1月13日
+                - generic [ref=e2138]:
+                  - generic [ref=e2139]: Charge (11)
+                  - generic [ref=e2141]: Discharge (12)
+                  - generic [ref=e2143]: Idle (25)
+              - generic [ref=e2146]:
+                - generic [ref=e2147]:
+                  - generic [ref=e2148]: 00:00
+                  - generic [ref=e2149]: 06:00
+                  - generic [ref=e2150]: 12:00
+                  - generic [ref=e2151]: 18:00
+                  - generic [ref=e2152]: 24:00
+                - generic [ref=e2153]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2154] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2155] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2156] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2157] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2158] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Idle" [ref=e2159] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2160] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2161] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2162] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2163] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2164] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2165] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2166] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2167] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2168] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2169] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2170] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2171] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2172] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2173] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2174] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2175] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2176] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2177] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2178] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2179] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2180] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2181] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2182] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2183] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2184] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2185] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2186] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2187] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2188] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2189] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2190] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2191] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2192] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2193] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2194] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2195] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2196] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2197] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2198] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2199] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2200] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2201] [cursor=pointer]'
+                - generic [ref=e2202]:
+                  - generic [ref=e2203]: Period 1
+                  - generic [ref=e2204]: Period 24 (12:00)
+                  - generic [ref=e2205]: Period 48
+                - generic [ref=e2206]:
+                  - generic [ref=e2207]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2208]: Each cell = 30 minutes
+            - generic [ref=e2209]:
+              - generic [ref=e2211]:
+                - generic [ref=e2212]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2213]
+                  - paragraph [ref=e2214]: 2026年1月14日
+                - generic [ref=e2215]:
+                  - generic [ref=e2216]: Charge (11)
+                  - generic [ref=e2218]: Discharge (12)
+                  - generic [ref=e2220]: Idle (25)
+              - generic [ref=e2223]:
+                - generic [ref=e2224]:
+                  - generic [ref=e2225]: 00:00
+                  - generic [ref=e2226]: 06:00
+                  - generic [ref=e2227]: 12:00
+                  - generic [ref=e2228]: 18:00
+                  - generic [ref=e2229]: 24:00
+                - generic [ref=e2230]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2231] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2232] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2233] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2234] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2235] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2236] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e2237] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2238] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2239] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2240] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2241] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2242] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2243] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2244] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2245] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2246] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2247] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2248] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2249] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2250] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2251] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2252] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2253] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2254] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2255] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2256] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2257] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2258] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2259] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2260] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2261] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2262] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2263] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2264] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2265] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2266] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2267] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2268] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2269] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2270] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2271] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2272] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2273] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2274] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2275] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2276] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2277] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2278] [cursor=pointer]'
+                - generic [ref=e2279]:
+                  - generic [ref=e2280]: Period 1
+                  - generic [ref=e2281]: Period 24 (12:00)
+                  - generic [ref=e2282]: Period 48
+                - generic [ref=e2283]:
+                  - generic [ref=e2284]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2285]: Each cell = 30 minutes
+            - generic [ref=e2286]:
+              - generic [ref=e2288]:
+                - generic [ref=e2289]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2290]
+                  - paragraph [ref=e2291]: 2026年1月15日
+                - generic [ref=e2292]:
+                  - generic [ref=e2293]: Charge (11)
+                  - generic [ref=e2295]: Discharge (12)
+                  - generic [ref=e2297]: Idle (25)
+              - generic [ref=e2300]:
+                - generic [ref=e2301]:
+                  - generic [ref=e2302]: 00:00
+                  - generic [ref=e2303]: 06:00
+                  - generic [ref=e2304]: 12:00
+                  - generic [ref=e2305]: 18:00
+                  - generic [ref=e2306]: 24:00
+                - generic [ref=e2307]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2308] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2309] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2310] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2311] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2312] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2313] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e2314] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2315] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2316] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2317] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2318] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2319] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2320] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2321] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2322] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2323] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2324] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2325] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2326] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2327] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2328] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2329] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2330] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2331] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2332] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2333] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2334] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2335] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2336] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2337] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2338] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2339] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2340] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2341] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2342] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2343] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2344] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2345] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2346] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2347] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2348] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2349] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2350] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2351] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2352] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2353] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2354] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2355] [cursor=pointer]'
+                - generic [ref=e2356]:
+                  - generic [ref=e2357]: Period 1
+                  - generic [ref=e2358]: Period 24 (12:00)
+                  - generic [ref=e2359]: Period 48
+                - generic [ref=e2360]:
+                  - generic [ref=e2361]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2362]: Each cell = 30 minutes
+            - generic [ref=e2363]:
+              - generic [ref=e2365]:
+                - generic [ref=e2366]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2367]
+                  - paragraph [ref=e2368]: 2026年1月16日
+                - generic [ref=e2369]:
+                  - generic [ref=e2370]: Charge (11)
+                  - generic [ref=e2372]: Discharge (12)
+                  - generic [ref=e2374]: Idle (25)
+              - generic [ref=e2377]:
+                - generic [ref=e2378]:
+                  - generic [ref=e2379]: 00:00
+                  - generic [ref=e2380]: 06:00
+                  - generic [ref=e2381]: 12:00
+                  - generic [ref=e2382]: 18:00
+                  - generic [ref=e2383]: 24:00
+                - generic [ref=e2384]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2385] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2386] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2387] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2388] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Idle" [ref=e2389] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2390] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2391] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2392] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2393] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2394] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2395] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2396] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2397] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2398] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2399] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2400] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2401] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2402] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2403] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2404] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2405] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2406] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2407] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2408] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2409] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2410] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2411] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2412] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2413] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2414] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2415] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2416] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2417] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2418] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2419] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2420] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2421] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2422] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2423] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2424] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2425] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2426] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2427] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2428] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2429] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2430] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2431] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2432] [cursor=pointer]'
+                - generic [ref=e2433]:
+                  - generic [ref=e2434]: Period 1
+                  - generic [ref=e2435]: Period 24 (12:00)
+                  - generic [ref=e2436]: Period 48
+                - generic [ref=e2437]:
+                  - generic [ref=e2438]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2439]: Each cell = 30 minutes
+            - generic [ref=e2440]:
+              - generic [ref=e2442]:
+                - generic [ref=e2443]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2444]
+                  - paragraph [ref=e2445]: 2026年1月17日
+                - generic [ref=e2446]:
+                  - generic [ref=e2447]: Charge (11)
+                  - generic [ref=e2449]: Discharge (12)
+                  - generic [ref=e2451]: Idle (25)
+              - generic [ref=e2454]:
+                - generic [ref=e2455]:
+                  - generic [ref=e2456]: 00:00
+                  - generic [ref=e2457]: 06:00
+                  - generic [ref=e2458]: 12:00
+                  - generic [ref=e2459]: 18:00
+                  - generic [ref=e2460]: 24:00
+                - generic [ref=e2461]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2462] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2463] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2464] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2465] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2466] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2467] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Idle" [ref=e2468] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2469] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2470] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2471] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2472] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2473] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2474] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2475] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2476] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2477] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2478] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2479] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2480] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2481] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2482] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2483] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2484] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2485] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2486] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2487] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2488] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2489] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2490] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2491] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2492] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2493] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2494] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2495] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2496] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2497] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2498] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2499] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2500] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2501] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2502] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2503] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2504] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2505] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2506] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2507] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2508] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2509] [cursor=pointer]'
+                - generic [ref=e2510]:
+                  - generic [ref=e2511]: Period 1
+                  - generic [ref=e2512]: Period 24 (12:00)
+                  - generic [ref=e2513]: Period 48
+                - generic [ref=e2514]:
+                  - generic [ref=e2515]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2516]: Each cell = 30 minutes
+            - generic [ref=e2517]:
+              - generic [ref=e2519]:
+                - generic [ref=e2520]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2521]
+                  - paragraph [ref=e2522]: 2026年1月18日
+                - generic [ref=e2523]:
+                  - generic [ref=e2524]: Charge (11)
+                  - generic [ref=e2526]: Discharge (12)
+                  - generic [ref=e2528]: Idle (25)
+              - generic [ref=e2531]:
+                - generic [ref=e2532]:
+                  - generic [ref=e2533]: 00:00
+                  - generic [ref=e2534]: 06:00
+                  - generic [ref=e2535]: 12:00
+                  - generic [ref=e2536]: 18:00
+                  - generic [ref=e2537]: 24:00
+                - generic [ref=e2538]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2539] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2540] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2541] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2542] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Idle" [ref=e2543] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2544] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2545] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2546] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2547] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2548] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2549] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2550] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2551] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2552] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2553] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2554] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2555] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2556] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2557] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2558] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2559] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2560] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2561] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2562] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2563] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2564] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2565] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2566] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2567] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2568] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2569] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2570] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2571] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2572] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2573] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2574] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2575] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2576] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2577] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2578] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2579] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2580] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2581] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2582] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2583] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2584] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2585] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2586] [cursor=pointer]'
+                - generic [ref=e2587]:
+                  - generic [ref=e2588]: Period 1
+                  - generic [ref=e2589]: Period 24 (12:00)
+                  - generic [ref=e2590]: Period 48
+                - generic [ref=e2591]:
+                  - generic [ref=e2592]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2593]: Each cell = 30 minutes
+            - generic [ref=e2594]:
+              - generic [ref=e2596]:
+                - generic [ref=e2597]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2598]
+                  - paragraph [ref=e2599]: 2026年1月19日
+                - generic [ref=e2600]:
+                  - generic [ref=e2601]: Charge (11)
+                  - generic [ref=e2603]: Discharge (12)
+                  - generic [ref=e2605]: Idle (25)
+              - generic [ref=e2608]:
+                - generic [ref=e2609]:
+                  - generic [ref=e2610]: 00:00
+                  - generic [ref=e2611]: 06:00
+                  - generic [ref=e2612]: 12:00
+                  - generic [ref=e2613]: 18:00
+                  - generic [ref=e2614]: 24:00
+                - generic [ref=e2615]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2616] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2617] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2618] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2619] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2620] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2621] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2622] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2623] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Idle" [ref=e2624] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2625] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2626] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2627] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2628] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2629] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2630] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2631] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2632] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2633] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2634] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2635] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2636] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2637] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2638] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2639] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2640] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2641] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2642] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2643] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2644] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2645] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2646] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2647] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2648] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2649] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2650] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2651] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2652] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2653] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2654] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2655] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2656] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2657] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2658] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2659] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2660] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2661] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2662] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2663] [cursor=pointer]'
+                - generic [ref=e2664]:
+                  - generic [ref=e2665]: Period 1
+                  - generic [ref=e2666]: Period 24 (12:00)
+                  - generic [ref=e2667]: Period 48
+                - generic [ref=e2668]:
+                  - generic [ref=e2669]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2670]: Each cell = 30 minutes
+            - generic [ref=e2671]:
+              - generic [ref=e2673]:
+                - generic [ref=e2674]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2675]
+                  - paragraph [ref=e2676]: 2026年1月20日
+                - generic [ref=e2677]:
+                  - generic [ref=e2678]: Charge (11)
+                  - generic [ref=e2680]: Discharge (12)
+                  - generic [ref=e2682]: Idle (25)
+              - generic [ref=e2685]:
+                - generic [ref=e2686]:
+                  - generic [ref=e2687]: 00:00
+                  - generic [ref=e2688]: 06:00
+                  - generic [ref=e2689]: 12:00
+                  - generic [ref=e2690]: 18:00
+                  - generic [ref=e2691]: 24:00
+                - generic [ref=e2692]:
+                  - 'gridcell "Period 1 from 00:00: Idle" [ref=e2693] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2694] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2695] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2696] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2697] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2698] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2699] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2700] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2701] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2702] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2703] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2704] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2705] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2706] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2707] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2708] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2709] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2710] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2711] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2712] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2713] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2714] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2715] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2716] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2717] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2718] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2719] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2720] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2721] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2722] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2723] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2724] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2725] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2726] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2727] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2728] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2729] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2730] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2731] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2732] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2733] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2734] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2735] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2736] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2737] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2738] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2739] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2740] [cursor=pointer]'
+                - generic [ref=e2741]:
+                  - generic [ref=e2742]: Period 1
+                  - generic [ref=e2743]: Period 24 (12:00)
+                  - generic [ref=e2744]: Period 48
+                - generic [ref=e2745]:
+                  - generic [ref=e2746]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2747]: Each cell = 30 minutes
+            - generic [ref=e2748]:
+              - generic [ref=e2750]:
+                - generic [ref=e2751]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2752]
+                  - paragraph [ref=e2753]: 2026年1月21日
+                - generic [ref=e2754]:
+                  - generic [ref=e2755]: Charge (11)
+                  - generic [ref=e2757]: Discharge (12)
+                  - generic [ref=e2759]: Idle (25)
+              - generic [ref=e2762]:
+                - generic [ref=e2763]:
+                  - generic [ref=e2764]: 00:00
+                  - generic [ref=e2765]: 06:00
+                  - generic [ref=e2766]: 12:00
+                  - generic [ref=e2767]: 18:00
+                  - generic [ref=e2768]: 24:00
+                - generic [ref=e2769]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2770] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Charging" [ref=e2771] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2772] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Idle" [ref=e2773] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2774] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2775] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2776] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2777] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2778] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2779] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2780] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2781] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2782] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2783] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2784] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2785] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2786] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2787] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2788] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2789] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2790] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2791] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2792] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2793] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2794] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2795] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2796] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2797] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2798] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2799] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2800] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2801] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2802] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2803] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2804] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2805] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2806] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2807] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2808] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2809] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2810] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2811] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2812] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2813] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2814] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2815] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2816] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2817] [cursor=pointer]'
+                - generic [ref=e2818]:
+                  - generic [ref=e2819]: Period 1
+                  - generic [ref=e2820]: Period 24 (12:00)
+                  - generic [ref=e2821]: Period 48
+                - generic [ref=e2822]:
+                  - generic [ref=e2823]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2824]: Each cell = 30 minutes
+            - generic [ref=e2825]:
+              - generic [ref=e2827]:
+                - generic [ref=e2828]:
+                  - heading "Dispatch Schedule" [level=3] [ref=e2829]
+                  - paragraph [ref=e2830]: 2026年1月22日
+                - generic [ref=e2831]:
+                  - generic [ref=e2832]: Charge (11)
+                  - generic [ref=e2834]: Discharge (12)
+                  - generic [ref=e2836]: Idle (25)
+              - generic [ref=e2839]:
+                - generic [ref=e2840]:
+                  - generic [ref=e2841]: 00:00
+                  - generic [ref=e2842]: 06:00
+                  - generic [ref=e2843]: 12:00
+                  - generic [ref=e2844]: 18:00
+                  - generic [ref=e2845]: 24:00
+                - generic [ref=e2846]:
+                  - 'gridcell "Period 1 from 00:00: Charging" [ref=e2847] [cursor=pointer]'
+                  - 'gridcell "Period 2 from 00:30: Idle" [ref=e2848] [cursor=pointer]'
+                  - 'gridcell "Period 3 from 01:00: Charging" [ref=e2849] [cursor=pointer]'
+                  - 'gridcell "Period 4 from 01:30: Charging" [ref=e2850] [cursor=pointer]'
+                  - 'gridcell "Period 5 from 02:00: Charging" [ref=e2851] [cursor=pointer]'
+                  - 'gridcell "Period 6 from 02:30: Charging" [ref=e2852] [cursor=pointer]'
+                  - 'gridcell "Period 7 from 03:00: Charging" [ref=e2853] [cursor=pointer]'
+                  - 'gridcell "Period 8 from 03:30: Charging" [ref=e2854] [cursor=pointer]'
+                  - 'gridcell "Period 9 from 04:00: Charging" [ref=e2855] [cursor=pointer]'
+                  - 'gridcell "Period 10 from 04:30: Charging" [ref=e2856] [cursor=pointer]'
+                  - 'gridcell "Period 11 from 05:00: Charging" [ref=e2857] [cursor=pointer]'
+                  - 'gridcell "Period 12 from 05:30: Charging" [ref=e2858] [cursor=pointer]'
+                  - 'gridcell "Period 13 from 06:00: Idle" [ref=e2859] [cursor=pointer]'
+                  - 'gridcell "Period 14 from 06:30: Idle" [ref=e2860] [cursor=pointer]'
+                  - 'gridcell "Period 15 from 07:00: Idle" [ref=e2861] [cursor=pointer]'
+                  - 'gridcell "Period 16 from 07:30: Idle" [ref=e2862] [cursor=pointer]'
+                  - 'gridcell "Period 17 from 08:00: Idle" [ref=e2863] [cursor=pointer]'
+                  - 'gridcell "Period 18 from 08:30: Idle" [ref=e2864] [cursor=pointer]'
+                  - 'gridcell "Period 19 from 09:00: Idle" [ref=e2865] [cursor=pointer]'
+                  - 'gridcell "Period 20 from 09:30: Idle" [ref=e2866] [cursor=pointer]'
+                  - 'gridcell "Period 21 from 10:00: Idle" [ref=e2867] [cursor=pointer]'
+                  - 'gridcell "Period 22 from 10:30: Idle" [ref=e2868] [cursor=pointer]'
+                  - 'gridcell "Period 23 from 11:00: Idle" [ref=e2869] [cursor=pointer]'
+                  - 'gridcell "Period 24 from 11:30: Idle" [ref=e2870] [cursor=pointer]'
+                  - 'gridcell "Period 25 from 12:00: Discharging" [ref=e2871] [cursor=pointer]'
+                  - 'gridcell "Period 26 from 12:30: Discharging" [ref=e2872] [cursor=pointer]'
+                  - 'gridcell "Period 27 from 13:00: Discharging" [ref=e2873] [cursor=pointer]'
+                  - 'gridcell "Period 28 from 13:30: Discharging" [ref=e2874] [cursor=pointer]'
+                  - 'gridcell "Period 29 from 14:00: Discharging" [ref=e2875] [cursor=pointer]'
+                  - 'gridcell "Period 30 from 14:30: Discharging" [ref=e2876] [cursor=pointer]'
+                  - 'gridcell "Period 31 from 15:00: Discharging" [ref=e2877] [cursor=pointer]'
+                  - 'gridcell "Period 32 from 15:30: Discharging" [ref=e2878] [cursor=pointer]'
+                  - 'gridcell "Period 33 from 16:00: Discharging" [ref=e2879] [cursor=pointer]'
+                  - 'gridcell "Period 34 from 16:30: Discharging" [ref=e2880] [cursor=pointer]'
+                  - 'gridcell "Period 35 from 17:00: Discharging" [ref=e2881] [cursor=pointer]'
+                  - 'gridcell "Period 36 from 17:30: Discharging" [ref=e2882] [cursor=pointer]'
+                  - 'gridcell "Period 37 from 18:00: Idle" [ref=e2883] [cursor=pointer]'
+                  - 'gridcell "Period 38 from 18:30: Idle" [ref=e2884] [cursor=pointer]'
+                  - 'gridcell "Period 39 from 19:00: Idle" [ref=e2885] [cursor=pointer]'
+                  - 'gridcell "Period 40 from 19:30: Idle" [ref=e2886] [cursor=pointer]'
+                  - 'gridcell "Period 41 from 20:00: Idle" [ref=e2887] [cursor=pointer]'
+                  - 'gridcell "Period 42 from 20:30: Idle" [ref=e2888] [cursor=pointer]'
+                  - 'gridcell "Period 43 from 21:00: Idle" [ref=e2889] [cursor=pointer]'
+                  - 'gridcell "Period 44 from 21:30: Idle" [ref=e2890] [cursor=pointer]'
+                  - 'gridcell "Period 45 from 22:00: Idle" [ref=e2891] [cursor=pointer]'
+                  - 'gridcell "Period 46 from 22:30: Idle" [ref=e2892] [cursor=pointer]'
+                  - 'gridcell "Period 47 from 23:00: Idle" [ref=e2893] [cursor=pointer]'
+                  - 'gridcell "Period 48 from 23:30: Idle" [ref=e2894] [cursor=pointer]'
+                - generic [ref=e2895]:
+                  - generic [ref=e2896]: Period 1
+                  - generic [ref=e2897]: Period 24 (12:00)
+                  - generic [ref=e2898]: Period 48
+                - generic [ref=e2899]:
+                  - generic [ref=e2900]: "Total: 48 periods (24 hours)"
+                  - generic [ref=e2901]: Each cell = 30 minutes
+    - region "Notifications (F8)":
+      - list
+  - region "Notifications (F8)":
+    - list
+  - status [ref=e2902]:
+    - generic [ref=e2903]:
+      - img [ref=e2905]
+      - generic [ref=e2907]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e2908] [cursor=pointer]:
+          - img [ref=e2909]
+  - alert [ref=e97]
+  - generic [ref=e2912]: "-30"
+```

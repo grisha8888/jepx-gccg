@@ -109,18 +109,11 @@ export default function ImportPage() {
       const formData = new FormData();
       formData.append('file', selectedFile);
 
-      // Check if we're in dev mode
-      const urlParams = new URLSearchParams(window.location.search);
-      const isDevMode = urlParams.get('dev') === 'true';
-
-      const headers: HeadersInit = {};
-      if (isDevMode) {
-        headers['x-dev-mode'] = 'true';
-      }
-
       const response = await fetch(currentConfig.endpoint, {
         method: 'POST',
-        headers,
+        // Note: We cannot set custom headers when using FormData
+        // The browser needs to set Content-Type: multipart/form-data automatically
+        // Dev mode is detected server-side via the referer header
         body: formData,
       });
 

@@ -4974,3 +4974,88 @@ Feature #20 was already fully implemented in the codebase. Verified the region s
 [Implementation] Session complete - Feature #20 verified and marked as passing
 -------------------------------------------------------
 [Testing] 2026-01-22 11:34 - Feature #34 verification complete - STILL PASSING ✅
+
+## Session - 2026-01-22 11:30 (Feature #83 - Single Feature Agent)
+
+### Feature #83: Default EPCO region setting - PASSED ✅
+
+#### Summary
+Implemented a user settings persistence system that allows users to set their default EPCO region in the settings page. This default is then used as the initial selection in the dashboard and prices page.
+
+#### Implementation Details
+
+**Created Files:**
+- `lib/user-settings.ts` - localStorage persistence utilities
+  - getDefaultRegion() - reads from localStorage with validation
+  - setDefaultRegion() - saves to localStorage
+  - getDefaultDateRange() - for future use (date range defaults)
+  - setDefaultDateRange() - for future use
+  - Proper error handling for localStorage operations
+  - Server-side rendering safe (checks for window)
+
+**Modified Files:**
+- `app/dashboard/settings/page.tsx`
+  - Loads saved settings from localStorage on mount
+  - Handles region changes with toast notifications
+  - Uses isMounted state to avoid hydration issues
+- `app/dashboard/page.tsx`
+  - Loads default region from localStorage
+  - Passes it to KpiStats component as initialRegion
+- `app/dashboard/prices/page.tsx`
+  - Loads default region from localStorage on mount
+  - Uses it as initial value for selectedRegion state
+
+#### Testing Results
+
+All tests passed:
+✅ Settings page displays "Default EPCO Region" dropdown
+✅ Can change default region (Kyushu → Tokyo tested)
+✅ Toast notification appears: "Default region updated - Default region set to [region]"
+✅ Setting persists to localStorage
+✅ After page refresh, saved region still shows in settings
+✅ Dashboard loads with saved default region in Market Overview selector
+✅ Prices page loads with saved default region pre-selected
+✅ Can change back (Tokyo → Kyushu tested)
+✅ No console errors during operations
+
+#### Screenshots
+- feature-83-settings-kyushu.png - Settings page showing Kyushu as default
+
+#### Status
+- Feature #83: PASSED ✅
+- Commit: bf50028
+- Current project status: 59/135 features passing (43.7%)
+
+[Testing] 2026-01-22 11:36 - Feature #77 verification
+
+### Regression Test: Feature #77 - CSV import for demand data
+
+#### Issue Found and Fixed
+The application had a regression caused by missing 'sonner' package dependency.
+This caused JavaScript syntax errors and prevented pages from loading.
+
+#### Fix Applied
+Installed missing dependency: pnpm install sonner
+
+#### Feature Verification Steps
+1. ✅ Created test demand CSV file with 3 records
+2. ✅ Tested POST /api/import/demand with dev-mode bypass
+3. ✅ Verified API response: success=true, 3 records inserted
+4. ✅ Confirmed data in database via GET /api/demand endpoint
+
+#### Test Results
+- API Import: PASSED ✓
+  * 3 records processed
+  * 3 records inserted  
+  * 0 parse errors
+  * 0 skipped (no duplicates)
+
+- Data Verification: PASSED ✓
+  * Kyushu demand data accessible via API
+  * Peak: 8900 MW, Min: 7800 MW, Avg: 8300 MW
+  * Hourly profile correctly calculated
+
+#### Status
+- Feature #77: STILL PASSING ✅ (after fixing sonner dependency)
+- No code changes required - only missing dependency installed
+

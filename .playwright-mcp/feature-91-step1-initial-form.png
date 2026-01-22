@@ -1,0 +1,142 @@
+### Page state
+- Page URL: http://localhost:3000/dashboard/assets/new?dev=true
+- Page Title: JEPX Shadow Trading
+- Page Snapshot:
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - link "JEPX Trading" [ref=e6] [cursor=pointer]:
+        - /url: /dashboard?dev=true
+        - img [ref=e8]
+        - generic [ref=e10]: JEPX Trading
+      - navigation [ref=e11]:
+        - list [ref=e12]:
+          - listitem [ref=e13]:
+            - link "Dashboard" [ref=e14] [cursor=pointer]:
+              - /url: /dashboard?dev=true
+              - img [ref=e16]
+              - generic [ref=e21]: Dashboard
+          - listitem [ref=e22]:
+            - generic [ref=e23]:
+              - button "Market Data" [ref=e24] [cursor=pointer]:
+                - img [ref=e26]
+                - generic [ref=e29]: Market Data
+                - img [ref=e30]
+              - list [ref=e32]:
+                - listitem [ref=e33]:
+                  - link "Prices" [ref=e34] [cursor=pointer]:
+                    - /url: /dashboard/prices?dev=true
+                    - text: Prices
+                - listitem [ref=e36]:
+                  - link "Demand" [ref=e37] [cursor=pointer]:
+                    - /url: /dashboard/demand?dev=true
+                    - text: Demand
+                - listitem [ref=e39]:
+                  - link "Weather" [ref=e40] [cursor=pointer]:
+                    - /url: /dashboard/weather?dev=true
+                    - text: Weather
+          - listitem [ref=e42]:
+            - link "Assets" [ref=e43] [cursor=pointer]:
+              - /url: /dashboard/assets?dev=true
+              - img [ref=e45]
+              - generic [ref=e48]: Assets
+          - listitem [ref=e49]:
+            - link "Strategies" [ref=e50] [cursor=pointer]:
+              - /url: /dashboard/strategies?dev=true
+              - img [ref=e52]
+              - generic [ref=e59]: Strategies
+          - listitem [ref=e60]:
+            - link "Simulations" [ref=e61] [cursor=pointer]:
+              - /url: /dashboard/simulations?dev=true
+              - img [ref=e63]
+              - generic [ref=e65]: Simulations
+          - listitem [ref=e66]:
+            - link "Settings" [ref=e67] [cursor=pointer]:
+              - /url: /dashboard/settings?dev=true
+              - img [ref=e69]
+              - generic [ref=e72]: Settings
+      - button "Collapse" [ref=e74] [cursor=pointer]:
+        - img [ref=e75]
+        - generic [ref=e77]: Collapse
+    - generic [ref=e78]:
+      - banner [ref=e79]:
+        - heading "Dashboard" [level=2] [ref=e81]
+        - generic [ref=e82]:
+          - generic [ref=e83]: "Region: kyushu"
+          - generic [ref=e84]:
+            - generic [ref=e86]: DU
+            - generic [ref=e87]:
+              - generic [ref=e88]: Dev User
+              - generic [ref=e89]: dev@example.com
+          - button "Logout" [ref=e90] [cursor=pointer]:
+            - img [ref=e91]
+            - text: Logout
+      - main [ref=e94]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - button [ref=e97] [cursor=pointer]:
+              - img [ref=e98]
+            - generic [ref=e100]:
+              - heading "Create New Asset" [level=1] [ref=e101]
+              - paragraph [ref=e102]: Configure a new battery energy storage system
+          - generic [ref=e104]:
+            - generic [ref=e105]:
+              - heading "Asset Configuration" [level=3] [ref=e106]
+              - paragraph [ref=e107]: Enter the specifications for your battery asset
+            - generic [ref=e108]:
+              - generic [ref=e109]:
+                - generic [ref=e110]:
+                  - text: Asset Name *
+                  - textbox "Asset Name *" [ref=e111]:
+                    - /placeholder: e.g., Kyushu Battery 1
+                - generic [ref=e112]:
+                  - text: EPCO Region *
+                  - combobox "EPCO Region *" [ref=e113] [cursor=pointer]:
+                    - generic: Kyushu
+                    - img [ref=e114]
+                  - combobox [ref=e116]
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - text: Power Capacity (MW) *
+                  - spinbutton "Power Capacity (MW) *" [ref=e119]: "10"
+                - generic [ref=e120]:
+                  - text: Energy Capacity (MWh) *
+                  - spinbutton "Energy Capacity (MWh) *" [ref=e121]: "40"
+                - generic [ref=e122]:
+                  - text: Duration (Hours) *
+                  - spinbutton "Duration (Hours) *" [ref=e123]: "4"
+              - generic [ref=e124]:
+                - generic [ref=e125]:
+                  - text: Round Trip Efficiency (0-1) *
+                  - spinbutton "Round Trip Efficiency (0-1) *" [ref=e126]: "0.85"
+                  - paragraph [ref=e127]: "Typical value: 0.85 (85% efficiency)"
+                - generic [ref=e128]:
+                  - text: Degradation Cost (JPY/MWh)
+                  - spinbutton "Degradation Cost (JPY/MWh)" [ref=e129]: "0"
+                  - paragraph [ref=e130]: Cost per cycle for battery wear
+              - generic [ref=e131]:
+                - generic [ref=e132]:
+                  - text: Minimum SOC (0-1) *
+                  - spinbutton "Minimum SOC (0-1) *" [ref=e133]: "0.1"
+                  - paragraph [ref=e134]: Minimum state of charge (e.g., 0.1 = 10%)
+                - generic [ref=e135]:
+                  - text: Maximum SOC (0-1) *
+                  - spinbutton "Maximum SOC (0-1) *" [ref=e136]: "0.9"
+                  - paragraph [ref=e137]: Maximum state of charge (e.g., 0.9 = 90%)
+              - generic [ref=e138]:
+                - button "Cancel" [ref=e139] [cursor=pointer]
+                - button "Create Asset" [ref=e140] [cursor=pointer]
+    - region "Notifications (F8)":
+      - list
+  - region "Notifications (F8)":
+    - list
+  - status [ref=e142]:
+    - generic [ref=e143]:
+      - img [ref=e145]
+      - generic [ref=e147]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e148] [cursor=pointer]:
+          - img [ref=e149]
+  - alert [ref=e141]
+```

@@ -180,6 +180,11 @@ pnpm drizzle-kit push
 
 # Open Drizzle Studio
 pnpm drizzle-kit studio
+
+# Seed test user (creates test@nocodegdn.com / 123123123)
+pnpm seed
+# or
+pnpm db:seed
 ```
 
 ### Docker Commands

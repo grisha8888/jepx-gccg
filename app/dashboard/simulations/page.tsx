@@ -8,6 +8,12 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/components/ui/use-toast';
 
+// Helper to preserve dev mode parameter in URLs
+function preserveDevMode(url: string, currentUrl: string): string {
+  const isDevMode = new URLSearchParams(currentUrl.split('?')[1]).has('dev');
+  return isDevMode ? `${url}?dev=true` : url;
+}
+
 // Status badge colors based on simulation status
 function getStatusBadge(status: string) {
   switch (status) {
@@ -309,7 +315,7 @@ export default function SimulationsPage() {
                     <span className="font-medium">{simulation.totalCycles ?? '-'}</span>
                   </div>
                   <div className="flex items-end justify-end gap-2">
-                    <Link href={`/dashboard/simulations/${simulation.id}`}>
+                    <Link href={preserveDevMode(`/dashboard/simulations/${simulation.id}`, typeof window !== 'undefined' ? window.location.href : '')}>
                       <Button variant="outline" size="sm">View Results</Button>
                     </Link>
                     {showDeleteConfirm === simulation.id ? (

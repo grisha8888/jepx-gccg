@@ -1,0 +1,27 @@
+{
+  "passed": [
+    "Session absolute expiration: 7 days",
+    "Session update interval: 30 minutes",
+    "Activity tracker monitors all user events",
+    "Activity check interval: 0 minutes",
+    "Session refresh threshold: 0 minutes",
+    "Activity tracking lifecycle functions available",
+    "SessionActivityProvider component exists",
+    "Provider uses session state",
+    "Provider manages activity tracking lifecycle",
+    "Middleware adds activity timestamp headers",
+    "Middleware documented for session activity",
+    "SessionActivityProvider imported in layout",
+    "SessionActivityProvider wraps app children",
+    "Session table defined in schema",
+    "API route handles /get-session endpoint",
+    "API route properly handles session requests"
+  ],
+  "failed": [],
+  "configuration": {
+    "expiresIn": "7 days (60 * 60 * 24 * 7)",
+    "updateAge": "30 minutes (60 * 30)",
+    "checkInterval": "0 minutes",
+    "refreshThreshold": "0 minutes"
+  }
+}

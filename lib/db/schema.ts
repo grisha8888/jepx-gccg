@@ -101,9 +101,7 @@ export const demand = pgTable('demand', {
   chuugoku: integer('chuugoku'),
   shikoku: integer('shikoku'),
   kyushu: integer('kyushu'),
-}, (table) => ({
-  dateIdx: uniqueIndex('demand_date_idx').on(table.date),
-}));
+});
 
 export const weather = pgTable('weather', {
   id: serial('id').primaryKey(),

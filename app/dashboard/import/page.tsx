@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Upload, FileText, CheckCircle, XCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Upload, FileText, CheckCircle, XCircle, AlertCircle, Loader2, Zap, Droplets, Sun } from 'lucide-react';
 
 interface ImportResult {
   success: boolean;
@@ -19,11 +19,64 @@ interface ImportResult {
   error?: string;
 }
 
+type ImportType = 'spot-prices' | 'demand' | 'weather';
+
+interface ImportConfig {
+  id: ImportType;
+  title: string;
+  description: string;
+  icon: React.ReactNode;
+  endpoint: string;
+  format: string;
+  example: string;
+  required: string;
+  enabled: boolean;
+}
+
+const importConfigs: ImportConfig[] = [
+  {
+    id: 'spot-prices',
+    title: 'Import Spot Prices',
+    description: 'Upload a CSV file containing JEPX spot price data. The file should include columns for datetime, date, period_id, and regional prices.',
+    icon: <Zap className="h-5 w-5 text-blue-500" />,
+    endpoint: '/api/import/spot-prices',
+    format: 'datetime,date,period_id,system_price,hokkaido_price,tohoku_price,tokyo_price,chuubu_price,hokuriku_price,kansai_price,chuugoku_price,shikoku_price,kyushu_price,contracted_volume',
+    example: '2024-01-01T00:00:00+09:00,2024-01-01,1,15.50,16.00,15.80,...',
+    required: 'datetime, date, period_id. Regional prices and volume are optional.',
+    enabled: true,
+  },
+  {
+    id: 'demand',
+    title: 'Import Demand Data',
+    description: 'Upload a CSV file containing regional electricity demand data. The file should include columns for datetime, date, hour, and regional demand values.',
+    icon: <Droplets className="h-5 w-5 text-cyan-500" />,
+    endpoint: '/api/import/demand',
+    format: 'datetime,date,hour,hokkaido,tohoku,tokyo,chuubu,hokuriku,kansai,chuugoku,shikoku,kyushu',
+    example: '2024-01-01T00:00:00+09:00,2024-01-01,0,5500,12000,25000,...',
+    required: 'datetime, date, hour. Regional demand values are optional.',
+    enabled: true,
+  },
+  {
+    id: 'weather',
+    title: 'Import Weather Data',
+    description: 'Upload a CSV file containing temperature data for major cities. The file should include columns for date and temperature max/min values.',
+    icon: <Sun className="h-5 w-5 text-amber-500" />,
+    endpoint: '/api/import/weather',
+    format: 'date,sapporo_tmax,sapporo_tmin,sendai_tmax,sendai_tmin,tokyo_tmax,tokyo_tmin,...',
+    example: '2024-01-01,5.2,-2.1,6.8,-1.5,8.5,0.2,...',
+    required: 'date. Temperature values are optional.',
+    enabled: false, // Weather API not yet implemented
+  },
+];
+
 export default function ImportPage() {
+  const [selectedImportType, setSelectedImportType] = useState<ImportType>('spot-prices');
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [result, setResult] = useState<ImportResult | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const currentConfig = importConfigs.find(c => c.id === selectedImportType)!;
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -56,8 +109,18 @@ export default function ImportPage() {
       const formData = new FormData();
       formData.append('file', selectedFile);
 
-      const response = await fetch('/api/import/spot-prices', {
+      // Check if we're in dev mode
+      const urlParams = new URLSearchParams(window.location.search);
+      const isDevMode = urlParams.get('dev') === 'true';
+
+      const headers: HeadersInit = {};
+      if (isDevMode) {
+        headers['x-dev-mode'] = 'true';
+      }
+
+      const response = await fetch(currentConfig.endpoint, {
         method: 'POST',
+        headers,
         body: formData,
       });
 
@@ -82,6 +145,15 @@ export default function ImportPage() {
     }
   };
 
+  const handleImportTypeChange = (type: ImportType) => {
+    setSelectedImportType(type);
+    setSelectedFile(null);
+    setResult(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-6">
       <div>
@@ -89,15 +161,44 @@ export default function ImportPage() {
         <p className="text-gray-500 mt-1">Import market data from CSV files</p>
       </div>
 
+      {/* Import Type Selection */}
+      <div className="grid gap-4 md:grid-cols-3">
+        {importConfigs.map((config) => (
+          <button
+            key={config.id}
+            onClick={() => config.enabled && handleImportTypeChange(config.id)}
+            disabled={!config.enabled}
+            className={`
+              p-4 rounded-lg border-2 text-left transition-all
+              ${selectedImportType === config.id
+                ? 'border-blue-500 bg-blue-50'
+                : config.enabled
+                  ? 'border-gray-200 hover:border-gray-300 bg-white'
+                  : 'border-gray-100 bg-gray-50 cursor-not-allowed opacity-50'
+              }
+            `}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              {config.icon}
+              <span className="font-semibold text-sm">{config.title}</span>
+            </div>
+            <p className="text-xs text-gray-500 line-clamp-2">{config.description}</p>
+            {!config.enabled && (
+              <span className="text-xs text-gray-400 mt-1 block">Coming soon</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      {/* Active Import Card */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Upload className="h-5 w-5 text-blue-500" />
-            Import Spot Prices
+            {currentConfig.icon}
+            {currentConfig.title}
           </CardTitle>
           <CardDescription>
-            Upload a CSV file containing JEPX spot price data. The file should include columns for
-            datetime, date, period_id, and regional prices.
+            {currentConfig.description}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -155,11 +256,11 @@ export default function ImportPage() {
           <div className="bg-gray-50 rounded-lg p-4 text-sm">
             <p className="font-medium text-gray-700 mb-2">Expected CSV Format:</p>
             <div className="bg-white rounded border p-3 font-mono text-xs overflow-x-auto">
-              <p className="text-gray-600">datetime,date,period_id,system_price,hokkaido_price,tohoku_price,tokyo_price,chuubu_price,hokuriku_price,kansai_price,chuugoku_price,shikoku_price,kyushu_price,contracted_volume</p>
-              <p className="text-gray-500 mt-1">2024-01-01T00:00:00+09:00,2024-01-01,1,15.50,16.00,15.80,...</p>
+              <p className="text-gray-600">{currentConfig.format}</p>
+              <p className="text-gray-500 mt-1">{currentConfig.example}</p>
             </div>
             <p className="text-gray-500 mt-2">
-              Required columns: datetime, date, period_id. Regional prices and volume are optional.
+              Required columns: {currentConfig.required}
             </p>
           </div>
 
@@ -251,33 +352,6 @@ export default function ImportPage() {
           )}
         </CardContent>
       </Card>
-
-      {/* Additional Import Types - Placeholder Cards */}
-      <div className="grid gap-4 md:grid-cols-2">
-        <Card className="opacity-50">
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <FileText className="h-4 w-4 text-gray-400" />
-              Import Demand Data
-            </CardTitle>
-            <CardDescription>
-              Upload regional demand data (Coming soon)
-            </CardDescription>
-          </CardHeader>
-        </Card>
-
-        <Card className="opacity-50">
-          <CardHeader>
-            <CardTitle className="text-base flex items-center gap-2">
-              <FileText className="h-4 w-4 text-gray-400" />
-              Import Weather Data
-            </CardTitle>
-            <CardDescription>
-              Upload temperature data (Coming soon)
-            </CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
     </div>
   );
 }

@@ -12,6 +12,8 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { useTheme } from '@/components/theme-provider';
+import { getDefaultRegion, setDefaultRegion, getDefaultDateRange, setDefaultDateRange } from '@/lib/user-settings';
+import { toast } from 'sonner';
 
 // EPCO regions from app_spec.txt
 const EPCO_REGIONS = [
@@ -28,13 +30,35 @@ const EPCO_REGIONS = [
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
-  const [defaultRegion, setDefaultRegion] = React.useState('kyushu');
-  const [defaultDateRange, setDefaultDateRange] = React.useState('30');
+  const [defaultRegion, setDefaultRegionState] = React.useState('kyushu');
+  const [defaultDateRange, setDefaultDateRangeState] = React.useState('30');
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  // Load settings from localStorage on mount
+  React.useEffect(() => {
+    setIsMounted(true);
+    setDefaultRegionState(getDefaultRegion());
+    setDefaultDateRangeState(getDefaultDateRange());
+  }, []);
 
   // Handle theme toggle
   const handleThemeChange = (checked: boolean) => {
     const newTheme = checked ? 'dark' : 'light';
     setTheme(newTheme);
+  };
+
+  // Handle default region change
+  const handleRegionChange = (region: string) => {
+    setDefaultRegionState(region);
+    setDefaultRegion(region);
+    toast.success(`Default region set to ${EPCO_REGIONS.find(r => r.value === region)?.label}`);
+  };
+
+  // Handle default date range change
+  const handleDateRangeChange = (days: string) => {
+    setDefaultDateRangeState(days);
+    setDefaultDateRange(days);
+    toast.success(`Default date range set to ${days} days`);
   };
 
   // Check if dark mode is enabled
@@ -117,9 +141,9 @@ export default function SettingsPage() {
         <CardContent className="space-y-6">
           <div className="grid gap-2">
             <Label htmlFor="default-region">Default EPCO Region</Label>
-            <Select value={defaultRegion} onValueChange={setDefaultRegion}>
+            <Select value={defaultRegion} onValueChange={handleRegionChange} disabled={!isMounted}>
               <SelectTrigger id="default-region" className="w-full md:w-[280px]">
-                <SelectValue placeholder="Select region" />
+                <SelectValue placeholder={isMounted ? "Select region" : "Loading..."} />
               </SelectTrigger>
               <SelectContent>
                 {EPCO_REGIONS.map((region) => (
@@ -136,9 +160,9 @@ export default function SettingsPage() {
 
           <div className="grid gap-2">
             <Label htmlFor="default-date-range">Default Date Range</Label>
-            <Select value={defaultDateRange} onValueChange={setDefaultDateRange}>
+            <Select value={defaultDateRange} onValueChange={handleDateRangeChange} disabled={!isMounted}>
               <SelectTrigger id="default-date-range" className="w-full md:w-[280px]">
-                <SelectValue placeholder="Select date range" />
+                <SelectValue placeholder={isMounted ? "Select date range" : "Loading..."} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="7">Last 7 days</SelectItem>

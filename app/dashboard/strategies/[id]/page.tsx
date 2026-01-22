@@ -127,6 +127,138 @@ export default function StrategyDetailPage() {
     }
   }, [params.id]);
 
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    if (!formData.name.trim()) {
+      newErrors.name = 'Strategy name is required';
+    }
+
+    if (!formData.strategyType) {
+      newErrors.strategyType = 'Strategy type is required';
+    }
+
+    const minSpread = parseFloat(formData.minSpreadThreshold);
+    if (formData.minSpreadThreshold && (isNaN(minSpread) || minSpread < 0)) {
+      newErrors.minSpreadThreshold = 'Min spread must be a positive number';
+    }
+
+    const maxCycles = parseInt(formData.maxCyclesPerDay);
+    if (!formData.maxCyclesPerDay || isNaN(maxCycles) || maxCycles < 1 || maxCycles > 10) {
+      newErrors.maxCyclesPerDay = 'Must be between 1 and 10';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleEditClick = () => {
+    if (strategy) {
+      setFormData({
+        name: strategy.name,
+        description: strategy.description || '',
+        strategyType: strategy.strategyType,
+        minSpreadThreshold: strategy.minSpreadThreshold || '',
+        chargeStartPeriod: strategy.chargeStartPeriod?.toString() || '',
+        chargeEndPeriod: strategy.chargeEndPeriod?.toString() || '',
+        dischargeStartPeriod: strategy.dischargeStartPeriod?.toString() || '',
+        dischargeEndPeriod: strategy.dischargeEndPeriod?.toString() || '',
+        maxCyclesPerDay: strategy.maxCyclesPerDay.toString(),
+      });
+      setIsEditing(true);
+      setErrors({});
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setErrors({});
+    setSubmitError(null);
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name as keyof FormErrors]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitError(null);
+
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSaving(true);
+
+    try {
+      const updateData: any = {
+        name: formData.name.trim(),
+        description: formData.description.trim() || null,
+        strategyType: formData.strategyType,
+        maxCyclesPerDay: parseInt(formData.maxCyclesPerDay),
+      };
+
+      if (formData.minSpreadThreshold) {
+        updateData.minSpreadThreshold = parseFloat(formData.minSpreadThreshold);
+      }
+      if (formData.chargeStartPeriod) {
+        updateData.chargeStartPeriod = parseInt(formData.chargeStartPeriod);
+      }
+      if (formData.chargeEndPeriod) {
+        updateData.chargeEndPeriod = parseInt(formData.chargeEndPeriod);
+      }
+      if (formData.dischargeStartPeriod) {
+        updateData.dischargeStartPeriod = parseInt(formData.dischargeStartPeriod);
+      }
+      if (formData.dischargeEndPeriod) {
+        updateData.dischargeEndPeriod = parseInt(formData.dischargeEndPeriod);
+      }
+
+      const response = await fetch(`/api/strategies/${params.id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(isDevMode && { 'x-dev-mode': 'true' }),
+        },
+        body: JSON.stringify(updateData),
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || 'Failed to update strategy');
+      }
+
+      const result = await response.json();
+      setStrategy(result.strategy);
+      setIsEditing(false);
+      toast({
+        title: 'Strategy updated',
+        description: 'The strategy has been updated successfully.',
+      });
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Failed to update strategy';
+      setSubmitError(errorMessage);
+      toast({
+        title: 'Error',
+        description: errorMessage,
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
@@ -139,7 +271,7 @@ export default function StrategyDetailPage() {
     return (
       <div className="space-y-6">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard/strategies">
+          <Link href={`/dashboard/strategies${isDevMode ? '?dev=true' : ''}`}>
             <Button variant="outline" size="sm">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -173,7 +305,7 @@ export default function StrategyDetailPage() {
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
-          <Link href="/dashboard/strategies">
+          <Link href={`/dashboard/strategies${isDevMode ? '?dev=true' : ''}`}>
             <Button variant="outline" size="sm">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
                 <path d="M19 12H5M12 19l-7-7 7-7" />
@@ -184,17 +316,122 @@ export default function StrategyDetailPage() {
           <div>
             <h1 className="text-3xl font-bold text-foreground">{strategy.name}</h1>
             <p className="text-muted-foreground mt-1">
-              Strategy Configuration Details
+              {isEditing ? 'Edit Strategy' : 'Strategy Configuration Details'}
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-            strategy.isActive
-              ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
-              : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
-          }`}>
-            {strategy.isActive ? 'Active' : 'Inactive'}
+          {!isEditing ? (
+            <>
+              <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                strategy.isActive
+                  ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
+                  : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
+              }`}>
+                {strategy.isActive ? 'Active' : 'Inactive'}
+              </span>
+              <Button onClick={handleEditClick} variant="default" size="sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+                </svg>
+                Edit
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button onClick={handleCancelEdit} variant="outline" size="sm" disabled={isSaving}>
+                Cancel
+              </Button>
+              <Button onClick={handleSave} variant="default" size="sm" disabled={isSaving}>
+                {isSaving ? 'Saving...' : 'Save Changes'}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Edit Form */}
+      {isEditing && (
+        <form onSubmit={handleSave} className="space-y-6">
+          {submitError && (
+            <Card className="border-destructive">
+              <CardContent className="pt-6">
+                <p className="text-sm text-destructive">{submitError}</p>
+              </CardContent>
+            </Card>
+          )}
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card>
+              <CardHeader>
+                <CardTitle>Edit Basic Information</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <Label htmlFor="name">Strategy Name *</Label>
+                  <Input
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
+                    className={errors.name ? 'border-destructive' : ''}
+                  />
+                  {errors.name && <p className="text-sm text-destructive mt-1">{errors.name}</p>}
+                </div>
+
+                <div>
+                  <Label htmlFor="description">Description</Label>
+                  <Textarea
+                    id="description"
+                    name="description"
+                    value={formData.description}
+                    onChange={handleInputChange}
+                    rows={3}
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="strategyType">Strategy Type *</Label>
+                  <Select
+                    value={formData.strategyType}
+                    onValueChange={(value) => handleSelectChange('strategyType', value)}
+                  >
+                    <SelectTrigger className={errors.strategyType ? 'border-destructive' : ''}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="simple_arbitrage">Simple Arbitrage</SelectItem>
+                      <SelectItem value="threshold">Threshold Based</SelectItem>
+                      <SelectItem value="ai_optimized">AI Optimized</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  {errors.strategyType && <p className="text-sm text-destructive mt-1">{errors.strategyType}</p>}
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="maxCyclesPerDay">Max Cycles/Day *</Label>
+                    <Input
+                      id="maxCyclesPerDay"
+                      name="maxCyclesPerDay"
+                      type="number"
+                      min="1"
+                      max="10"
+                      value={formData.maxCyclesPerDay}
+                      onChange={handleInputChange}
+                      className={errors.maxCyclesPerDay ? 'border-destructive' : ''}
+                    />
+                    {errors.maxCyclesPerDay && <p className="text-sm text-destructive mt-1">{errors.maxCyclesPerDay}</p>}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </form>
+      )}
+
+      {/* View Mode Details */}
+      {!isEditing && (
           </span>
         </div>
       </div>
@@ -349,6 +586,7 @@ export default function StrategyDetailPage() {
             </pre>
           </CardContent>
         </Card>
+      )}
       )}
     </div>
   );

@@ -4,6 +4,7 @@ import * as React from 'react';
 import { RecentSimulations } from '@/components/dashboard/recent-simulations';
 import { KpiStats } from '@/components/dashboard/kpi-stats';
 import { AiChat } from '@/components/dashboard/ai-chat';
+import { getDefaultRegion } from '@/lib/user-settings';
 
 interface Simulation {
   id: number;
@@ -21,6 +22,14 @@ export default function DashboardPage() {
   const [simulations, setSimulations] = React.useState<Simulation[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [defaultRegion, setDefaultRegion] = React.useState('kyushu');
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  // Load default region from localStorage on mount
+  React.useEffect(() => {
+    setDefaultRegion(getDefaultRegion());
+    setIsMounted(true);
+  }, []);
 
   React.useEffect(() => {
     async function fetchSimulations() {
@@ -65,7 +74,7 @@ export default function DashboardPage() {
         {/* Left Column - KPI Stats and Recent Simulations */}
         <div className="space-y-6">
           {/* KPI Stats Section */}
-          <KpiStats initialRegion="kyushu" />
+          {isMounted && <KpiStats initialRegion={defaultRegion} />}
 
           {/* Recent Simulations Section */}
           <RecentSimulations

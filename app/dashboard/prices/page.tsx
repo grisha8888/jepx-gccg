@@ -15,6 +15,7 @@ import {
   Area,
   ComposedChart,
 } from 'recharts';
+import { getDefaultRegion } from '@/lib/user-settings';
 
 // EPCO regions for filtering
 const EPCO_REGIONS = [
@@ -71,6 +72,13 @@ export default function PricesPage() {
   const [priceData, setPriceData] = React.useState<DailyPriceData[] | PeriodPriceData[]>([]);
   const [stats, setStats] = React.useState<PriceStats>({ spread: null, average: null, min: null, max: null });
   const [sort, setSort] = React.useState<SortState>({ field: 'date', direction: 'desc' });
+  const [isMounted, setIsMounted] = React.useState(false);
+
+  // Load default region from localStorage on mount
+  React.useEffect(() => {
+    setSelectedRegion(getDefaultRegion());
+    setIsMounted(true);
+  }, []);
 
   // Default date range: last 30 days
   const today = new Date();

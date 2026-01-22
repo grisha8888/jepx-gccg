@@ -227,7 +227,7 @@ export function KpiStats({ initialRegion = 'kyushu' }: KpiStatsProps) {
                 <div className={`text-2xl font-bold ${
                   (stats?.bestSimulationRoi ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'
                 }`}>
-                  {stats?.bestSimulationRoi !== null ? formatPercent(stats.bestSimulationRoi) : '---'}
+                  {stats?.bestSimulationRoi !== null && stats?.bestSimulationRoi !== undefined ? formatPercent(stats.bestSimulationRoi) : '---'}
                 </div>
                 <p className="text-xs text-muted-foreground truncate">
                   {stats?.bestSimulationName || 'No simulations yet'}

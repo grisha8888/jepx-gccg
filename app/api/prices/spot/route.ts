@@ -2,19 +2,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db, spotPrices } from '@/lib/db';
 import { and, gte, lte, sql } from 'drizzle-orm';
 
-// Map region keys to database column names
-const regionColumnMap: Record<string, keyof typeof spotPrices> = {
-  system: 'systemPrice',
-  hokkaido: 'hokkaidoPrice',
-  tohoku: 'tohokuPrice',
-  tokyo: 'tokyoPrice',
-  chuubu: 'chuubuPrice',
-  hokuriku: 'hokurikuPrice',
-  kansai: 'kansaiPrice',
-  chuugoku: 'chuugokuPrice',
-  shikoku: 'shikokuPrice',
-  kyushu: 'kyushuPrice',
-};
+// Helper function to get the correct price column reference
+function getPriceColumnRef(region: string) {
+  const regionLower = region.toLowerCase();
+  switch (regionLower) {
+    case 'hokkaido': return spotPrices.hokkaidoPrice;
+    case 'tohoku': return spotPrices.tohokuPrice;
+    case 'tokyo': return spotPrices.tokyoPrice;
+    case 'chuubu': return spotPrices.chuubuPrice;
+    case 'hokuriku': return spotPrices.hokurikuPrice;
+    case 'kansai': return spotPrices.kansaiPrice;
+    case 'chuugoku': return spotPrices.chuugokuPrice;
+    case 'shikoku': return spotPrices.shikokuPrice;
+    case 'system': return spotPrices.systemPrice;
+    case 'kyushu':
+    default:
+      return spotPrices.kyushuPrice;
+  }
+}
+
+const validRegions = ['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu'];
 
 export async function GET(request: NextRequest) {
   try {
@@ -25,9 +32,9 @@ export async function GET(request: NextRequest) {
     const resolution = searchParams.get('resolution') || 'daily'; // 'daily' or '30min'
 
     // Validate region
-    if (!regionColumnMap[region]) {
+    if (!validRegions.includes(region)) {
       return NextResponse.json(
-        { error: 'Invalid region', message: `Region must be one of: ${Object.keys(regionColumnMap).join(', ')}` },
+        { error: 'Invalid region', message: `Region must be one of: ${validRegions.join(', ')}` },
         { status: 400 }
       );
     }
@@ -41,7 +48,7 @@ export async function GET(request: NextRequest) {
       conditions.push(lte(spotPrices.date, endDate));
     }
 
-    const priceColumn = regionColumnMap[region];
+    const priceColumnRef = getPriceColumnRef(region);
 
     if (resolution === '30min') {
       // Return all 30-minute periods
@@ -51,7 +58,7 @@ export async function GET(request: NextRequest) {
           datetime: spotPrices.datetime,
           date: spotPrices.date,
           periodId: spotPrices.periodId,
-          price: spotPrices[priceColumn],
+          price: priceColumnRef,
           volume: spotPrices.contractedVolume,
         })
         .from(spotPrices)
@@ -69,14 +76,12 @@ export async function GET(request: NextRequest) {
       });
     } else {
       // Aggregate to daily averages
-      const priceColumnName = priceColumn.toString().replace(/([A-Z])/g, '_$1').toLowerCase();
-
       const data = await db
         .select({
           date: spotPrices.date,
-          avgPrice: sql<string>`ROUND(AVG(${spotPrices[priceColumn]})::numeric, 2)`,
-          minPrice: sql<string>`MIN(${spotPrices[priceColumn]})`,
-          maxPrice: sql<string>`MAX(${spotPrices[priceColumn]})`,
+          avgPrice: sql<string>`ROUND(AVG(${priceColumnRef})::numeric, 2)`,
+          minPrice: sql<string>`MIN(${priceColumnRef})`,
+          maxPrice: sql<string>`MAX(${priceColumnRef})`,
           totalVolume: sql<number>`SUM(${spotPrices.contractedVolume})`,
         })
         .from(spotPrices)

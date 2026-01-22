@@ -4,21 +4,41 @@ import { spotPrices, simulations } from '@/lib/db/schema';
 import { desc, eq, gte, lte, and, sql, max, min, avg } from 'drizzle-orm';
 import { requireAuth } from '@/lib/auth-utils';
 
-// Helper function to get price column by region
-function getPriceColumn(region: string) {
-  const regionMap: Record<string, keyof typeof spotPrices.$inferSelect> = {
-    hokkaido: 'hokkaidoPrice',
-    tohoku: 'tohokuPrice',
-    tokyo: 'tokyoPrice',
-    chuubu: 'chuubuPrice',
-    hokuriku: 'hokurikuPrice',
-    kansai: 'kansaiPrice',
-    chuugoku: 'chuugokuPrice',
-    shikoku: 'shikokuPrice',
-    kyushu: 'kyushuPrice',
-    system: 'systemPrice',
+// Helper function to get the correct price column reference
+function getPriceColumnRef(region: string) {
+  const regionLower = region.toLowerCase();
+  switch (regionLower) {
+    case 'hokkaido': return spotPrices.hokkaidoPrice;
+    case 'tohoku': return spotPrices.tohokuPrice;
+    case 'tokyo': return spotPrices.tokyoPrice;
+    case 'chuubu': return spotPrices.chuubuPrice;
+    case 'hokuriku': return spotPrices.hokurikuPrice;
+    case 'kansai': return spotPrices.kansaiPrice;
+    case 'chuugoku': return spotPrices.chuugokuPrice;
+    case 'shikoku': return spotPrices.shikokuPrice;
+    case 'system': return spotPrices.systemPrice;
+    case 'kyushu':
+    default:
+      return spotPrices.kyushuPrice;
+  }
+}
+
+// Helper to get price column name for raw SQL
+function getPriceColumnName(region: string): string {
+  const regionLower = region.toLowerCase();
+  const regionMap: Record<string, string> = {
+    hokkaido: 'hokkaido_price',
+    tohoku: 'tohoku_price',
+    tokyo: 'tokyo_price',
+    chuubu: 'chuubu_price',
+    hokuriku: 'hokuriku_price',
+    kansai: 'kansai_price',
+    chuugoku: 'chuugoku_price',
+    shikoku: 'shikoku_price',
+    kyushu: 'kyushu_price',
+    system: 'system_price',
   };
-  return regionMap[region.toLowerCase()] || 'kyushuPrice';
+  return regionMap[regionLower] || 'kyushu_price';
 }
 
 // GET /api/dashboard/stats - Get KPI stats for dashboard
@@ -32,7 +52,8 @@ export async function GET(request: NextRequest) {
 
     const searchParams = request.nextUrl.searchParams;
     const region = searchParams.get('region') || 'kyushu';
-    const priceColumn = getPriceColumn(region);
+    const priceColumnRef = getPriceColumnRef(region);
+    const priceColumnName = getPriceColumnName(region);
 
     // Get date ranges
     const today = new Date();
@@ -58,8 +79,8 @@ export async function GET(request: NextRequest) {
       // Calculate today's spread (max - min price for the day)
       const todayPrices = await db
         .select({
-          maxPrice: max(spotPrices[priceColumn as keyof typeof spotPrices]),
-          minPrice: min(spotPrices[priceColumn as keyof typeof spotPrices]),
+          maxPrice: max(priceColumnRef),
+          minPrice: min(priceColumnRef),
         })
         .from(spotPrices)
         .where(eq(spotPrices.date, todayStr));
@@ -74,8 +95,8 @@ export async function GET(request: NextRequest) {
       // Calculate yesterday's spread for comparison
       const yesterdayPrices = await db
         .select({
-          maxPrice: max(spotPrices[priceColumn as keyof typeof spotPrices]),
-          minPrice: min(spotPrices[priceColumn as keyof typeof spotPrices]),
+          maxPrice: max(priceColumnRef),
+          minPrice: min(priceColumnRef),
         })
         .from(spotPrices)
         .where(eq(spotPrices.date, yesterdayStr));
@@ -94,7 +115,7 @@ export async function GET(request: NextRequest) {
         WITH daily_spreads AS (
           SELECT
             date,
-            MAX(${sql.identifier(priceColumn)}) - MIN(${sql.identifier(priceColumn)}) as spread
+            MAX(${sql.identifier(priceColumnName)}) - MIN(${sql.identifier(priceColumnName)}) as spread
           FROM spot_prices
           WHERE date >= ${thirtyDaysAgoStr} AND date <= ${todayStr}
           GROUP BY date
@@ -102,8 +123,9 @@ export async function GET(request: NextRequest) {
         SELECT AVG(spread) as avg_spread FROM daily_spreads
       `);
 
-      if (avgSpreadResult.rows?.[0]?.avg_spread) {
-        avgSpread30d = parseFloat(String(avgSpreadResult.rows[0].avg_spread));
+      const rows = avgSpreadResult as unknown as Array<{ avg_spread: string | null }>;
+      if (rows?.[0]?.avg_spread) {
+        avgSpread30d = parseFloat(String(rows[0].avg_spread));
         dataAvailable = true;
       }
     } catch (priceError) {

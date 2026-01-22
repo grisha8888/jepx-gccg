@@ -174,16 +174,25 @@ export default function SimulationDetailPage() {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const response = await fetch(`/api/simulations/${simulationId}/export`);
+      const response = await fetch(`/api/simulations/${simulationId}?format=csv`);
       if (response.ok) {
         // Get the CSV content
         const csvContent = await response.text();
+        // Extract filename from Content-Disposition header
+        const contentDisposition = response.headers.get('Content-Disposition');
+        let filename = `simulation-${simulationId}.csv`;
+        if (contentDisposition) {
+          const match = contentDisposition.match(/filename="(.+)"/);
+          if (match && match[1]) {
+            filename = match[1];
+          }
+        }
         // Create a blob and download
         const blob = new Blob([csvContent], { type: 'text/csv' });
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `simulation-${simulationId}-${simulation.name.replace(/\s+/g, '_')}.csv`;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         window.URL.revokeObjectURL(url);

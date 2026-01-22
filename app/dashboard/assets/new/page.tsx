@@ -190,6 +190,12 @@ export default function NewAssetPage() {
         throw new Error(data.message || 'Failed to create asset');
       }
 
+      // Show success toast
+      toast({
+        title: 'Asset created successfully',
+        description: `"${formData.name.trim()}" has been added to your battery assets.`,
+      });
+
       // Redirect to assets list on success (preserve dev mode)
       router.push(isDevMode ? '/dashboard/assets?dev=true' : '/dashboard/assets');
     } catch (error) {

@@ -14373,3 +14373,113 @@ All responsive design requirements are met.
 - feature-105-tablet-768px-dashboard.png
 
 [Testing] Session complete - Feature #105 verified - still passing
+
+=== FEATURE #112 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #112 - Confirmation dialog on delete
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that delete actions require confirmation in the application.
+The confirmation dialog prevents accidental deletion and provides clear user feedback.
+
+## Verification Steps Completed
+
+✅ Step 1: Navigate to an asset
+   - Navigated to /dashboard/assets/40
+   - Asset detail page loaded successfully
+
+✅ Step 2: Click Delete button
+   - Delete button clicked successfully
+
+✅ Step 3: Verify confirmation dialog appears
+   - Dialog appeared with two buttons: "Cancel" and "Confirm Delete"
+   - Screenshot: feature-112-step1-confirmation-dialog.png
+
+✅ Step 4: Click Cancel
+   - Cancel button clicked
+   - Dialog closed
+   - Asset detail page remained visible
+
+✅ Step 5: Verify asset not deleted
+   - Delete button returned to normal state
+   - Asset still accessible
+   - Screenshot: feature-112-step2-cancel-kept-asset.png
+
+✅ Step 6: Click Delete again, confirm
+   - Delete button clicked again
+   - "Confirm Delete" button clicked
+   - Buttons showed "Deleting..." state
+   - Toast notification appeared: "Asset deleted - 'Test Battery Asset' has been successfully deleted."
+
+✅ Step 7: Verify asset deleted
+   - Page redirected to /dashboard/assets
+   - Asset ID 40 ("Test Battery Asset") is NO LONGER in the list
+   - Screenshot: feature-112-step4-asset-deleted-confirmed.png
+
+## Technical Details
+
+**Frontend Component:** app/dashboard/assets/[id]/page.tsx
+- Confirmation dialog implemented using AlertDialog component
+- State management: isDeleting, showDeleteDialog
+- Loading state during deletion
+- Success toast notification
+
+**Delete Flow:**
+1. User clicks Delete → showDeleteDialog set to true
+2. User clicks Cancel → showDeleteDialog set to false, asset kept
+3. User clicks Confirm Delete → deleteAsset() called
+4. During deletion → isDeleting set to true, buttons disabled
+5. After successful deletion → router.push('/dashboard/assets')
+6. Toast notification shown via useToast()
+
+## Screenshots
+
+- feature-112-step1-confirmation-dialog.png - Dialog with Cancel/Confirm buttons
+- feature-112-step2-cancel-kept-asset.png - After Cancel, asset still exists
+- feature-112-step4-asset-deleted-confirmed.png - After Confirm, asset removed from list
+
+## Feature #112 Status: PASSED ✅
+
+The confirmation dialog on delete is fully functional:
+- Dialog appears on delete action
+- Cancel preserves the asset
+- Confirm successfully deletes with proper feedback
+- User experience is clear and safe
+
+## Progress Update
+
+- **Before:** 121/135 features passing (89.6%)
+- **After:** 122/135 features passing (90.4%)
+- **Change:** +1 feature completed
+
+## Git Commit
+
+db93b7f - "Feature #112: Confirmation dialog on delete - VERIFIED PASSING ✅"
+
+[Session] Complete - Feature #112 verified and passing
+=== REGRESSION FOUND AND FIXED ===
+Date: 2026-01-22
+
+Feature #72: AI can retrieve simulation results
+
+REGRESSION DETECTED:
+- Feature was marked as passing but get_simulation_results AI tool was not implemented
+- Previous verification only tested CSV export, not the AI tool functionality
+
+FIX IMPLEMENTED:
+- Added getSimulationResults() function to lib/ai-tools.ts
+- Added formatSimulationResultsForAI() helper function
+- Added GetSimulationResultsParams and related TypeScript interfaces
+- Registered get_simulation_results tool in app/api/ai/chat/route.ts
+- Added fallback response for simulation-related queries
+
+IMPLEMENTATION DETAILS:
+- Tool queries simulations, battery_assets, and strategies tables
+- Returns formatted data with P&L, revenue, cost, cycles metrics
+- Includes daily results for detailed analysis
+- User-scoped queries for security
+
+Status: FIX IMPLEMENTED - Ready for testing and verification
+

@@ -107,6 +107,18 @@ To calculate arbitrage opportunities for battery storage, I analyze:
 
 *Note: AI API key is not configured. This is a simulated response. Configure OPENROUTER_API_KEY in .env for real-time arbitrage calculations with the calculate_arbitrage tool.*`,
 
+  simulation: `**Simulation Results**
+
+I can help you analyze your simulation results and backtest performance.
+
+To retrieve simulation results, I can:
+- List your recent simulations with P&L metrics
+- Show detailed performance data for specific simulations
+- Analyze daily results and identify trends
+- Compare performance across different strategies
+
+*Note: AI API key is not configured. This is a simulated response. Configure OPENROUTER_API_KEY in .env for full simulation analysis with the get_simulation_results tool.*`,
+
   default: `I'm the JEPX Shadow Trading AI Assistant. I can help you understand:
 
 - **Market Data**: JEPX spot prices, regional demand patterns
@@ -201,6 +213,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     }
     if (lowerMessage.includes('arbitrage') || lowerMessage.includes('opportun') || lowerMessage.includes('profit') || lowerMessage.includes('calculate')) {
       return FALLBACK_RESPONSES.arbitrage;
+    }
+    if (lowerMessage.includes('simulation') || lowerMessage.includes('backtest') || lowerMessage.includes('result')) {
+      return FALLBACK_RESPONSES.simulation;
     }
     return FALLBACK_RESPONSES.default;
   }

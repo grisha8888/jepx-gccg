@@ -1,0 +1,22 @@
+### Page state
+- Page URL: http://localhost:3000/
+- Page Title: JEPX Shadow Trading
+- Page Snapshot:
+```yaml
+- generic [active] [ref=e1]:
+  - main [ref=e5]:
+    - generic [ref=e6]:
+      - heading "JEPX Shadow Trading" [level=1] [ref=e7]
+      - paragraph [ref=e8]: Battery energy storage arbitrage simulation for the Japan Electric Power Exchange wholesale electricity market.
+      - button "Sign in with Google" [ref=e10] [cursor=pointer]
+  - region "Notifications (F8)":
+    - list
+  - status [ref=e11]:
+    - generic [ref=e12]:
+      - img [ref=e14]
+      - generic [ref=e16]:
+        - text: Static route
+        - button "Hide static indicator" [ref=e17] [cursor=pointer]:
+          - img [ref=e18]
+  - alert [ref=e4]
+```

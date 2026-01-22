@@ -14583,3 +14583,94 @@ Feature: #72 - AI can retrieve simulation results
 The regression has been successfully resolved. The AI assistant can now retrieve
 and analyze simulation results through the get_simulation_results tool.
 
+
+=== FEATURE #119 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #119 - Dashboard KPIs reflect real data
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that dashboard statistics use actual simulation results from the database.
+All KPI calculations are accurate and based on real data.
+
+## Verification Steps Completed
+
+✅ Step 1: Checked existing simulations in database
+   - Retrieved all simulations via API
+   - Identified 6 completed simulations with various P&L results
+
+✅ Step 2: Navigated to dashboard
+   - Dashboard loaded successfully
+   - KPI cards displayed with actual data
+
+✅ Step 3: Verified Best Simulation ROI card
+   - Display: +13.6%
+   - Simulation: FEATURE_93_DATE_VALIDATION_TEST
+   - Manual calculation: (331.82 / 2448.12) * 100 = 13.556% ✓
+   - Result: CORRECT
+
+✅ Step 4: Cross-referenced with simulation detail page
+   - Navigated to simulation #10
+   - Verified Net P&L: +¥332
+   - Verified Total Revenue: +¥2,448
+   - ROI calculation confirmed: 13.56% ✓
+
+✅ Step 5: Verified Average Daily P&L
+   - Display: ¥37
+   - Total simulations: 6
+   - Manual calculation:
+     * Sim #10: avgDailyPnl = 165.91
+     * Sim #9: avgDailyPnl = 56.70
+     * Sim #4: avgDailyPnl = 0.00
+     * Sim #3: avgDailyPnl = 0.00
+     * Sim #2: avgDailyPnl = 0.00
+     * Sim #1: avgDailyPnl = 0.00
+     * Average: (165.91 + 56.70 + 0 + 0 + 0 + 0) / 6 = 37.10 ✓
+   - Result: CORRECT
+
+## Technical Details Verified
+
+**API Endpoint:** /api/dashboard/stats
+- Queries simulations table for completed simulations only
+- Calculates avgDailyPnl as average of all completed simulations' avgDailyPnl values
+- Finds best ROI by calculating (netPnl / totalRevenue * 100) for each simulation
+- Returns accurate, real-time data from PostgreSQL database
+
+**KPI Cards:**
+- Today's Spread: Uses spot_prices table (max - min price for today)
+- 30-Day Avg Spread: Average of daily spreads over 30 days
+- Average Daily P&L: Mean of avgDailyPnl across all completed user simulations
+- Best Simulation ROI: Maximum ROI percentage across all completed simulations
+
+## Screenshots
+
+- feature-119-dashboard-initial.png - Dashboard loading state
+- feature-119-kpi-verification.png - Final KPI values displayed
+
+## Console Verification
+
+✅ Zero JavaScript errors
+✅ All API calls successful
+✅ Data loads correctly from database
+
+## Feature Requirements Met
+
+From app_spec.txt Dashboard features:
+✅ Dashboard KPIs reflect real data
+  - Best Simulation ROI shows actual best simulation (13.6%)
+  - Average Daily P&L calculated from simulation data (¥37)
+  - All statistics use actual database data
+  - No mock or hardcoded values
+
+## Progress Update
+
+- **Before:** 124/135 features passing (91.9%)
+- **After:** 125/135 features passing (92.6%)
+- **Change:** +1 feature completed
+
+## Git Commit
+
+[To be added]
+
+[Verification] Session complete - Feature #119 verified and passing

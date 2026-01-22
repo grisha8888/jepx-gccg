@@ -2649,3 +2649,118 @@ Files modified:
 - Screenshot saved: .playwright-mcp/feature-46-strategies-page.png
 - No regression detected - feature continues to work correctly
 - Current project status: ~30/135 features passing (~22%)
+
+
+## Session - 2026-01-22 09:10 - Feature #87 Agent
+
+### Feature #87: Network failure shows friendly error - COMPLETED
+
+#### Implementation Summary
+Feature #87 was already implemented in `/app/dashboard/error.tsx`. This session focused on:
+1. Fixing TypeScript build errors in related API routes
+2. Verifying the error boundary functionality through browser automation
+3. Testing all feature requirements
+
+#### Key Components Verified
+- **Error Boundary**: `/app/dashboard/error.tsx`
+  - `isNetworkError()` function detects network-related errors
+  - Shows "Connection Problem" title for network errors
+  - Shows "Something went wrong" for other errors
+  - Displays friendly user message
+  - Network status indicator (green/red dot)
+  - "Try again" button with loading state
+  - "Back to Dashboard" button for recovery
+  - Technical details expandable (dev mode only)
+
+- **Test Page**: `/app/dashboard/test-error/page.tsx`
+  - Throws simulated network error for testing
+  - Allows verification of error boundary behavior
+
+#### Bug Fixes Applied
+1. `app/api/dashboard/stats/route.ts`:
+   - Fixed TypeScript type for raw SQL result handling
+   - Changed `avgSpreadResult.rows` to proper array cast
+
+2. `app/api/prices/spot/route.ts`:
+   - Fixed undefined `priceColumn` reference
+   - Changed to use `priceColumnRef` from `getPriceColumnRef()` function
+
+3. `components/dashboard/kpi-stats.tsx`:
+   - Fixed null check for `stats.bestSimulationRoi`
+
+#### Verification Results
+- Step 1: Log in as user - PASSED (dev mode bypass)
+- Step 2: Navigate to test-error page - PASSED
+- Step 3: Verify friendly error message is shown - PASSED
+- Step 4: Verify network status indicator - PASSED
+- Step 5: Verify "Try again" button works - PASSED
+- Step 6: Verify "Back to Dashboard" button works - PASSED
+- Step 7: Verify technical details expandable - PASSED
+
+#### Screenshots
+- feature-87-verified.png - Error boundary with network error
+- feature-87-technical-details.png - Expanded technical details
+- feature-87-step1-dashboard.png - Dashboard before error
+
+#### Current Status
+- Feature #87 marked as passing
+- 38/135 features passing (28.1%)
+[Testing] Feature #1 (App loads without errors) verified - still passing
+- Navigated to http://localhost:3000
+- Page rendered correctly with title 'JEPX Shadow Trading'
+- No console errors detected
+- Main content visible: heading, description, Sign in button
+- Screenshot saved: .playwright-mcp/feature-1-landing-page.png
+- No regression detected - feature continues to work correctly
+- Current project status: 38/135 features passing (28.1%)
+
+
+## Session - 2026-01-22 09:45 - Coding Agent (Feature #55)
+
+### Feature #55: Create simulation form loads - COMPLETED
+
+#### Implementation
+- Created /app/dashboard/simulations/new/page.tsx
+- Full simulation creation form with all required fields:
+  - Simulation Name input with placeholder "e.g., Q1 2024 Kyushu Backtest"
+  - Battery Asset dropdown (fetches from /api/assets, shows loading state)
+  - Trading Strategy dropdown (fetches from /api/strategies, shows loading state)
+  - Start Date picker (defaults to 30 days ago)
+  - End Date picker (defaults to today)
+  - Dynamic day count calculator ("Simulation will cover X days of historical data")
+  - Summary preview showing selected options
+  - Cancel button (links to /dashboard/simulations)
+  - Create Simulation button (disabled during loading/submission)
+- Form validation:
+  - Required field validation
+  - Date range validation (start must be before end)
+  - Clear error messages
+- Loading states for async data fetching
+- Error handling with user-friendly messages
+
+#### Verification Steps (All Passed)
+1. Step 1: Navigate to /dashboard/simulations - PASSED
+2. Step 2: Click 'New Simulation' button - PASSED (link present)
+3. Step 3: Verify URL is /dashboard/simulations/new - PASSED
+4. Step 4: Verify name field is present - PASSED (with placeholder)
+5. Step 5: Verify battery asset dropdown is present - PASSED (with loading/select states)
+6. Step 6: Verify strategy dropdown is present - PASSED (with loading/select states)
+7. Step 7: Verify start date picker is present - PASSED (defaults to 30 days ago)
+8. Step 8: Verify end date picker is present - PASSED (defaults to today)
+
+#### Screenshots
+- .playwright-mcp/feature-55-simulation-form-loaded.png - Form with all elements visible
+- .playwright-mcp/feature-55-final-verification.png - Full page verification
+
+#### Technical Notes
+- Uses same pattern as strategies/new and assets/new pages
+- Fetches assets and strategies from APIs for dropdowns
+- Shows helpful "Create one first" links when no assets/strategies exist
+- Day count updates dynamically when dates change
+
+#### Current Status
+- Feature #55 marked as passing
+- Unblocks Feature #56 (User can create and run simulation)
+- Commit: 8b347d0
+
+### Current project status: 38/135 features passing (28.1%)

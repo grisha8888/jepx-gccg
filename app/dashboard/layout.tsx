@@ -41,10 +41,23 @@ function DashboardLayoutContent({
     setIsLoggingOut(true);
     try {
       await signOut();
+      // In dev mode, set logout flag in session storage to prevent re-authentication
+      if (devMode) {
+        sessionStorage.setItem('devModeLoggedOut', 'true');
+      }
+      // Clear authentication state immediately
+      setIsAuthenticated(false);
+      setUserData(null);
+      // Redirect after state is cleared
       router.push('/');
     } catch (error) {
       console.error('Logout failed:', error);
-      // Still redirect on error - better UX
+      // Still clear state and redirect on error - better UX
+      if (devMode) {
+        sessionStorage.setItem('devModeLoggedOut', 'true');
+      }
+      setIsAuthenticated(false);
+      setUserData(null);
       router.push('/');
     }
   };
@@ -54,8 +67,17 @@ function DashboardLayoutContent({
 
   // Check authentication on client side
   React.useEffect(() => {
-    // Skip auth check in dev mode for UI testing
+    // Skip auth check in dev mode for UI testing, but respect logout
     if (devMode) {
+      // Check session storage for logout flag (persists across navigations)
+      const hasLoggedOut = sessionStorage.getItem('devModeLoggedOut');
+      if (hasLoggedOut === 'true') {
+        // User has logged out in dev mode, don't auto-auth
+        setIsAuthenticated(false);
+        setUserData(null);
+        setIsLoading(false);
+        return;
+      }
       setIsAuthenticated(true);
       setUserData({
         name: 'Dev User',

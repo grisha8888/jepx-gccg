@@ -337,9 +337,13 @@ export default function CompareSimulationsPage() {
 
             {/* Total Cycles */}
             <div className="grid grid-cols-3 gap-4 items-center">
-              <div className="text-right font-medium">{sim1.totalCycles?.toFixed(1) ?? '-'}</div>
+              <div className="text-right font-medium">
+                {sim1.totalCycles != null ? Number(sim1.totalCycles).toFixed(1) : '-'}
+              </div>
               <div className="text-center text-sm text-muted-foreground">Total Cycles</div>
-              <div className="text-left font-medium">{sim2.totalCycles?.toFixed(1) ?? '-'}</div>
+              <div className="text-left font-medium">
+                {sim2.totalCycles != null ? Number(sim2.totalCycles).toFixed(1) : '-'}
+              </div>
             </div>
 
             {/* Average Daily P&L */}

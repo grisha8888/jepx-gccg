@@ -13254,3 +13254,4 @@ The demand/page.tsx file existed but wasn't included in the build output.
 
 ## Status: PASSED ✅
 Feature #30 regression fixed and verified working.
+It seems there's a mismatch - the feature marked as passing was about strategy persistence, not re-running simulations. Let me update the progress file with the correct information.

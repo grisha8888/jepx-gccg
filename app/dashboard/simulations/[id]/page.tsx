@@ -127,6 +127,7 @@ export default function SimulationDetailPage() {
   const [isDeleting, setIsDeleting] = React.useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
   const [isExporting, setIsExporting] = React.useState(false);
+  const [isRerunning, setIsRerunning] = React.useState(false);
 
   React.useEffect(() => {
     async function fetchSimulation() {
@@ -226,6 +227,43 @@ export default function SimulationDetailPage() {
     }
   };
 
+  const handleRerun = async () => {
+    if (!simulation) return;
+
+    setIsRerunning(true);
+    try {
+      const response = await fetch(`/api/simulations/${simulationId}/rerun`, {
+        method: 'POST',
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast({
+          title: 'Simulation re-run created',
+          description: data.message || 'A new simulation has been created with the same parameters.',
+        });
+        // Preserve dev parameter if present
+        const isDevMode = new URLSearchParams(window.location.search).has('dev');
+        router.push(isDevMode ? '/dashboard/simulations?dev=true' : '/dashboard/simulations');
+      } else {
+        const errorData = await response.json();
+        toast({
+          variant: 'destructive',
+          title: 'Re-run failed',
+          description: errorData.error || 'Failed to re-run simulation. Please try again.',
+        });
+      }
+    } catch (err) {
+      toast({
+        variant: 'destructive',
+        title: 'Re-run failed',
+        description: 'Failed to re-run simulation. Please try again.',
+      });
+    } finally {
+      setIsRerunning(false);
+    }
+  };
+
   // Prepare chart data from daily results
   const chartData = React.useMemo(() => {
     if (!simulation?.dailyResults) return [];
@@ -310,7 +348,7 @@ export default function SimulationDetailPage() {
             <Button
               variant="outline"
               onClick={handleExport}
-              disabled={isExporting}
+              disabled={isExporting || isRerunning}
               className="gap-2"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -319,6 +357,20 @@ export default function SimulationDetailPage() {
                 <line x1="12" y1="15" x2="12" y2="3" />
               </svg>
               {isExporting ? 'Exporting...' : 'Export CSV'}
+            </Button>
+          )}
+          {!showDeleteConfirm && (
+            <Button
+              variant="default"
+              onClick={handleRerun}
+              disabled={isRerunning || isExporting}
+              className="gap-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M23 4v6h-6M1 20v-6h6" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              {isRerunning ? 'Re-running...' : 'Re-run Simulation'}
             </Button>
           )}
           {!showDeleteConfirm ? (
@@ -333,14 +385,14 @@ export default function SimulationDetailPage() {
               <Button
                 variant="outline"
                 onClick={() => setShowDeleteConfirm(false)}
-                disabled={isDeleting}
+                disabled={isDeleting || isRerunning}
               >
                 Cancel
               </Button>
               <Button
                 variant="destructive"
                 onClick={handleDelete}
-                disabled={isDeleting}
+                disabled={isDeleting || isRerunning}
               >
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
               </Button>

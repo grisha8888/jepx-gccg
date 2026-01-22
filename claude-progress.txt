@@ -1,5 +1,79 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-22 19:00 - Feature #61 Implementation
+
+### Feature #61: AI-generated simulation explanation - PASSED ✅
+
+**Summary:**
+Successfully verified that AI-generated explanations are automatically created and displayed for completed simulations. The feature uses a fallback template-based approach when OPENROUTER_API_KEY is not configured.
+
+**Implementation Details:**
+1. **Generation Flow:**
+   - After simulation completes, `executeAndSaveSimulation()` calls `generateSimulationExplanation()`
+   - Function runs asynchronously (fire and forget) to avoid blocking simulation completion
+   - If successful, explanation is saved to database via `db.update(simulations).set({ aiExplanation })`
+
+2. **Fallback Template Generation:**
+   - Located in `lib/ai-tools.ts` (lines 950-1048)
+   - Generates comprehensive markdown-formatted analysis including:
+     * Overall Performance (P&L, revenue, cost, margins, daily stats)
+     * Strategy Effectiveness (parameters, cycle utilization %)
+     * Asset Utilization (battery specs, efficiency, SOC range, region)
+     * Performance Analysis (profitable vs loss days, best/worst days)
+     * Key Insights (profitability drivers, efficiency impact, win rate)
+     * Recommendations (strategy optimization, cycle utilization improvements)
+
+3. **Database Storage:**
+   - Column: `aiExplanation` (text type) in `simulations` table
+   - API endpoint includes field in GET /api/simulations/[id] response (line 68)
+
+4. **UI Display:**
+   - Simulation detail page (app/dashboard/simulations/[id]/page.tsx)
+   - Lines 666-679: Conditionally renders AI Analysis card if `simulation.aiExplanation` exists
+   - Uses ReactMarkdown for rendering formatted markdown content
+   - Styled with prose classes for readability
+
+**Testing Steps Completed:**
+✅ Step 1: Created new simulation 'FEATURE_61_AI_EXPLANATION_TEST'
+✅ Step 2: Simulation completed successfully (+¥2,614.9 P&L, 30 days)
+✅ Step 3: Verified AI Analysis section displays on results page
+✅ Step 4: Confirmed explanation includes all required sections:
+  - Overall Performance with P&L breakdown
+  - Strategy Effectiveness with parameters
+  - Asset Utilization with battery specs
+  - Performance Analysis with best/worst days
+  - Key Insights with profitability drivers
+  - Recommendations for optimization
+✅ Step 5: Verified explanation references actual simulation data (real P&L, cycles, spreads)
+✅ Step 6: No console errors, clean implementation
+
+**Screenshots:**
+- feature-61-simulations-list.png - Simulations list showing completed test simulation
+- feature-61-simulation-detail.png - Simulation detail page with results
+- feature-61-ai-analysis-section.png - AI Analysis section with full explanation
+
+**Verification Content:**
+The generated explanation includes:
+- "This simulation was profitable with a net P&L of ¥2,614.9 over 30 days"
+- "Profitable Days: 19 (63%)", "Loss Days: 10 (33%)"
+- "Average Peak Spread: ¥26.21/kWh"
+- "Win Rate: 63% of days were profitable"
+- "Consider Adjusting Strategy: The 63% win rate suggests the strategy parameters could be optimized"
+- All data matches actual simulation results
+
+**Notes:**
+- Currently using fallback template generation (OPENROUTER_API_KEY not configured)
+- When API key is available, will use OpenRouter AI for deeper insights
+- Template provides comprehensive analysis with specific numbers and actionable recommendations
+- Feature works end-to-end: generation → storage → retrieval → display
+
+**Progress Update:**
+- **Before:** 128/135 features passing (94.8%)
+- **After:** 129/135 features passing (95.6%)
+- **Change:** +1 feature completed
+
+---
+
 ## Session - 2026-01-22 18:30 - Feature #95 Verification
 
 ### Feature #95: Cannot access other user's simulations - PASSED ✅
@@ -15529,4 +15603,106 @@ Implementation:
 
 Git Commit: 34b2784
 Feature Status: #61 marked as PASSING
+
+
+=== FEATURE #10 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22
+Feature: #10 - Sidebar can be collapsed
+Result: PASSED ✅ (No regression detected)
+
+## Verification Summary
+
+Successfully verified that the navigation sidebar can be toggled between expanded and collapsed states.
+
+## Verification Steps Completed
+
+✅ Step 1: Logged in and navigated to dashboard
+   - Used dev mode login (?dev=true)
+   - Successfully accessed dashboard
+
+✅ Step 2: Verified sidebar is expanded by default
+   - Sidebar shows full navigation with text labels
+   - All items visible: Dashboard, Market Data, Assets, Strategies, Simulations, Settings
+   - "JEPX Trading" branding visible
+   - Collapse button present at bottom
+
+✅ Step 3: Clicked collapse toggle button
+   - Clicked "Collapse" button [ref=e81]
+   - Button responded immediately
+
+✅ Step 4: Verified sidebar collapses
+   - Sidebar collapsed to icon-only state
+   - Text labels hidden
+   - "JEPX Trading" branding hidden
+   - Button text changed to "Expand sidebar"
+
+✅ Step 5: Clicked toggle again to expand
+   - Clicked "Expand sidebar" button [ref=e304]
+   - Button responded immediately
+
+✅ Step 6: Verified sidebar expands
+   - Sidebar expanded back to full state
+   - All text labels visible again
+   - "JEPX Trading" branding visible again
+   - Button text changed back to "Collapse"
+
+## UI/UX Verification
+
+✅ Toggle button state updates correctly (Collapse ↔ Expand sidebar)
+✅ Transition smooth with no visual glitches
+✅ Icons remain visible and clickable in collapsed state
+✅ Main content area adjusts appropriately
+✅ Zero JavaScript console errors
+
+## Test Screenshots
+
+- feature-10-expanded-sidebar.png - Full sidebar with text labels
+- feature-10-collapsed-sidebar.png - Collapsed sidebar with icons only
+
+## Feature Requirements Met
+
+From app_spec.txt Dashboard Layout features:
+✅ Sidebar can be collapsed
+  - Toggle button present and functional
+  - Collapsed state shows icons only
+  - Expanded state shows icons + text
+  - State persists across toggles
+
+## Status: PASSED ✅
+
+Feature #10 shows NO REGRESSION. The sidebar collapse/expand functionality
+is fully implemented and working correctly.
+
+## Progress Update
+
+- **Feature tested:** #10 - Sidebar can be collapsed
+- **Result:** Still passing - no regression found
+- **Progress:** 130/135 features passing (96.3%)
+
+[Testing] Session complete - Feature #10 verified and still passing
+
+=== FEATURE #100 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #100 - Deleting simulation removes daily results
+Status: PASSED ✅
+
+Summary:
+Feature #100 verifies that when a simulation is deleted, all related daily 
+results are automatically removed via PostgreSQL CASCADE DELETE constraint.
+
+Verification Steps Completed:
+✅ Database Schema Verification - CASCADE delete constraint exists
+✅ Functional Testing - Created test simulation with 3 daily results, deleted, verified all removed
+✅ Data Integrity Verification - No orphaned records found
+
+Technical Details:
+- Schema: lib/db/schema.ts:189 with onDelete: cascade
+- API: app/api/simulations/[id]/route.ts:232-234
+
+Test Results:
+- Before deletion: 1 simulation, 3 daily results
+- After deletion: 0 simulations, 0 daily results
+- Orphaned records: 0
+
+Feature #100 Status: PASSED ✅
 

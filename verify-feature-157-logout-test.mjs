@@ -15,7 +15,9 @@ async function testLogoutAndLoginAgain() {
   });
 
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 720 }
+    viewport: { width: 1280, height: 720 },
+    // Clear all cookies and storage to start fresh
+    storageState: undefined
   });
 
   const page = await context.newPage();
@@ -43,14 +45,12 @@ async function testLogoutAndLoginAgain() {
 
     console.log('\n📋 Step 2: Look for logout button');
 
-    // Try multiple selectors for logout button
+    // Try multiple selectors for logout button (Logout is the actual text)
     const logoutSelectors = [
+      'button:has-text("Logout")',      // Main one from dashboard layout
       'button:has-text("Log out")',
       'button:has-text("Sign out")',
-      'button:has-text("Logout")',
       '[data-testid="logout-button"]',
-      'a:has-text("Log out")',
-      'a:has-text("Sign out")',
     ];
 
     let logoutButton = null;

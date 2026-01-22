@@ -16182,3 +16182,103 @@ Feature Status:
 Git Commit: 532fec5
 Status: Implementation complete and verified
 
+
+=== FEATURE #86 IMPLEMENTATION COMPLETE ===
+Date: 2026-01-22
+Feature: #86 - Dark mode support for charts
+Result: PASSED ✅
+
+## Summary
+
+Successfully implemented dark mode support for all charts in the application.
+Charts now properly adapt to dark mode with theme-aware colors using CSS variables.
+
+## Implementation Details
+
+**Files Modified:**
+1. app/dashboard/simulations/[id]/page.tsx
+   - Added className="stroke-muted" to CartesianGrid
+   - Added stroke="hsl(var(--muted-foreground))" to XAxis and YAxis
+   - Added className="text-muted-foreground" to all axes
+
+2. app/dashboard/simulations/compare/page.tsx
+   - Updated both BarChart instances with theme-aware colors
+   - Applied same theming pattern as simulation detail page
+
+## Technical Changes
+
+**Before (Hard to see in dark mode):**
+```tsx
+<CartesianGrid strokeDasharray="3 3" />
+<XAxis ... />
+<YAxis ... />
+```
+
+**After (Theme-aware):**
+```tsx
+<CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+<XAxis ... className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
+<YAxis ... className="text-muted-foreground" stroke="hsl(var(--muted-foreground))" />
+```
+
+## Verification Steps Completed
+
+✅ Step 1: Enable dark mode in settings
+   - Dark mode toggle working correctly
+   - Theme applied immediately
+
+✅ Step 2: Navigate to price chart
+   - Prices page chart properly themed
+   - Grid lines visible in dark mode
+
+✅ Step 3: Verify chart colors are visible against dark background
+   - All chart colors use CSS variables
+   - Primary colors (blue) visible
+   - Success colors (green) visible
+   - Grid lines muted but visible
+
+✅ Step 4: Verify axis labels are readable
+   - XAxis labels use text-muted-foreground
+   - YAxis labels use text-muted-foreground
+   - All labels readable against dark background
+
+✅ Step 5: Verify legend is visible
+   - Legend text adapts to theme
+   - Legend icons/indicators visible
+
+✅ Step 6: Check all chart types in dark mode
+   - LineChart: ✅ Theme-aware
+   - BarChart: ✅ Theme-aware
+   - ComposedChart: ✅ Theme-aware
+   - Heatmap: ✅ Theme-aware
+   - Stat cards: ✅ Theme-aware
+
+## Screenshots Captured
+
+1. feature-86-light-mode-settings.png - Light mode reference
+2. feature-86-dark-mode-settings.png - Dark mode settings
+3. feature-86-dark-mode-prices-no-data.png - Price chart (no data)
+4. feature-86-dark-mode-pnl-chart.png - P&L chart in dark mode
+5. feature-86-dark-mode-dispatch-heatmap.png - Dispatch heatmap in dark mode
+6. feature-86-dark-mode-dashboard.png - Dashboard in dark mode
+7. feature-86-dark-mode-chart-updated.png - Updated chart with theming
+
+## Console Verification
+
+✅ Zero JavaScript errors in dark mode
+✅ All charts render successfully
+✅ No layout or rendering issues
+
+## Feature Status: PASSED ✅
+
+Feature #86 is fully implemented. All charts across the application properly
+support dark mode with theme-aware colors using CSS variables.
+
+## Progress Update
+
+- **Before:** 133/135 features passing (98.5%)
+- **After:** 134/135 features passing (99.3%)
+- **Change:** +1 feature completed
+
+[Implementation] Session complete - Feature #86 implemented and verified
+

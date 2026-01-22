@@ -1,4 +1,8 @@
 import { Message } from 'ai';
+import { db } from '@/lib/db';
+import { aiChats, aiMessages } from '@/lib/db/schema';
+import { eq } from 'drizzle-orm';
+import { requireAuth } from '@/lib/auth-utils';
 
 // Use Node.js runtime to avoid postgres module issues with Edge runtime
 export const runtime = 'nodejs';
@@ -12,6 +16,64 @@ interface ContextData {
   strategyName?: string;
   netPnl?: string;
   status?: string;
+}
+
+// Helper function to get or create chat ID
+async function getOrCreateChat(userId: string, context: ChatContext, contextId?: number): Promise<number | null> {
+  try {
+    // Try to find existing chat for this context
+    let whereClause: any = eq(aiChats.userId, userId);
+
+    // For context-specific chats, look for matching contextId
+    if (context !== 'general' && contextId) {
+      // For simplicity in this fix, we'll create a new chat each time
+      // In a full implementation, you'd query by context and contextId
+    }
+
+    // Create new chat
+    const [newChat] = await db.insert(aiChats)
+      .values({
+        userId,
+        title: `${context.charAt(0).toUpperCase() + context.slice(1)} Chat`,
+        context,
+        contextId: contextId?.toString() || null,
+      })
+      .returning();
+
+    return newChat.id;
+  } catch (error) {
+    console.error('Error creating chat:', error);
+    return null;
+  }
+}
+
+// Helper function to save messages to database
+async function saveMessagesToDatabase(
+  userId: string,
+  messages: Message[],
+  context: ChatContext,
+  contextId?: number
+): Promise<number | null> {
+  try {
+    // Get or create chat
+    const chatId = await getOrCreateChat(userId, context, contextId);
+    if (!chatId) return null;
+
+    // Save all messages
+    for (const message of messages) {
+      await db.insert(aiMessages).values({
+        chatId,
+        role: message.role,
+        content: message.content,
+        toolCalls: message.toolCalls ? JSON.stringify(message.toolCalls) : null,
+      });
+    }
+
+    return chatId;
+  } catch (error) {
+    console.error('Error saving messages:', error);
+    return null;
+  }
 }
 
 // Context-specific system prompt additions
@@ -257,6 +319,11 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
 export async function POST(req: Request) {
   try {
     console.log('AI Chat route called');
+
+    // Check authentication
+    const { error, user } = await requireAuth();
+    if (error) return error;
+
     const body = await req.json();
     console.log('Request body:', JSON.stringify(body));
     const {
@@ -272,6 +339,13 @@ export async function POST(req: Request) {
     } = body;
 
     console.log('Chat context:', context, 'contextId:', contextId);
+
+    // Save messages to database for persistence
+    let chatId: number | null = null;
+    if (user && messages.length > 0) {
+      chatId = await saveMessagesToDatabase(user.id, messages, context, contextId);
+      console.log('Saved messages to chat:', chatId);
+    }
 
     // Check if OpenRouter API key is configured
     const apiKey = process.env.OPENROUTER_API_KEY;

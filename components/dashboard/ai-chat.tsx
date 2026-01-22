@@ -59,6 +59,7 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
   const storageKey = `chat-input-${context}-${contextId || 'default'}`;
 
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
+  const [currentChatId, setCurrentChatId] = React.useState<number | null>(null);
 
   const {
     messages,
@@ -79,6 +80,25 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
     },
     onError: (error) => {
       console.error('Chat error:', error);
+    },
+    onFinish: async (message, options) => {
+      // After each message exchange, try to get the latest chat ID
+      // The backend saves messages, so we should fetch the chat list to get the ID
+      try {
+        const response = await fetch('/api/ai/chats');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.chats && data.chats.length > 0) {
+            // Get the most recent chat for this context
+            const recentChat = data.chats.find((c: any) => c.context === context);
+            if (recentChat) {
+              setCurrentChatId(recentChat.id);
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch chat ID:', err);
+      }
     },
   });
 
@@ -159,8 +179,27 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
   };
 
   // Clear chat handler
-  const handleClearChat = () => {
+  const handleClearChat = async () => {
+    // If we have a chat ID, delete it from the database
+    if (currentChatId) {
+      try {
+        const response = await fetch(`/api/ai/chats/${currentChatId}`, {
+          method: 'DELETE',
+        });
+
+        if (response.ok) {
+          console.log('Chat deleted from database:', currentChatId);
+        } else {
+          console.error('Failed to delete chat:', await response.text());
+        }
+      } catch (error) {
+        console.error('Error deleting chat:', error);
+      }
+    }
+
+    // Clear local state
     setMessages([]);
+    setCurrentChatId(null);
     setShowClearConfirm(false);
     toast({
       title: 'Chat cleared',

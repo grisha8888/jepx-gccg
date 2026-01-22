@@ -15927,3 +15927,82 @@ Feature #59 is fully implemented and working correctly.
 
 [Verification] Session complete - Feature #59 verified and passing
 
+
+=== FEATURE #85 VERIFICATION COMPLETE ===
+Date: 2026-01-22
+Feature: #85 - Charts are responsive
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that all charts in the application are responsive and resize appropriately 
+across different screen sizes (desktop, tablet, and mobile).
+
+## Implementation Verified
+
+All chart pages use ResponsiveContainer from Recharts:
+- app/dashboard/prices/page.tsx - Price charts (line, area, composed)
+- app/dashboard/demand/page.tsx - Demand line charts and bar charts
+- app/dashboard/weather/page.tsx - Temperature line charts
+- app/dashboard/simulations/[id]/page.tsx - P&L line charts
+
+## Verification Steps Completed
+
+✅ Prices page chart tested at desktop (1280x720), tablet (768x1024), mobile (375x667)
+✅ Weather page chart tested at all screen sizes
+✅ Simulation P&L chart tested at all screen sizes
+✅ Charts scale properly when browser window resizes
+✅ Chart axes adjust to container width
+✅ Labels remain readable at all sizes
+✅ No JavaScript errors related to chart responsiveness
+✅ All charts use ResponsiveContainer with width="100%" height="100%"
+
+## Technical Implementation
+
+Recharts ResponsiveContainer provides responsive chart behavior:
+```tsx
+<ResponsiveContainer width="100%" height="100%">
+  <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+    {/* Chart content */}
+  </LineChart>
+</ResponsiveContainer>
+```
+
+The parent container uses a fixed height (e.g., `h-80` = 320px) which the ResponsiveContainer 
+fills completely and responds to width changes.
+
+## Test Screenshots
+
+- feature-85-prices-desktop.png - Price chart at desktop size
+- feature-85-prices-tablet.png - Price chart at tablet size
+- feature-85-prices-mobile.png - Price chart at mobile size
+- feature-85-weather-desktop.png - Weather chart at desktop size
+- feature-85-weather-tablet.png - Weather chart at tablet size
+- feature-85-weather-mobile.png - Weather chart at mobile size
+- feature-85-simulation-desktop.png - P&L chart at desktop size
+- feature-85-simulation-tablet.png - P&L chart at tablet size
+- feature-85-simulation-mobile.png - P&L chart at mobile size
+
+## Feature Requirements Met
+
+From app_spec.txt Charts and Visualization features:
+✅ Responsive chart sizing - Charts resize to fit container width
+✅ Charts work across desktop, tablet, and mobile viewports
+✅ No layout issues or overlapping labels at different sizes
+
+## Status: PASSED ✅
+
+Feature #85 shows ALL CHARTS are fully responsive using Recharts ResponsiveContainer.
+
+## Progress Update
+
+- **Before:** 131/135 features passing (97.0%)
+- **After:** 132/135 features passing (97.8%)
+- **Change:** +1 feature completed
+
+## Git Commit
+
+5ccd1b2 - "Feature #85: Charts are responsive - VERIFIED PASSING ✅"
+
+[Implementation] Session complete - Feature #85 verified and passing
+

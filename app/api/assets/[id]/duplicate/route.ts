@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { batteryAssets } from '@/lib/db/schema';
 import { eq, and } from 'drizzle-orm';
-import { requireAuth } from '@/lib/auth/utils';
+import { requireAuth } from '@/lib/auth-utils';
 
 interface RouteContext {
   params: Promise<{ id: string }>;

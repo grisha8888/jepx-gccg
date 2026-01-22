@@ -333,8 +333,8 @@ export default function PricesPage() {
   }, [priceData, resolution]);
 
   // Custom tooltip formatter
-  const formatPrice = (value: number | null) => {
-    if (value === null) return '--';
+  const formatPrice = (value: number | null | undefined) => {
+    if (value === null || value === undefined) return '--';
     return `${value.toFixed(2)}`;
   };
 

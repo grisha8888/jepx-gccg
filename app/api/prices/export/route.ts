@@ -71,9 +71,17 @@ export async function GET(request: NextRequest) {
       const rows = data.map((row) => {
         const price = row.price ? parseFloat(row.price).toFixed(2) : '';
         const volume = row.volume ? row.volume.toString() : '';
+        // Format datetime as ISO string
+        const datetimeStr = row.datetime instanceof Date
+          ? row.datetime.toISOString()
+          : String(row.datetime);
+        // Format date as YYYY-MM-DD
+        const dateStr = row.date instanceof Date
+          ? row.date.toISOString().split('T')[0]
+          : String(row.date);
         return [
-          row.datetime,
-          row.date,
+          datetimeStr,
+          dateStr,
           row.periodId,
           price,
           volume,
@@ -99,8 +107,12 @@ export async function GET(request: NextRequest) {
       // Generate CSV for daily data
       const headers = ['Date', 'Avg Price (JPY/kWh)', 'Min Price (JPY/kWh)', 'Max Price (JPY/kWh)', 'Volume (MWh)'];
       const rows = data.map((row) => {
+        // Format date as YYYY-MM-DD
+        const dateStr = row.date instanceof Date
+          ? row.date.toISOString().split('T')[0]
+          : String(row.date);
         return [
-          row.date,
+          dateStr,
           row.avgPrice || '',
           row.minPrice || '',
           row.maxPrice || '',

@@ -3,6 +3,26 @@ import { spotPrices } from '@/lib/db/schema';
 import { desc, sql, and, gte, lte, eq } from 'drizzle-orm';
 
 /**
+ * Helper function to get the price column for a given region
+ * This provides type-safe access to dynamic price columns
+ */
+function getPriceColumn(region: string): any {
+  const columns: Record<string, any> = {
+    system: spotPrices.systemPrice,
+    hokkaido: spotPrices.hokkaidoPrice,
+    tohoku: spotPrices.tohokuPrice,
+    tokyo: spotPrices.tokyoPrice,
+    chuubu: spotPrices.chuubuPrice,
+    hokuriku: spotPrices.hokurikuPrice,
+    kansai: spotPrices.kansaiPrice,
+    chuugoku: spotPrices.chuugokuPrice,
+    shikoku: spotPrices.shikokuPrice,
+    kyushu: spotPrices.kyushuPrice,
+  };
+  return columns[region];
+}
+
+/**
  * AI Tool: Get Spot Prices
  *
  * This tool allows the AI to query historical JEPX spot prices
@@ -262,7 +282,7 @@ export async function findSimilarDays(params: FindSimilarDaysParams = {}): Promi
     }
 
     // If no target date provided, use the most recent date with data
-    let actualTargetDate = targetDate;
+    let actualTargetDate: string;
     if (!targetDate) {
       const recentData = await db
         .select({ date: spotPrices.date })
@@ -274,14 +294,23 @@ export async function findSimilarDays(params: FindSimilarDaysParams = {}): Promi
         return { success: false, error: 'No price data found in database' };
       }
       actualTargetDate = recentData[0].date;
+    } else {
+      actualTargetDate = targetDate;
     }
 
     // Get target day's price data
-    const priceColumnKey = `${region}Price` as keyof typeof spotPrices;
+    const priceColumn = getPriceColumn(region);
+    if (!priceColumn) {
+      return {
+        success: false,
+        error: `Invalid region column: ${region}`,
+      };
+    }
+
     const targetDayData = await db
       .select({
         date: spotPrices.date,
-        price: spotPrices[priceColumnKey],
+        price: priceColumn,
       })
       .from(spotPrices)
       .where(eq(spotPrices.date, actualTargetDate))
@@ -306,7 +335,7 @@ export async function findSimilarDays(params: FindSimilarDaysParams = {}): Promi
     const allPrices = await db
       .select({
         date: spotPrices.date,
-        price: spotPrices[priceColumnKey],
+        price: priceColumn,
       })
       .from(spotPrices)
       .where(sql`${spotPrices.date} != ${actualTargetDate}`)

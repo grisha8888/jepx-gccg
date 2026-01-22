@@ -81,6 +81,15 @@ The Kyushu region often has the largest spreads due to significant solar capacit
 
 Monitor the spread between these periods to maximize arbitrage profit.`,
 
+  similar: `**Finding Similar Days**
+
+Based on historical price data analysis, I can identify days with similar price patterns. The system looks for days where:
+- Price levels are within a similar range
+- Spread patterns match
+- Regional price relationships are consistent
+
+*Note: AI API key is not configured. This is a simulated response. Configure OPENROUTER_API_KEY in .env for full pattern matching capabilities with the find_similar_days tool.*`,
+
   default: `I'm the JEPX Shadow Trading AI Assistant. I can help you understand:
 
 - **Market Data**: JEPX spot prices, regional demand patterns
@@ -170,6 +179,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     if (lowerMessage.includes('charg') || lowerMessage.includes('hour') || lowerMessage.includes('best time')) {
       return FALLBACK_RESPONSES.charging;
     }
+    if (lowerMessage.includes('similar') || lowerMessage.includes('pattern match') || lowerMessage.includes('comparable')) {
+      return FALLBACK_RESPONSES.similar;
+    }
     return FALLBACK_RESPONSES.default;
   }
 
@@ -181,6 +193,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     if (lowerMessage.includes('improve') || lowerMessage.includes('better') || lowerMessage.includes('optimize')) {
       return CONTEXT_FALLBACK_RESPONSES.simulation.improve;
     }
+    if (lowerMessage.includes('similar') || lowerMessage.includes('pattern match')) {
+      return FALLBACK_RESPONSES.similar;
+    }
     return CONTEXT_FALLBACK_RESPONSES.simulation.default;
   }
 
@@ -191,6 +206,9 @@ function getFallbackResponse(userMessage: string, context: ChatContext = 'genera
     }
     if (lowerMessage.includes('region') || lowerMessage.includes('best') || lowerMessage.includes('compare')) {
       return CONTEXT_FALLBACK_RESPONSES.analysis.regions;
+    }
+    if (lowerMessage.includes('similar') || lowerMessage.includes('pattern match')) {
+      return FALLBACK_RESPONSES.similar;
     }
     return CONTEXT_FALLBACK_RESPONSES.analysis.default;
   }
@@ -249,7 +267,7 @@ export async function POST(req: Request) {
     // If API key is configured, use OpenRouter
     const { streamText } = await import('ai');
     const { openrouter, DEFAULT_MODEL, SYSTEM_PROMPT } = await import('@/lib/ai');
-    const { getSpotPrices, formatPriceDataForAI } = await import('@/lib/ai-tools');
+    const { getSpotPrices, formatPriceDataForAI, findSimilarDays, formatSimilarDaysForAI } = await import('@/lib/ai-tools');
     const { z } = await import('zod');
 
     // Build context-aware system prompt
@@ -279,6 +297,23 @@ export async function POST(req: Request) {
               return formatPriceDataForAI(result.data, result.summary, params.region || 'kyushu');
             }
             return result.error || 'Failed to fetch price data';
+          },
+        },
+        find_similar_days: {
+          description: 'Find days with similar price patterns to a target date. Use this when users ask about similar days, pattern matching, or finding comparable trading days.',
+          parameters: z.object({
+            targetDate: z.string().optional().describe('Target date in ISO format (YYYY-MM-DD). If not provided, uses the most recent day.'),
+            region: z.enum(['system', 'hokkaido', 'tohoku', 'tokyo', 'chuubu', 'hokuriku', 'kansai', 'chuugoku', 'shikoku', 'kyushu']).optional().default('kyushu'),
+            limit: z.number().optional().default(5).describe('Maximum number of similar days to return'),
+            tolerance: z.number().optional().default(5).describe('Price difference tolerance in JPY for similarity'),
+          }),
+          execute: async (params: any) => {
+            console.log('Executing find_similar_days with params:', params);
+            const result = await findSimilarDays(params);
+            if (result.success && result.similarDays && result.targetDate && result.targetDayStats) {
+              return formatSimilarDaysForAI(result.similarDays, result.targetDate, result.targetDayStats);
+            }
+            return result.error || 'Failed to find similar days';
           },
         },
       },

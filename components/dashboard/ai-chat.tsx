@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { MessageSquare, Send, Sparkles, Bot, User, AlertCircle, RefreshCw, BarChart3, LineChart, Zap, Copy, Check } from 'lucide-react';
+import { MessageSquare, Send, Sparkles, Bot, User, AlertCircle, RefreshCw, BarChart3, LineChart, Zap, Copy, Check, Trash2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { useToast } from '@/components/ui/use-toast';
 
@@ -58,6 +58,8 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
   // Storage key for persisting chat input
   const storageKey = `chat-input-${context}-${contextId || 'default'}`;
 
+  const [showClearConfirm, setShowClearConfirm] = React.useState(false);
+
   const {
     messages,
     input,
@@ -67,6 +69,7 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
     error,
     setInput,
     reload,
+    setMessages,
   } = useChat({
     api: '/api/ai/chat',
     body: {
@@ -155,6 +158,17 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
     }
   };
 
+  // Clear chat handler
+  const handleClearChat = () => {
+    setMessages([]);
+    setShowClearConfirm(false);
+    toast({
+      title: 'Chat cleared',
+      description: 'Conversation has been cleared.',
+      duration: 2000,
+    });
+  };
+
   return (
     <Card className="flex flex-col h-[500px]">
       <CardHeader className="pb-3">
@@ -163,10 +177,43 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
             <MessageSquare className="h-5 w-5 text-primary" />
             <CardTitle className="text-lg">AI Assistant</CardTitle>
           </div>
-          <Badge variant="secondary" className={`flex items-center gap-1 ${contextConfig.color}`}>
-            <ContextIcon className="h-3 w-3" />
-            <span className="text-xs">{contextConfig.label}</span>
-          </Badge>
+          <div className="flex items-center gap-2">
+            <Badge variant="secondary" className={`flex items-center gap-1 ${contextConfig.color}`}>
+              <ContextIcon className="h-3 w-3" />
+              <span className="text-xs">{contextConfig.label}</span>
+            </Badge>
+            {messages.length > 0 && !showClearConfirm && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setShowClearConfirm(true)}
+                className="h-7 w-7 p-0"
+                title="Clear chat"
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
+            )}
+            {showClearConfirm && (
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setShowClearConfirm(false)}
+                  className="h-7 px-2 text-xs"
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="destructive"
+                  size="sm"
+                  onClick={handleClearChat}
+                  className="h-7 px-2 text-xs"
+                >
+                  Clear
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
         <CardDescription>
           {context === 'simulation' && contextData?.simulationName

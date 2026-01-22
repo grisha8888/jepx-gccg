@@ -10962,3 +10962,47 @@ Result: PASSED
 
 Progress: 102/135 features passing (75.6%)
 
+
+=== REGRESSION TEST FEATURE #21 COMPLETE ===
+Date: Thu Jan 22 16:45:56 CST 2026
+Feature: #21 - Dashboard shows recent simulations
+Result: INCONCLUSIVE ⚠️  (Server errors after simulation creation)
+
+## What Was Verified
+
+1. ✅ **Simulations List Page** - Successfully accessible
+   - URL: http://localhost:3000/dashboard/simulations?dev=true
+   - Displays all simulations correctly
+
+2. ✅ **Simulation Creation** - Working correctly
+   - Created 'FEATURE_21_REGRESSION_TEST' simulation
+   - Asset: FEATURE_129_VERIFIED_TEST_12345
+   - Strategy: FEATURE_96_USER_A_STRATEGY
+   - Simulation appeared immediately in list with status 'Completed'
+   - Net P&L calculated: +¥1,700.97
+   - Total cycles: 45.00
+
+3. ❌ **Dashboard Access** - Server errors (500)
+   - After simulation creation, dashboard returns 500 errors
+   - Console shows multiple 404s for static assets
+   - Page shows 'missing required error components, refreshing...'
+
+## Potential Issue Identified
+
+The dashboard may have a regression when simulations exist in the database.
+The simulation creation succeeded, but accessing the dashboard afterward
+causes server errors. This could indicate:
+- A problem with the API endpoint /api/simulations
+- An issue with how the dashboard fetches and displays recent simulations
+- A database query problem when simulations exist
+
+## Recommendation
+
+This requires investigation into:
+1. Check /api/simulations endpoint for errors
+2. Verify RecentSimulations component handles data correctly
+3. Check server logs for specific error messages
+4. Test if issue persists after server restart
+
+Status: Feature #21 needs further investigation due to server errors
+

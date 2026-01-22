@@ -943,6 +943,111 @@ export function formatSimulationResultsForAI(
 }
 
 /**
+ * Generate a fallback explanation for simulation results (without AI)
+ *
+ * This function creates a template-based analysis when AI API is not available.
+ */
+function generateFallbackExplanation(context: any): string {
+  const { simulation, asset, strategy, bestDay, worstDay } = context;
+
+  const isProfitable = simulation.netPnl > 0;
+  const profitMargin = simulation.totalRevenue > 0
+    ? ((simulation.netPnl / simulation.totalRevenue) * 100).toFixed(1)
+    : '0.0';
+
+  let explanation = `# Simulation Analysis: ${simulation.name}\n\n`;
+
+  // Overall Performance
+  explanation += `## Overall Performance\n\n`;
+  explanation += `This simulation **${isProfitable ? 'was profitable' : 'resulted in a loss'}** with a net P&L of **¥${simulation.netPnl.toLocaleString()}** over ${simulation.daysSimulated} days.\n\n`;
+  explanation += `- **Total Revenue**: ¥${simulation.totalRevenue.toLocaleString()}\n`;
+  explanation += `- **Total Cost**: ¥${simulation.totalCost.toLocaleString()}\n`;
+  explanation += `- **Profit Margin**: ${profitMargin}%\n`;
+  explanation += `- **Average Daily P&L**: ¥${simulation.avgDailyPnl.toLocaleString()}\n`;
+  explanation += `- **Total Cycles**: ${simulation.totalCycles.toFixed(1)} (${(simulation.totalCycles / simulation.daysSimulated).toFixed(1)} cycles/day)\n\n`;
+
+  // Strategy Effectiveness
+  explanation += `## Strategy Effectiveness\n\n`;
+  explanation += `The **${strategy.name}** strategy (${strategy.type}) was used with:\n`;
+  explanation += `- **Min Spread Threshold**: ¥${strategy.minSpreadThreshold}/kWh\n`;
+  explanation += `- **Charge Window**: ${strategy.chargeWindow}\n`;
+  explanation += `- **Discharge Window**: ${strategy.dischargeWindow}\n`;
+  explanation += `- **Max Cycles/Day**: ${strategy.maxCyclesPerDay}\n\n`;
+  explanation += `The simulation completed ${simulation.totalCycles.toFixed(1)} cycles, achieving **${((simulation.totalCycles / (simulation.daysSimulated * strategy.maxCyclesPerDay)) * 100).toFixed(0)}%** of the maximum possible cycles.\n\n`;
+
+  // Asset Utilization
+  explanation += `## Asset Utilization\n\n`;
+  explanation += `**${asset.name}** specifications:\n`;
+  explanation += `- **Power Capacity**: ${asset.powerCapacityMw} MW\n`;
+  explanation += `- **Energy Capacity**: ${asset.energyCapacityMwh} MWh\n`;
+  explanation += `- **Duration**: ${asset.durationHours} hours\n`;
+  explanation += `- **Round-Trip Efficiency**: ${(asset.efficiency * 100).toFixed(1)}%\n`;
+  explanation += `- **SOC Range**: ${asset.socRange}\n`;
+  explanation += `- **Region**: ${asset.region}\n\n`;
+
+  // Performance Analysis
+  explanation += `## Performance Analysis\n\n`;
+  explanation += `### Profitable vs Loss Days\n`;
+  explanation += `- **Profitable Days**: ${simulation.profitableDays} (${((simulation.profitableDays / simulation.daysSimulated) * 100).toFixed(0)}%)\n`;
+  explanation += `- **Loss Days**: ${simulation.lossDays} (${((simulation.lossDays / simulation.daysSimulated) * 100).toFixed(0)}%)\n`;
+  explanation += `- **Average Peak Spread**: ¥${simulation.avgSpread.toFixed(2)}/kWh\n\n`;
+
+  if (bestDay) {
+    explanation += `### Best Day: ${bestDay.date}\n`;
+    explanation += `- **P&L**: ¥${bestDay.pnl.toLocaleString()}\n`;
+    explanation += `- **Peak Spread**: ¥${bestDay.spread.toFixed(2)}/kWh\n`;
+    explanation += `- **Cycles Used**: ${bestDay.cycles}\n\n`;
+  }
+
+  if (worstDay) {
+    explanation += `### Worst Day: ${worstDay.date}\n`;
+    explanation += `- **P&L**: ¥${worstDay.pnl.toLocaleString()}\n`;
+    explanation += `- **Peak Spread**: ¥${worstDay.spread.toFixed(2)}/kWh\n`;
+    explanation += `- **Cycles Used**: ${worstDay.cycles}\n\n`;
+  }
+
+  // Key Insights
+  explanation += `## Key Insights\n\n`;
+
+  if (isProfitable) {
+    explanation += `- **Profitability Driver**: The average spread of ¥${simulation.avgSpread.toFixed(2)}/kWh ${simulation.avgSpread > strategy.minSpreadThreshold ? 'exceeded' : 'met'} the minimum threshold of ¥${strategy.minSpreadThreshold}/kWh\n`;
+    explanation += `- **Efficiency Impact**: The ${(asset.efficiency * 100).toFixed(1)}% round-trip efficiency reduced potential revenue by approximately ¥${(simulation.totalRevenue * (1 - asset.efficiency)).toLocaleString()}\n`;
+  } else {
+    explanation += `- **Loss Cause**: The simulation may have experienced spreads below the threshold or high charging costs\n`;
+    explanation += `- **Efficiency Loss**: ${(1 - asset.efficiency) * 100}% of energy was lost to round-trip efficiency\n`;
+  }
+
+  const winRate = (simulation.profitableDays / simulation.daysSimulated) * 100;
+  explanation += `- **Win Rate**: ${winRate.toFixed(0)}% of days were profitable\n\n`;
+
+  // Recommendations
+  explanation += `## Recommendations\n\n`;
+
+  if (winRate < 70) {
+    explanation += `- **Consider Adjusting Strategy**: The ${winRate.toFixed(0)}% win rate suggests the strategy parameters could be optimized\n`;
+  }
+
+  if (simulation.avgSpread < strategy.minSpreadThreshold * 1.5) {
+    explanation += `- **Monitor Spread Conditions**: Current spreads are close to the minimum threshold. Consider increasing the threshold during low-volatility periods\n`;
+  }
+
+  const cycleUtilization = (simulation.totalCycles / (simulation.daysSimulated * strategy.maxCyclesPerDay)) * 100;
+  if (cycleUtilization < 80) {
+    explanation += `- **Increase Cycle Utilization**: Only ${cycleUtilization.toFixed(0)}% of possible cycles were used. Consider widening charge/discharge windows\n`;
+  }
+
+  if (!isProfitable) {
+    explanation += `- **Review Asset Configuration**: The current efficiency and capacity may not be optimal for the market conditions\n`;
+    explanation += `- **Consider Different Region**: ${asset.region} market conditions may not be ideal for arbitrage\n`;
+  }
+
+  explanation += `\n---\n\n`;
+  explanation += `*Note: This analysis was generated automatically. Configure OPENROUTER_API_KEY for AI-powered insights with deeper pattern analysis and personalized recommendations.*`;
+
+  return explanation;
+}
+
+/**
  * Generate AI-powered explanation for a simulation
  *
  * This function creates a comprehensive analysis of simulation results
@@ -1109,6 +1214,15 @@ export async function generateSimulationExplanation(
           }
         : null,
     };
+
+    // Check if OpenRouter API key is available
+    const hasApiKey = process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim() !== '';
+
+    if (!hasApiKey) {
+      // Fallback: Generate a template-based explanation without AI
+      const explanation = generateFallbackExplanation(context);
+      return { success: true, explanation };
+    }
 
     // Import OpenAI for generating explanation
     const { openrouter } = await import('@/lib/ai');

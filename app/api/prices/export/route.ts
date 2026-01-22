@@ -76,9 +76,11 @@ export async function GET(request: NextRequest) {
           ? row.datetime.toISOString()
           : new Date(row.datetime).toISOString();
         // Format date as YYYY-MM-DD
-        const dateStr = row.date instanceof Date
-          ? row.date.toISOString().split('T')[0]
-          : new Date(row.date).toISOString().split('T')[0];
+        let dateStr = '';
+        if (row.date) {
+          const dateObj = typeof row.date === 'string' ? new Date(row.date) : row.date;
+          dateStr = dateObj.toISOString().split('T')[0];
+        }
         return [
           datetimeStr,
           dateStr,
@@ -108,9 +110,11 @@ export async function GET(request: NextRequest) {
       const headers = ['Date', 'Avg Price (JPY/kWh)', 'Min Price (JPY/kWh)', 'Max Price (JPY/kWh)', 'Volume (MWh)'];
       const rows = data.map((row) => {
         // Format date as YYYY-MM-DD - Drizzle returns Date objects
-        const dateStr = row.date instanceof Date
-          ? row.date.toISOString().split('T')[0]
-          : new Date(row.date).toISOString().split('T')[0];
+        let dateStr = '';
+        if (row.date) {
+          const dateObj = typeof row.date === 'string' ? new Date(row.date) : row.date;
+          dateStr = dateObj.toISOString().split('T')[0];
+        }
         return [
           dateStr,
           row.avgPrice || '',

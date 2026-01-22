@@ -27,12 +27,12 @@ export default function Home() {
     const result = await signIn.social({
       provider: 'google',
       callbackURL: '/dashboard',
-    });
+    }) as any;
 
     // better-auth returns {data, error} - check if there's an error
     if (result.error) {
       console.error('Sign in error:', result.error);
-      const errorMessage = result.error?.message || typeof result.error === 'string' ? result.error : 'An error occurred during sign in. Please try again.';
+      const errorMessage = result.error?.message || (typeof result.error === 'string' ? result.error : 'An error occurred during sign in. Please try again.');
       toast({
         variant: 'destructive',
         title: 'Sign in failed',

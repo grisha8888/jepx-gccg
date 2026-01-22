@@ -432,11 +432,6 @@ export default function StrategyDetailPage() {
 
       {/* View Mode Details */}
       {!isEditing && (
-          </span>
-        </div>
-      </div>
-
-      {/* Strategy Details */}
       <div className="grid gap-6 md:grid-cols-2">
         {/* Basic Information */}
         <Card>
@@ -571,22 +566,22 @@ export default function StrategyDetailPage() {
             )}
           </CardContent>
         </Card>
-      </div>
 
-      {/* Advanced Configuration (if exists) */}
-      {strategy.configJson && Object.keys(strategy.configJson).length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Advanced Configuration</CardTitle>
-            <CardDescription>Custom strategy parameters</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <pre className="p-4 bg-muted rounded-md overflow-auto text-sm font-mono">
-              {JSON.stringify(strategy.configJson, null, 2)}
-            </pre>
-          </CardContent>
-        </Card>
-      )}
+        {/* Advanced Configuration (if exists) */}
+        {strategy.configJson && Object.keys(strategy.configJson).length > 0 && (
+          <Card className="md:col-span-2">
+            <CardHeader>
+              <CardTitle>Advanced Configuration</CardTitle>
+              <CardDescription>Custom strategy parameters</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <pre className="p-4 bg-muted rounded-md overflow-auto text-sm font-mono">
+                {JSON.stringify(strategy.configJson, null, 2)}
+              </pre>
+            </CardContent>
+          </Card>
+        )}
+      </div>
       )}
     </div>
   );

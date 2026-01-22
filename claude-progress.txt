@@ -5366,3 +5366,55 @@ The CSV export includes:
 #### Note
 This is a valid implementation that follows Next.js App Router patterns. The 404 error is a dev server build cache issue, not a code problem.
 
+Feature #90 completed - Success toast on asset creation implemented and tested
+[Testing] 2026-01-22 11:51 - Feature #80 regression test: PASSED ✅
+
+## Regression Test: Feature #80 - Import duplicate detection
+
+### Verification Summary
+
+All feature steps verified with browser automation:
+✅ Step 1: Import a CSV file successfully
+✅ Step 2: Attempt to import same file again
+✅ Step 3: Verify duplicate detection warning (5 duplicates detected)
+✅ Step 4: Verify option to skip or overwrite duplicates
+✅ Step 5: Verify correct behavior based on selection
+
+### Test Results
+
+**Skip Duplicates Mode:**
+- Total Rows: 5
+- Valid: 5
+- Inserted: 0
+- Skipped: 5
+- Errors: 0
+
+**Overwrite Duplicates Mode:**
+- Total Rows: 5
+- Valid: 5
+- Updated: 5
+- Skipped: 0
+- Errors: 0
+
+### Technical Verification
+- ✅ No console errors
+- ✅ API endpoints working correctly
+- ✅ Duplicate detection triggers on file selection
+- ✅ User can view duplicate dates before importing
+- ✅ Skip mode prevents duplicate inserts
+- ✅ Overwrite mode updates existing records
+
+### Status
+- Feature #80: STILL PASSING ✅ (no regression detected)
+- All duplicate detection functionality working correctly
+
+### Screenshots
+- feature-80-import-page-initial.png
+- feature-80-duplicate-warning.png
+- feature-80-duplicate-dates-visible.png
+- feature-80-skip-duplicates-result.png
+- feature-80-overwrite-duplicates-result.png
+
+[Testing] Session complete - Feature #80 regression verified
+
+[Testing] Session complete - Feature #82 regression verified - Theme toggle working correctly (light/dark mode)

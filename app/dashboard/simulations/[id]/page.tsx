@@ -20,6 +20,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import ReactMarkdown from 'react-markdown';
+import { DispatchScheduleHeatmap } from '@/components/dispatch-schedule-heatmap';
 
 // Status badge colors based on simulation status
 function getStatusBadge(status: string) {
@@ -540,6 +541,27 @@ export default function SimulationDetailPage() {
             </div>
           </CardContent>
         </Card>
+      )}
+
+      {/* Dispatch Schedule Heatmap */}
+      {simulation.dailyResults && simulation.dailyResults.length > 0 && (
+        <div className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Dispatch Schedule Visualization</CardTitle>
+              <CardDescription>
+                Battery charging (blue) and discharging (green) schedule across 48 periods per day
+              </CardDescription>
+            </CardHeader>
+          </Card>
+          {simulation.dailyResults.map((day) => (
+            <DispatchScheduleHeatmap
+              key={day.id}
+              date={day.date}
+              dispatchSchedule={day.dispatchSchedule}
+            />
+          ))}
+        </div>
       )}
 
       {/* AI Explanation */}

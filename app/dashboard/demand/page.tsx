@@ -52,6 +52,7 @@ export default function DemandPage() {
   const [selectedRegions, setSelectedRegions] = React.useState<string[]>(['kyushu']);
   const [showCorrelation, setShowCorrelation] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [demandData, setDemandData] = React.useState<DemandData[]>([]);
   const [stats, setStats] = React.useState<DemandStats>({
@@ -147,6 +148,58 @@ export default function DemandPage() {
     return `${hour.toString().padStart(2, '0')}:00`;
   };
 
+  // Handle CSV export
+  const handleExportCSV = async () => {
+    if (selectedRegions.length === 0) {
+      setError('Please select at least one region to export');
+      return;
+    }
+
+    setIsExporting(true);
+    setError(null);
+
+    try {
+      const params = new URLSearchParams({
+        regions: selectedRegions.join(','),
+        startDate,
+        endDate,
+      });
+
+      const response = await fetch(`/api/demand/export?${params}`);
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to export data');
+      }
+
+      // Get the filename from the Content-Disposition header
+      const contentDisposition = response.headers.get('Content-Disposition');
+      let filename = `demand-data-${selectedRegions.join('-')}-${startDate}-${endDate}.csv`;
+      if (contentDisposition) {
+        const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+        if (filenameMatch) {
+          filename = filenameMatch[1];
+        }
+      }
+
+      // Download the CSV file
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error('Error exporting CSV:', err);
+      setError(err instanceof Error ? err.message : 'Failed to export data');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -157,7 +210,7 @@ export default function DemandPage() {
             View and compare regional electricity demand across EPCO areas
           </p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" onClick={handleExportCSV} disabled={isExporting || selectedRegions.length === 0}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -174,7 +227,7 @@ export default function DemandPage() {
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Export to CSV
+          {isExporting ? 'Exporting...' : 'Export to CSV'}
         </Button>
       </div>
 

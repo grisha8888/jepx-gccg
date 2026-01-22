@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BatteryAsset } from '@/lib/db/schema';
+import { useToast } from '@/components/ui/use-toast';
 
 const EPCO_REGION_LABELS: Record<string, string> = {
   hokkaido: 'Hokkaido',
@@ -22,9 +23,12 @@ const EPCO_REGION_LABELS: Record<string, string> = {
 export default function AssetDetailPage() {
   const params = useParams();
   const router = useRouter();
+  const { toast } = useToast();
   const [asset, setAsset] = React.useState<BatteryAsset | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = React.useState(false);
 
   const assetId = params?.id as string;
 
@@ -164,6 +168,41 @@ export default function AssetDetailPage() {
   const minSoc = parseFloat(String(asset.minSoc)) * 100;
   const maxSoc = parseFloat(String(asset.maxSoc)) * 100;
 
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    try {
+      const isDevMode = typeof window !== 'undefined' && window.location.search.includes('dev=true');
+
+      const response = await fetch(`/api/assets/${assetId}`, {
+        method: 'DELETE',
+        headers: isDevMode ? { 'x-dev-mode': 'true' } : {},
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || 'Failed to delete asset');
+      }
+
+      toast({
+        title: 'Asset deleted',
+        description: `"${asset.name}" has been successfully deleted.`,
+      });
+
+      // Redirect to assets list after a short delay
+      setTimeout(() => {
+        router.push('/dashboard/assets');
+      }, 1000);
+    } catch (err) {
+      toast({
+        title: 'Delete failed',
+        description: err instanceof Error ? err.message : 'An error occurred while deleting the asset',
+        variant: 'destructive',
+      });
+      setIsDeleting(false);
+      setShowDeleteConfirm(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -224,6 +263,72 @@ export default function AssetDetailPage() {
               Edit
             </Button>
           </Link>
+          {!showDeleteConfirm ? (
+            <Button
+              variant="destructive"
+              onClick={() => setShowDeleteConfirm(true)}
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="mr-2"
+              >
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+              Delete
+            </Button>
+          ) : (
+            <div className="flex gap-2">
+              <Button
+                variant="outline"
+                onClick={() => setShowDeleteConfirm(false)}
+                disabled={isDeleting}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="destructive"
+                onClick={handleDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                    Deleting...
+                  </>
+                ) : (
+                  <>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="mr-2"
+                    >
+                      <path d="M3 6h18" />
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                    </svg>
+                    Confirm Delete
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 

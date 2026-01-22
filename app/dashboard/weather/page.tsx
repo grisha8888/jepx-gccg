@@ -36,6 +36,7 @@ export default function WeatherPage() {
   const [selectedCities, setSelectedCities] = React.useState<string[]>(['fukuoka']);
   const [showPriceCorrelation, setShowPriceCorrelation] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(false);
+  const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [weatherData, setWeatherData] = React.useState<WeatherData[]>([]);
 
@@ -141,6 +142,58 @@ export default function WeatherPage() {
     };
   }, [weatherData, selectedCities]);
 
+  // Handle CSV export
+  const handleExportCSV = async () => {
+    if (selectedCities.length === 0) {
+      setError('Please select at least one city to export');
+      return;
+    }
+
+    setIsExporting(true);
+    setError(null);
+
+    try {
+      const params = new URLSearchParams({
+        cities: selectedCities.join(','),
+        startDate,
+        endDate,
+      });
+
+      const response = await fetch(`/api/weather/export?${params}`);
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to export data');
+      }
+
+      // Get the filename from the Content-Disposition header
+      const contentDisposition = response.headers.get('Content-Disposition');
+      let filename = `weather-data-${selectedCities.join('-')}-${startDate}-${endDate}.csv`;
+      if (contentDisposition) {
+        const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+        if (filenameMatch) {
+          filename = filenameMatch[1];
+        }
+      }
+
+      // Download the CSV file
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error('Error exporting CSV:', err);
+      setError(err instanceof Error ? err.message : 'Failed to export data');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   // Color palette for cities
   const cityColors: Record<string, { max: string; min: string }> = {
     sapporo: { max: '#ef4444', min: '#3b82f6' },
@@ -164,7 +217,7 @@ export default function WeatherPage() {
             View temperature data by city and analyze weather impact on electricity prices
           </p>
         </div>
-        <Button variant="outline">
+        <Button variant="outline" onClick={handleExportCSV} disabled={isExporting || selectedCities.length === 0}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="16"
@@ -181,7 +234,7 @@ export default function WeatherPage() {
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          Export to CSV
+          {isExporting ? 'Exporting...' : 'Export to CSV'}
         </Button>
       </div>
 

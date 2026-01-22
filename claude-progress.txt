@@ -1,5 +1,50 @@
 # JEPX Shadow Trading POC - Progress Notes
 
+## Session - 2026-01-22 - Feature #103 Implementation
+
+### Feature #103: Error toast on API failure - PASSED ✅
+
+**Description:** Error notification appears when API call fails
+
+**Implementation Details:**
+1. ✅ Created toast.tsx - Radix UI toast primitives with variants (default, destructive, success)
+2. ✅ Created use-toast.ts - Custom hook for managing toast state with reducer pattern
+3. ✅ Created toaster.tsx - Component that renders toast notifications globally
+4. ✅ Added Toaster to app/layout.tsx for global availability
+5. ✅ Updated assets/new/page.tsx - Shows error toast on create asset API failure
+6. ✅ Updated strategies/new/page.tsx - Shows error toast on create strategy API failure
+7. ✅ Updated simulations/new/page.tsx - Shows error toast on API/fetch failures
+
+**Toast Component Features:**
+- Uses @radix-ui/react-toast for accessible toast notifications
+- Three variants: default, destructive (for errors), success
+- Auto-dismisses after configurable delay
+- Supports title, description, and action buttons
+- Close button for manual dismissal
+- Positioned in bottom-right corner via ToastViewport
+
+**Verification Steps:**
+1. ✅ Navigate to /dashboard/assets/new?dev=true
+2. ✅ Intercept fetch to simulate API failure
+3. ✅ Click "Create Asset" button
+4. ✅ Verify error toast appears with "Error" title and error message
+5. ✅ Verify error message is helpful ("Network request failed - simulated API error")
+
+**Browser Testing:**
+- Used Playwright to intercept fetch calls to /api/assets
+- Triggered simulated network failure
+- Confirmed toast notification appeared in "Notifications (F8)" region
+- Toast displayed title "Error" and description with helpful error message
+- Toast auto-dismissed as expected
+
+**Git Commit:** bb81a5d
+
+**Status:** Feature marked as passing
+
+### Current Progress: 41/135 features passing (30.4%)
+
+---
+
 ## Session - 2026-01-22 05:00 - Feature #88 Implementation
 
 ### Feature #88: 404 page for non-existent routes - PASSED ✅
@@ -2764,3 +2809,96 @@ Feature #87 was already implemented in `/app/dashboard/error.tsx`. This session 
 - Commit: 8b347d0
 
 ### Current project status: 38/135 features passing (28.1%)
+
+## Session - 2026-01-22 09:27 - Testing Agent (Regression Test)
+
+[Testing] Feature #17 (Simulations link navigates correctly) verified - still passing
+- Navigated to /dashboard?dev=true
+- Dashboard loaded with sidebar navigation
+- Clicked 'Simulations' link in sidebar
+- URL correctly changed to /dashboard/simulations?dev=true
+- Simulations page loaded with:
+  - Page title 'Simulations'
+  - Subtitle: 'Run and analyze BESS arbitrage backtests on historical JEPX data'
+  - '+ New Simulation' button in top-right
+  - Empty state: 'No Simulations Yet' with 'Run Your First Simulation' CTA
+- Screenshots saved:
+  - .playwright-mcp/feature-17-step1-dashboard.png
+  - .playwright-mcp/feature-17-simulations-page.png
+- No console errors
+- All 4 verification steps PASSED
+- No regression detected - feature continues to work correctly
+- Current project status: 39/135 features passing (28.9%)
+
+
+
+## Session - 2026-01-22 09:27 - Testing Agent (Regression Test)
+
+[Testing] Feature #7 (API endpoints return 401 for unauthenticated requests) verified - still passing
+
+### Verification Results
+- Step 1: Make request to /api/assets without auth - PASSED (401 Unauthorized)
+- Step 2: Verify 401 response - PASSED
+- Step 3: Make request to /api/strategies without auth - PASSED (401 Unauthorized)
+- Step 4: Verify 401 response - PASSED
+- Step 5: Make request to /api/simulations without auth - PASSED (401 Unauthorized)
+- Step 6: Verify 401 response - PASSED
+
+### Verification Methods
+- curl tests confirmed all three endpoints return HTTP 401
+- Browser automation (Playwright) fetch tests confirmed 401 responses
+- Response body contains: {"error":"Unauthorized","message":"Authentication required"}
+
+### Note
+- Initial server had corrupted webpack cache (./4402.js not found error)
+- Cleared .next and node_modules/.cache to fix build issues
+- After rebuild, all API endpoints correctly reject unauthenticated requests
+
+### Screenshot
+- .playwright-mcp/feature-7-verified.png - Landing page (authentication required to access APIs)
+
+### No regression detected - feature continues to work correctly
+- Current project status: 39/135 features passing (28.9%)
+
+## Session - 2026-01-22 09:28 - Testing Agent (Regression Test)
+
+[Testing] Feature #16 (Strategies link navigates correctly) verified - still passing
+- Navigated to /dashboard?dev=true
+- Clicked 'Strategies' link in sidebar
+- URL correctly changed to /dashboard/strategies?dev=true
+- Page title 'Trading Strategies' visible
+- 'Create New Strategy' button visible
+- Strategy cards displayed in list
+- Sidebar shows Strategies as active/selected state
+- No console errors detected
+- Screenshot saved: .playwright-mcp/feature-16-strategies-navigation.png
+- No regression detected - feature continues to work correctly
+- Current project status: 39/135 features passing (28.9%)
+
+
+## Session - 2026-01-22 09:29 - Testing Agent (Regression Test)
+
+[Testing] Feature #9 (Navigation sidebar displays correctly) verified - still passing
+
+### Verification Results
+- Step 1: Log in and navigate to dashboard - PASSED (dev mode bypass)
+- Step 2: Verify sidebar is visible - PASSED (left side panel with JEPX Trading logo)
+- Step 3: Verify Dashboard link exists - PASSED (highlighted as active)
+- Step 4: Verify Market Data section exists - PASSED (expandable with Prices, Demand, Weather sub-items)
+- Step 5: Verify Assets link exists - PASSED (with gear icon)
+- Step 6: Verify Strategies link exists - PASSED (with lightning icon)
+- Step 7: Verify Simulations link exists - PASSED (with chart icon)
+- Step 8: Verify Settings link exists - PASSED (at bottom of navigation)
+
+### Verification Details
+- All navigation items present with appropriate icons
+- Market Data section is expandable/collapsible
+- Collapse button at bottom of sidebar functional
+- Dashboard link shows active/selected state
+- No console errors detected
+
+### Screenshot
+- .playwright-mcp/feature-9-sidebar-navigation.png - Full dashboard with sidebar visible
+
+### No regression detected - feature continues to work correctly
+- Current project status: 39/135 features passing (28.9%)

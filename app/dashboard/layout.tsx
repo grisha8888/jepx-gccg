@@ -8,6 +8,7 @@ import { signOut, useSession } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Toaster } from '@/components/ui/toaster';
+import { getDefaultRegion } from '@/lib/user-settings';
 
 // Helper function to get initials from name
 function getInitials(name: string | undefined | null): string {
@@ -30,6 +31,7 @@ function DashboardLayoutContent({
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
   const [isLoggingOut, setIsLoggingOut] = React.useState(false);
   const [userData, setUserData] = React.useState<{ name?: string; email?: string; image?: string } | null>(null);
+  const [defaultRegion, setDefaultRegion] = React.useState('kyushu');
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -126,6 +128,11 @@ function DashboardLayoutContent({
     }
   }, [session, devMode]);
 
+  // Load default region from localStorage
+  React.useEffect(() => {
+    setDefaultRegion(getDefaultRegion());
+  }, []);
+
   // Redirect to home if not authenticated in dev mode (after logout)
   React.useEffect(() => {
     if (devMode && !isLoading && !isAuthenticated) {
@@ -192,9 +199,9 @@ function DashboardLayoutContent({
             <h2 className="text-lg font-medium text-foreground">Dashboard</h2>
           </div>
           <div className="flex items-center gap-4">
-            {/* Region selector placeholder - will be implemented in another feature */}
+            {/* Default region display from user settings */}
             <div className="text-sm text-muted-foreground">
-              Region: <span className="font-medium text-foreground">Kyushu</span>
+              Region: <span className="font-medium text-foreground capitalize">{defaultRegion}</span>
             </div>
             {/* User profile - Feature #8 */}
             <div className="flex items-center gap-3">

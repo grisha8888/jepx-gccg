@@ -45,6 +45,11 @@ export function KpiStats({ initialRegion = 'kyushu' }: KpiStatsProps) {
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
+  // Update selectedRegion when initialRegion prop changes
+  React.useEffect(() => {
+    setSelectedRegion(initialRegion);
+  }, [initialRegion]);
+
   React.useEffect(() => {
     async function fetchStats() {
       try {

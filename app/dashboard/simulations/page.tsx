@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -86,12 +87,14 @@ function filterSimulations(simulations: any[], searchQuery: string): any[] {
 }
 
 export default function SimulationsPage() {
+  const router = useRouter();
   const [simulations, setSimulations] = React.useState<any[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [searchQuery, setSearchQuery] = React.useState('');
   const [deletingId, setDeletingId] = React.useState<number | null>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = React.useState<number | null>(null);
+  const [selectedForCompare, setSelectedForCompare] = React.useState<number[]>([]);
   const { toast } = useToast();
 
   React.useEffect(() => {
@@ -151,6 +154,29 @@ export default function SimulationsPage() {
   // Filter simulations based on search query
   const filteredSimulations = filterSimulations(simulations, searchQuery);
 
+  // Handle compare mode
+  const toggleCompareSelection = (simulationId: number) => {
+    if (selectedForCompare.includes(simulationId)) {
+      setSelectedForCompare(selectedForCompare.filter(id => id !== simulationId));
+    } else if (selectedForCompare.length < 2) {
+      setSelectedForCompare([...selectedForCompare, simulationId]);
+    }
+  };
+
+  const handleCompare = () => {
+    if (selectedForCompare.length === 2) {
+      const isDevMode = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('dev');
+      router.push(isDevMode
+        ? `/dashboard/simulations/compare?sim1=${selectedForCompare[0]}&sim2=${selectedForCompare[1]}&dev=true`
+        : `/dashboard/simulations/compare?sim1=${selectedForCompare[0]}&sim2=${selectedForCompare[1]}`
+      );
+    }
+  };
+
+  const clearCompareSelection = () => {
+    setSelectedForCompare([]);
+  };
+
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -161,14 +187,33 @@ export default function SimulationsPage() {
             Run and analyze BESS arbitrage backtests on historical JEPX data
           </p>
         </div>
-        <Link href="/dashboard/simulations/new">
-          <Button className="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
-            New Simulation
-          </Button>
-        </Link>
+        <div className="flex gap-2">
+          {selectedForCompare.length > 0 && (
+            <>
+              <Button variant="outline" onClick={clearCompareSelection}>
+                Clear Selection ({selectedForCompare.length}/2)
+              </Button>
+              <Button
+                onClick={handleCompare}
+                disabled={selectedForCompare.length !== 2}
+                className="gap-2"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+                Compare Selected
+              </Button>
+            </>
+          )}
+          <Link href="/dashboard/simulations/new">
+            <Button className="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              New Simulation
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Search Bar */}
@@ -276,14 +321,28 @@ export default function SimulationsPage() {
       ) : (
         <div className="grid gap-4">
           {filteredSimulations.map((simulation) => (
-            <Card key={simulation.id} className="hover:border-primary/50 transition-colors">
+            <Card
+              key={simulation.id}
+              className={`hover:border-primary/50 transition-colors ${
+                selectedForCompare.includes(simulation.id) ? 'border-primary ring-2 ring-primary/20' : ''
+              }`}
+            >
               <CardHeader>
                 <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="text-lg">{simulation.name}</CardTitle>
-                    <CardDescription>
-                      {formatDate(simulation.startDate)} - {formatDate(simulation.endDate)}
-                    </CardDescription>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      checked={selectedForCompare.includes(simulation.id)}
+                      onChange={() => toggleCompareSelection(simulation.id)}
+                      disabled={!selectedForCompare.includes(simulation.id) && selectedForCompare.length >= 2}
+                      className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                    />
+                    <div>
+                      <CardTitle className="text-lg">{simulation.name}</CardTitle>
+                      <CardDescription>
+                        {formatDate(simulation.startDate)} - {formatDate(simulation.endDate)}
+                      </CardDescription>
+                    </div>
                   </div>
                   {getStatusBadge(simulation.status)}
                 </div>

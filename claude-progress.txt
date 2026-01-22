@@ -9838,3 +9838,140 @@ The submit button disabled pattern is fully implemented across all forms.
 Progress: 96/135 features passing (71.1%)
 
 [Implementation] Feature #104 already implemented - verified code
+
+=== FEATURE #105 REGRESSION TEST COMPLETE ===
+Date: Thu Jan 22 14:32:33 CST 2026
+Feature: #105 - Dashboard responsive on tablet
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified Feature #105: Dashboard layout works on tablet viewport
+
+## Feature Details
+
+**Name:** Dashboard responsive on tablet
+**Category:** responsive
+**Description:** Dashboard layout works on tablet viewport
+
+## Verification Results
+
+All 6 verification steps completed successfully:
+
+1. ✅ Step 1: Set viewport to 768px width
+   - Viewport resized to 768px x 1024px (tablet dimensions)
+   - Page layout adjusted correctly to tablet view
+
+2. ✅ Step 2: Navigate to dashboard
+   - Dashboard loaded successfully at http://localhost:3000/dashboard
+   - All content rendered properly
+
+3. ✅ Step 3: Verify KPI cards stack appropriately
+   - 4 KPI cards displayed in 2x2 grid layout
+   - Cards positioned at:
+     * Row 1: Today's Spread (left), 30-Day Avg Spread (right)
+     * Row 2: Avg Daily P&L (left), Best Simulation ROI (right)
+   - Card width: 336px each (appropriate for tablet)
+   - Grid gap: 24px
+
+4. ✅ Step 4: Verify sidebar collapses or adapts
+   - Sidebar classes: 'fixed lg:relative z-50 lg:w-64 w-64 -translate-x-full lg:translate-x-0'
+   - Sidebar full height: 1024px (matches viewport)
+   - Sidebar collapses to hamburger menu on tablet
+   - Hamburger menu button visible and functional
+   - Sidebar can be toggled open/closed
+
+5. ✅ Step 5: Verify AI chat is accessible
+   - AI Assistant section visible after scrolling
+   - AI chat heading: 'AI Assistant'
+   - Text input field present and accessible
+   - Suggested prompts displayed (4 buttons)
+   - Send message button visible (disabled until text entered)
+
+6. ✅ Step 6: Verify no horizontal scroll
+   - Body scroll width: 768px
+   - Body client width: 768px
+   - No horizontal scrollbar (scrollWidth === clientWidth)
+   - Main container: 768px width, no overflow
+   - Sidebar: 255px width, no overflow
+   - All content fits within viewport width
+
+## Technical Verification
+
+JavaScript evaluation results:
+- Viewport: 768px x 1024px (tablet)
+- KPI Cards: 4 cards in 2x2 grid layout
+- Layout Pattern: '2x2 grid'
+- Sidebar: Full height, collapsible with hamburger menu
+- Horizontal Scroll: NONE (bodyScrollWidth === bodyClientWidth)
+- Console Errors: ZERO
+
+## Screenshots
+
+- test-results/feature-105-tablet-viewport.png - Dashboard on tablet viewport
+- test-results/feature-105-kpi-grid-layout.png - KPI cards in 2x2 grid
+- test-results/feature-105-ai-assistant-accessible.png - AI Assistant accessible
+
+## Feature #105 Status: PASSED ✅
+
+The dashboard responsive layout on tablet is fully functional:
+1. Viewport properly resized to tablet dimensions (768px)
+2. KPI cards stack in appropriate 2x2 grid layout
+3. Sidebar adapts with hamburger menu toggle
+4. AI Assistant section accessible and functional
+5. Zero horizontal scroll on any container
+6. Zero console errors or warnings
+7. All UI elements properly sized and positioned for tablet
+
+Progress: 96/135 features passing (71.1%)
+
+[Testing] Feature #7 verified - still passing
+
+=== FEATURE #7 REGRESSION TEST COMPLETE ===
+Date: 2026-01-22
+Feature: #7 - API endpoints return 401 for unauthenticated requests
+Result: PASSED ✅
+
+## Summary
+
+Successfully verified that all protected API endpoints correctly reject unauthenticated requests with 401 status codes.
+
+## Verification Results
+
+### Protected Endpoints (All Returned 401 ✅)
+
+1. ✅ GET /api/assets → 401 Unauthorized
+2. ✅ GET /api/strategies → 401 Unauthorized
+3. ✅ GET /api/simulations → 401 Unauthorized
+4. ✅ POST /api/assets → 401 Unauthorized
+5. ✅ PUT /api/assets/999 → 401 Unauthorized
+6. ✅ DELETE /api/assets/999 → 401 Unauthorized
+7. ✅ POST /api/strategies → 401 Unauthorized
+8. ✅ POST /api/simulations → 401 Unauthorized
+
+### Public Endpoints (Correctly Return 200 ✅)
+
+1. ✅ GET /api/prices/spot → 200 OK (public reference data)
+2. ✅ GET /api/weather → 200 OK (public reference data)
+3. ✅ GET /api/demand → 200 OK (public reference data)
+
+### Response Format
+
+All 401 responses consistently return:
+- HTTP Status: 401 Unauthorized
+- Content-Type: application/json
+- Body: {"error":"Unauthorized","message":"Authentication required"}
+
+### Implementation Details
+
+- Authentication handled by requireAuth() in lib/auth-utils.ts
+- Protected routes call requireAuth() before processing requests
+- Public endpoints (prices, weather, demand) intentionally accessible without auth
+- Consistent 401 response format across all protected endpoints
+
+## Feature #7 Status: PASSED ✅
+
+All protected API endpoints properly reject unauthenticated requests. No regression detected.
+
+[Testing] Session complete - Feature #7 verified and passing
+

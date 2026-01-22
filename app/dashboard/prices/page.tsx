@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import {
@@ -89,8 +90,22 @@ function formatLocalDateTime(dateStr: string | null | undefined, includeTime: bo
 }
 
 export default function PricesPage() {
-  const [selectedRegion, setSelectedRegion] = React.useState('kyushu');
-  const [resolution, setResolution] = React.useState<'daily' | '30min'>('daily');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Get initial values from URL or defaults
+  const defaultRegion = React.useMemo(() => getDefaultRegion(), []);
+  const today = new Date();
+  const thirtyDaysAgo = new Date(today);
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+  const initialRegion = searchParams.get('region') || defaultRegion;
+  const initialStartDate = searchParams.get('startDate') || thirtyDaysAgo.toISOString().split('T')[0];
+  const initialEndDate = searchParams.get('endDate') || today.toISOString().split('T')[0];
+  const initialResolution = (searchParams.get('resolution') === '30min' ? '30min' : 'daily') as 'daily' | '30min';
+
+  const [selectedRegion, setSelectedRegion] = React.useState(initialRegion);
+  const [resolution, setResolution] = React.useState<'daily' | '30min'>(initialResolution);
   const [isLoading, setIsLoading] = React.useState(false);
   const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -99,19 +114,34 @@ export default function PricesPage() {
   const [sort, setSort] = React.useState<SortState>({ field: 'date', direction: 'desc' });
   const [isMounted, setIsMounted] = React.useState(false);
 
-  // Load default region from localStorage on mount
+  const [startDate, setStartDate] = React.useState(initialStartDate);
+  const [endDate, setEndDate] = React.useState(initialEndDate);
+
+  // Update URL when filters change
+  const updateURL = React.useCallback((params: { region?: string; startDate?: string; endDate?: string; resolution?: string }) => {
+    const newSearchParams = new URLSearchParams(searchParams.toString());
+
+    if (params.region !== undefined) {
+      newSearchParams.set('region', params.region);
+    }
+    if (params.startDate !== undefined) {
+      newSearchParams.set('startDate', params.startDate);
+    }
+    if (params.endDate !== undefined) {
+      newSearchParams.set('endDate', params.endDate);
+    }
+    if (params.resolution !== undefined) {
+      newSearchParams.set('resolution', params.resolution);
+    }
+
+    const newURL = `${window.location.pathname}?${newSearchParams.toString()}`;
+    router.replace(newURL);
+  }, [searchParams, router]);
+
+  // Load default region and set mounted
   React.useEffect(() => {
-    setSelectedRegion(getDefaultRegion());
     setIsMounted(true);
   }, []);
-
-  // Default date range: last 30 days
-  const today = new Date();
-  const thirtyDaysAgo = new Date(today);
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-  const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
-  const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
 
   // Handle CSV export
   const handleExportCSV = async () => {
@@ -157,6 +187,30 @@ export default function PricesPage() {
       setIsExporting(false);
     }
   };
+
+  // Update URL when region changes
+  const handleRegionChange = React.useCallback((newRegion: string) => {
+    setSelectedRegion(newRegion);
+    updateURL({ region: newRegion });
+  }, [updateURL]);
+
+  // Update URL when resolution changes
+  const handleResolutionChange = React.useCallback((newResolution: 'daily' | '30min') => {
+    setResolution(newResolution);
+    updateURL({ resolution: newResolution });
+  }, [updateURL]);
+
+  // Update URL when start date changes
+  const handleStartDateChange = React.useCallback((newDate: string) => {
+    setStartDate(newDate);
+    updateURL({ startDate: newDate });
+  }, [updateURL]);
+
+  // Update URL when end date changes
+  const handleEndDateChange = React.useCallback((newDate: string) => {
+    setEndDate(newDate);
+    updateURL({ endDate: newDate });
+  }, [updateURL]);
 
   // Fetch price data when filters change
   React.useEffect(() => {
@@ -419,7 +473,7 @@ export default function PricesPage() {
               <input
                 type="date"
                 value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
+                onChange={(e) => handleStartDateChange(e.target.value)}
                 className="px-3 py-2 border rounded-md bg-background text-foreground"
               />
             </div>
@@ -428,7 +482,7 @@ export default function PricesPage() {
               <input
                 type="date"
                 value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
+                onChange={(e) => handleEndDateChange(e.target.value)}
                 className="px-3 py-2 border rounded-md bg-background text-foreground"
               />
             </div>
@@ -438,7 +492,7 @@ export default function PricesPage() {
               <label className="text-sm font-medium">Region:</label>
               <select
                 value={selectedRegion}
-                onChange={(e) => setSelectedRegion(e.target.value)}
+                onChange={(e) => handleRegionChange(e.target.value)}
                 className="px-3 py-2 border rounded-md bg-background text-foreground"
               >
                 {EPCO_REGIONS.map((region) => (
@@ -454,7 +508,7 @@ export default function PricesPage() {
               <label className="text-sm font-medium">Resolution:</label>
               <div className="flex rounded-md border">
                 <button
-                  onClick={() => setResolution('daily')}
+                  onClick={() => handleResolutionChange('daily')}
                   className={`px-3 py-2 text-sm ${
                     resolution === 'daily'
                       ? 'bg-primary text-primary-foreground'
@@ -464,7 +518,7 @@ export default function PricesPage() {
                   Daily
                 </button>
                 <button
-                  onClick={() => setResolution('30min')}
+                  onClick={() => handleResolutionChange('30min')}
                   className={`px-3 py-2 text-sm ${
                     resolution === '30min'
                       ? 'bg-primary text-primary-foreground'

@@ -58,6 +58,7 @@ export default function PricesPage() {
   const [selectedRegion, setSelectedRegion] = React.useState('kyushu');
   const [resolution, setResolution] = React.useState<'daily' | '30min'>('daily');
   const [isLoading, setIsLoading] = React.useState(false);
+  const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [priceData, setPriceData] = React.useState<DailyPriceData[] | PeriodPriceData[]>([]);
   const [stats, setStats] = React.useState<PriceStats>({ spread: null, average: null, min: null, max: null });
@@ -69,6 +70,51 @@ export default function PricesPage() {
 
   const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
   const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
+
+  // Handle CSV export
+  const handleExportCSV = async () => {
+    setIsExporting(true);
+    try {
+      const params = new URLSearchParams({
+        region: selectedRegion,
+        startDate,
+        endDate,
+        resolution,
+      });
+
+      const response = await fetch(`/api/prices/export?${params}`);
+
+      if (!response.ok) {
+        throw new Error('Failed to export data');
+      }
+
+      // Get the filename from the Content-Disposition header
+      const contentDisposition = response.headers.get('Content-Disposition');
+      let filename = `spot-prices-${selectedRegion}-${startDate}-${endDate}.csv`;
+      if (contentDisposition) {
+        const filenameMatch = contentDisposition.match(/filename="?(.+)"?/);
+        if (filenameMatch) {
+          filename = filenameMatch[1];
+        }
+      }
+
+      // Download the CSV file
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error('Error exporting CSV:', err);
+      setError(err instanceof Error ? err.message : 'Failed to export data');
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   // Fetch price data when filters change
   React.useEffect(() => {
@@ -192,24 +238,33 @@ export default function PricesPage() {
             Explore JEPX wholesale electricity spot prices by region and date range
           </p>
         </div>
-        <Button variant="outline">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="mr-2"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Export to CSV
+        <Button variant="outline" onClick={handleExportCSV} disabled={isExporting || priceData.length === 0}>
+          {isExporting ? (
+            <>
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary mr-2"></div>
+              Exporting...
+            </>
+          ) : (
+            <>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="mr-2"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export to CSV
+            </>
+          )}
         </Button>
       </div>
 

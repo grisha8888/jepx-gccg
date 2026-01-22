@@ -300,7 +300,7 @@ export default function WeatherPage() {
               </svg>
               <p className="text-muted-foreground">{error}</p>
             </div>
-          ) : (
+          ) : chartData.length === 0 ? (
             <div className="h-80 bg-muted/30 rounded-lg flex items-center justify-center border border-dashed">
               <div className="text-center">
                 <svg
@@ -317,12 +317,65 @@ export default function WeatherPage() {
                 >
                   <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
                 </svg>
-                <p className="text-muted-foreground mb-2">Temperature chart will display here</p>
+                <p className="text-muted-foreground mb-2">No weather data available</p>
                 <p className="text-sm text-muted-foreground">
                   Import weather data via CSV to see temperature trends
                 </p>
               </div>
             </div>
+          ) : (
+            <ResponsiveContainer width="100%" height={320}>
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                <XAxis
+                  dataKey="date"
+                  className="text-xs"
+                  stroke="hsl(var(--muted-foreground))"
+                />
+                <YAxis
+                  className="text-xs"
+                  stroke="hsl(var(--muted-foreground))"
+                  label={{ value: 'Temperature (°C)', angle: -90, position: 'insideLeft' }}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: 'hsl(var(--background))',
+                    border: '1px solid hsl(var(--border))',
+                    borderRadius: '6px',
+                  }}
+                  labelStyle={{ color: 'hsl(var(--foreground))' }}
+                />
+                <Legend />
+                {selectedCities.map((city) => {
+                  const cityKey = city.toLowerCase();
+                  const cityLabel = WEATHER_CITIES.find(c => c.value === city)?.label || city;
+                  const colors = cityColors[cityKey] || { max: '#ef4444', min: '#3b82f6' };
+                  return (
+                    <React.Fragment key={`${city}-lines`}>
+                      <Line
+                        type="monotone"
+                        dataKey={`${cityKey}Max`}
+                        name={`${cityLabel} Max`}
+                        stroke={colors.max}
+                        strokeWidth={2}
+                        dot={false}
+                        connectNulls={false}
+                      />
+                      <Line
+                        type="monotone"
+                        dataKey={`${cityKey}Min`}
+                        name={`${cityLabel} Min`}
+                        stroke={colors.min}
+                        strokeWidth={2}
+                        strokeDasharray="5 5"
+                        dot={false}
+                        connectNulls={false}
+                      />
+                    </React.Fragment>
+                  );
+                })}
+              </LineChart>
+            </ResponsiveContainer>
           )}
         </CardContent>
       </Card>
@@ -334,7 +387,7 @@ export default function WeatherPage() {
             <CardDescription>Max Temperature</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">--</div>
+            <div className="text-2xl font-bold text-red-600">{stats.maxTemp}</div>
             <p className="text-xs text-muted-foreground">Peak across selected cities</p>
           </CardContent>
         </Card>
@@ -343,7 +396,7 @@ export default function WeatherPage() {
             <CardDescription>Min Temperature</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-blue-600">--</div>
+            <div className="text-2xl font-bold text-blue-600">{stats.minTemp}</div>
             <p className="text-xs text-muted-foreground">Lowest across selected cities</p>
           </CardContent>
         </Card>
@@ -352,7 +405,7 @@ export default function WeatherPage() {
             <CardDescription>Average Temp</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{stats.avgTemp}</div>
             <p className="text-xs text-muted-foreground">Mean temperature</p>
           </CardContent>
         </Card>
@@ -361,7 +414,7 @@ export default function WeatherPage() {
             <CardDescription>Temp Range</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">{stats.tempRange}</div>
             <p className="text-xs text-muted-foreground">Daily variation (avg)</p>
           </CardContent>
         </Card>
@@ -434,11 +487,34 @@ export default function WeatherPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td colSpan={1 + selectedCities.length * 2} className="text-center py-8 text-muted-foreground">
-                    No weather data available. Import data via CSV to see temperature records.
-                  </td>
-                </tr>
+                {weatherData.length === 0 ? (
+                  <tr>
+                    <td colSpan={1 + selectedCities.length * 2} className="text-center py-8 text-muted-foreground">
+                      No weather data available. Import data via CSV to see temperature records.
+                    </td>
+                  </tr>
+                ) : (
+                  weatherData.map((row, idx) => (
+                    <tr key={idx} className={idx % 2 === 0 ? 'bg-background' : 'bg-muted/30'}>
+                      <td className="py-3 px-4 font-medium">{new Date(row.date).toLocaleDateString()}</td>
+                      {selectedCities.map((city) => {
+                        const cityKey = city.toLowerCase();
+                        const max = row[`${cityKey}Tmax`];
+                        const min = row[`${cityKey}Tmin`];
+                        return (
+                          <React.Fragment key={city}>
+                            <td className="text-right py-3 px-4">
+                              {max !== null && max !== undefined ? `${Number(max).toFixed(1)}°C` : '--'}
+                            </td>
+                            <td className="text-right py-3 px-4">
+                              {min !== null && min !== undefined ? `${Number(min).toFixed(1)}°C` : '--'}
+                            </td>
+                          </React.Fragment>
+                        );
+                      })}
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           </div>

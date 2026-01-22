@@ -54,7 +54,7 @@ export default function AssetsPage() {
             Manage your battery energy storage system configurations
           </p>
         </div>
-        <Link href="/dashboard/assets/new">
+        <Link href={`/dashboard/assets/new${isDevMode ? '?dev=true' : ''}`}>
           <Button>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -133,7 +133,7 @@ export default function AssetsPage() {
             <p className="text-muted-foreground text-center mb-4">
               Create your first battery asset configuration to start running simulations
             </p>
-            <Link href="/dashboard/assets/new">
+            <Link href={`/dashboard/assets/new${isDevMode ? '?dev=true' : ''}`}>
               <Button>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

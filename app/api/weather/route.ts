@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { weather } from '@/lib/db/schema';
-import { gte, lte, and } from 'drizzle-orm';
+import { gte, lte, and, desc } from 'drizzle-orm';
 
 export async function GET(request: NextRequest) {
   try {
@@ -10,10 +10,7 @@ export async function GET(request: NextRequest) {
     const endDate = searchParams.get('endDate');
     const cities = searchParams.get('cities'); // comma-separated city names
 
-    // Build the base query
-    let query = db.select().from(weather);
-
-    // Apply date filters if provided
+    // Build conditions for date filtering
     const conditions = [];
     if (startDate) {
       conditions.push(gte(weather.date, startDate));
@@ -22,13 +19,18 @@ export async function GET(request: NextRequest) {
       conditions.push(lte(weather.date, endDate));
     }
 
+    // Execute query
+    let weatherData;
     if (conditions.length > 0) {
-      query = query.select().from(weather).where(and(...conditions));
+      weatherData = await db
+        .select()
+        .from(weather)
+        .where(and(...conditions))
+        .orderBy(weather.date);
+    } else {
+      weatherData = await db.select().from(weather).orderBy(weather.date);
     }
 
-    const weatherData = await query.orderBy(weather.date);
-
-    // If no cities specified, return all data
     // If cities specified, filter to only those cities
     let filteredData = weatherData;
     if (cities) {

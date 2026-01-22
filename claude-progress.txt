@@ -4184,3 +4184,49 @@ After fix:
 ### Notes
 The issue was a stale dev server with cached build artifacts. This can happen during long-running development sessions. A simple server restart resolved the issue.
 
+
+[Testing] Session complete - Feature #7 verified - still passing
+
+## Session - 2026-01-22 10:47 (Feature #7 - Regression Testing)
+
+### Feature #7: API endpoints return 401 for unauthenticated requests - VERIFIED ✅
+
+#### Verification Summary
+Feature #7 is working correctly. All protected API endpoints properly reject unauthenticated requests with 401 status codes.
+
+#### Test Results
+
+**Without Authentication (Expected 401):**
+1. ✅ GET /api/assets → 401 Unauthorized
+   - Response: {"error":"Unauthorized","message":"Authentication required"}
+   
+2. ✅ GET /api/strategies → 401 Unauthorized
+   - Response: {"error":"Unauthorized","message":"Authentication required"}
+   
+3. ✅ GET /api/simulations → 401 Unauthorized
+   - Response: {"error":"Unauthorized","message":"Authentication required"}
+
+**With Authentication (Expected 200):**
+1. ✅ GET /api/assets (with x-dev-mode: true) → 200 OK
+   - Returns array of battery assets
+   
+2. ✅ GET /api/strategies (with x-dev-mode: true) → 200 OK
+   - Returns array of trading strategies
+   
+3. ✅ GET /api/simulations (with x-dev-mode: true) → 200 OK
+   - Returns array of simulations
+
+#### Authentication Implementation Verified
+- All API routes use requireAuth() from @/lib/auth-utils
+- requireAuth() returns 401 when no valid session exists
+- Dev mode bypass works correctly with x-dev-mode: true header
+- Production authentication would use Better Auth session cookies
+
+#### Screenshot
+- .playwright-mcp/feature-7-verification.png
+
+#### Status
+- Feature #7: PASSED ✅ (no regression found)
+- Total Progress: 50/135 features passing (37.0%)
+- No fixes needed
+

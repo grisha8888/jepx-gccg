@@ -63,6 +63,31 @@ interface SortState {
   direction: SortDirection;
 }
 
+// Format date to user's local timezone
+function formatLocalDateTime(dateStr: string | null | undefined, includeTime: boolean = false): string {
+  if (!dateStr) return '--';
+  try {
+    const date = new Date(dateStr);
+    if (includeTime) {
+      return date.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      });
+    }
+    return date.toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  } catch {
+    return dateStr;
+  }
+}
+
 export default function PricesPage() {
   const [selectedRegion, setSelectedRegion] = React.useState('kyushu');
   const [resolution, setResolution] = React.useState<'daily' | '30min'>('daily');
@@ -732,7 +757,7 @@ export default function PricesPage() {
                 ) : resolution === 'daily' ? (
                   (sortedData as DailyPriceData[]).slice(0, 50).map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/50">
-                      <td className="py-3 px-4">{row.date}</td>
+                      <td className="py-3 px-4">{formatLocalDateTime(row.date)}</td>
                       <td className="text-right py-3 px-4 font-mono">{formatPrice(row.avgPrice)}</td>
                       <td className="text-right py-3 px-4 font-mono text-green-600">{formatPrice(row.minPrice)}</td>
                       <td className="text-right py-3 px-4 font-mono text-red-600">{formatPrice(row.maxPrice)}</td>
@@ -744,7 +769,7 @@ export default function PricesPage() {
                 ) : (
                   (sortedData as PeriodPriceData[]).slice(0, 100).map((row, idx) => (
                     <tr key={idx} className="border-b hover:bg-muted/50">
-                      <td className="py-3 px-4">{row.date}</td>
+                      <td className="py-3 px-4">{formatLocalDateTime(row.datetime, true)}</td>
                       <td className="text-right py-3 px-4">{row.periodId}</td>
                       <td className="text-right py-3 px-4 font-mono">{formatPrice(row.price)}</td>
                       <td className="text-right py-3 px-4 font-mono">

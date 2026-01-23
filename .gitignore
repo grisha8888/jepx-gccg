@@ -79,6 +79,8 @@ data/
 
 # Large files
 *.pdf
+# Exception for help documentation PDF
+!public/JEPX_Battery_Arbitrage_Simulation.pdf
 
 # Dev scripts
 scripts/fast-import.mjs

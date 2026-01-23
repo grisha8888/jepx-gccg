@@ -29,7 +29,7 @@ export async function POST() {
 
     return NextResponse.json({
       message: 'Test user created successfully',
-      user: signUpResult.data?.user,
+      user: signUpResult.user,
       password: '123123123'
     });
 
@@ -48,10 +48,9 @@ export async function POST() {
           }
         });
 
-        if (signInResult.error) {
+        if (!signInResult.user) {
           return NextResponse.json({
             error: 'User exists but password verification failed',
-            details: signInResult.error,
             hint: 'The user may have been created with a different password. Delete the user from the database and try again.',
             debug: {
               email: TEST_USER.email,
@@ -62,7 +61,7 @@ export async function POST() {
 
         return NextResponse.json({
           message: 'Test user already exists with correct password',
-          user: signInResult.data?.user,
+          user: signInResult.user,
           password: '123123123'
         });
 

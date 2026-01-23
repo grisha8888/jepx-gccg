@@ -23,42 +23,10 @@ export async function middleware(request: NextRequest) {
   const sessionToken = request.cookies.get('better-auth.session_token')?.value ||
                       request.cookies.get('session_token')?.value;
 
-  // For protected routes, check authentication
+  // For protected routes, check authentication via cookie presence
+  // (Full session validation happens on page load via useSession hook)
   if (isProtectedRoute) {
-    // If no session token, redirect to login
     if (!sessionToken) {
-      const url = request.nextUrl.clone();
-      url.pathname = '/';
-      return NextResponse.redirect(url);
-    }
-
-    // Optionally verify session with API (for additional security)
-    // This adds a bit of latency but ensures session is valid
-    try {
-      const sessionUrl = new URL('/api/auth/get-session', request.url);
-      const sessionResponse = await fetch(sessionUrl.toString(), {
-        headers: {
-          cookie: request.headers.get('cookie') || '',
-        },
-      });
-
-      if (!sessionResponse.ok) {
-        const url = request.nextUrl.clone();
-        url.pathname = '/';
-        return NextResponse.redirect(url);
-      }
-
-      const sessionData = await sessionResponse.json();
-
-      // If no valid session, redirect to login
-      if (!sessionData?.user) {
-        const url = request.nextUrl.clone();
-        url.pathname = '/';
-        return NextResponse.redirect(url);
-      }
-    } catch (error) {
-      // If session check fails, redirect to login for safety
-      console.error('Session verification failed:', error);
       const url = request.nextUrl.clone();
       url.pathname = '/';
       return NextResponse.redirect(url);
@@ -67,25 +35,9 @@ export async function middleware(request: NextRequest) {
 
   // If already authenticated and trying to access login page, redirect to dashboard
   if (isAuthRoute && sessionToken) {
-    try {
-      const sessionUrl = new URL('/api/auth/get-session', request.url);
-      const sessionResponse = await fetch(sessionUrl.toString(), {
-        headers: {
-          cookie: request.headers.get('cookie') || '',
-        },
-      });
-
-      if (sessionResponse.ok) {
-        const sessionData = await sessionResponse.json();
-        if (sessionData?.user) {
-          const url = request.nextUrl.clone();
-          url.pathname = '/dashboard';
-          return NextResponse.redirect(url);
-        }
-      }
-    } catch (error) {
-      // On error, continue to login page
-    }
+    const url = request.nextUrl.clone();
+    url.pathname = '/dashboard';
+    return NextResponse.redirect(url);
   }
 
   // Continue to the requested route

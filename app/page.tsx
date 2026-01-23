@@ -119,7 +119,10 @@ export default function Home() {
       return;
     }
 
-    // Success - user will be redirected by useEffect
+    // Success - explicitly redirect to dashboard
+    // Don't rely on useSession hook as it may not update immediately
+    router.push('/dashboard');
+    router.refresh();
   };
 
   // Show loading state only after mount to avoid hydration mismatch

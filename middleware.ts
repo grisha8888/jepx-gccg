@@ -20,8 +20,11 @@ export async function middleware(request: NextRequest) {
   const isAuthRoute = pathname === '/';
 
   // Get session token from cookies
+  // Better Auth may use different cookie names depending on environment
   const sessionToken = request.cookies.get('better-auth.session_token')?.value ||
-                      request.cookies.get('session_token')?.value;
+                      request.cookies.get('__Secure-better-auth.session_token')?.value ||
+                      request.cookies.get('session_token')?.value ||
+                      request.cookies.get('__Secure-session_token')?.value;
 
   // For protected routes, check authentication via cookie presence
   // (Full session validation happens on page load via useSession hook)

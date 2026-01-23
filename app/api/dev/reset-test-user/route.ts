@@ -44,39 +44,40 @@ export async function POST() {
     }
 
     // Now create fresh user
-    const signUpResult = await auth.api.signUpEmail({
-      body: {
-        email: TEST_USER.email,
-        password: TEST_USER.password,
-        name: TEST_USER.name
-      }
-    });
-
-    if (signUpResult.error) {
+    let signUpResult;
+    try {
+      signUpResult = await auth.api.signUpEmail({
+        body: {
+          email: TEST_USER.email,
+          password: TEST_USER.password,
+          name: TEST_USER.name
+        }
+      });
+    } catch (signUpError: any) {
       return NextResponse.json({
         error: 'Failed to create user after deletion',
-        details: signUpResult.error
+        details: signUpError.message || String(signUpError)
       }, { status: 500 });
     }
 
     // Verify the password works
-    const signInResult = await auth.api.signInEmail({
-      body: {
-        email: TEST_USER.email,
-        password: TEST_USER.password
-      }
-    });
-
-    if (signInResult.error) {
+    try {
+      await auth.api.signInEmail({
+        body: {
+          email: TEST_USER.email,
+          password: TEST_USER.password
+        }
+      });
+    } catch (signInError: any) {
       return NextResponse.json({
         error: 'User created but password verification failed',
-        details: signInResult.error
+        details: signInError.message || String(signInError)
       }, { status: 500 });
     }
 
     return NextResponse.json({
       message: 'Test user reset successfully',
-      user: signUpResult.data?.user,
+      user: signUpResult.user,
       password: '123123123',
       loginTest: 'PASSED'
     });

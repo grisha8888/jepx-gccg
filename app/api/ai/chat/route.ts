@@ -36,7 +36,7 @@ async function getOrCreateChat(userId: string, context: ChatContext, contextId?:
         userId,
         title: `${context.charAt(0).toUpperCase() + context.slice(1)} Chat`,
         context,
-        contextId: contextId?.toString() || null,
+        contextId: contextId ?? null,
       })
       .returning();
 

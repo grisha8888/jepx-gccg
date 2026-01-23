@@ -47,7 +47,7 @@ This application provides tools for evaluating battery storage arbitrage opportu
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/nocodegdn/jepx-gccg.git
+   git clone https://github.com/exbald/jepx-gccg.git
    cd jepx-gccg
    ```
 
@@ -230,4 +230,4 @@ MIT License - See [LICENSE](LICENSE) for details.
 
 ## Support
 
-For questions or issues, please [open an issue](https://github.com/nocodegdn/jepx-gccg/issues) on GitHub.
+For questions or issues, please [open an issue](https://github.com/exbald/jepx-gccg/issues) on GitHub.

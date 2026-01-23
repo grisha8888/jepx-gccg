@@ -157,7 +157,7 @@ export default function Home() {
               <Input
                 id="email"
                 type="email"
-                placeholder="test@nocodegdn.com"
+                placeholder="Enter your email"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
@@ -248,7 +248,7 @@ export default function Home() {
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
             </svg>
             <span className="text-sm text-slate-700 dark:text-slate-300">
-              Test account: <span className="font-mono font-medium">test@nocodegdn.com</span> / <span className="font-mono font-medium">123123123</span>
+              Test account: <span className="font-mono font-medium">gssg@nocodegdn.com</span> / <span className="font-mono font-medium">123123123</span>
             </span>
           </div>
         </div>

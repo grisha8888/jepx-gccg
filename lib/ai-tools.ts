@@ -1,6 +1,6 @@
 import { db } from '@/lib/db';
 import { spotPrices, simulations, simulationDailyResults, batteryAssets, strategies } from '@/lib/db/schema';
-import { desc, asc, sql, and, gte, lte, eq } from 'drizzle-orm';
+import { desc, asc, sql, and, gte, lte, eq, inArray } from 'drizzle-orm';
 
 /**
  * Helper function to get the price column for a given region
@@ -750,13 +750,17 @@ export async function getSimulationResults(params: GetSimulationResultsParams = 
       limit = 5,
     } = params;
 
-    console.log('getSimulationResults called with:', { simulationId, userId, limit });
+    // Ensure limit is a valid integer
+    const queryLimit = Math.min(Math.max(1, Math.floor(Number(limit) || 5)), 100);
 
-    // Build query conditions
-    const conditions = [eq(simulations.userId, userId)];
+    console.log('getSimulationResults called with:', { simulationId, userId, limit: queryLimit });
+
+    // Build query conditions - ensure userId is a string
+    const userIdStr = String(userId);
+    const conditions = [eq(simulations.userId, userIdStr)];
 
     if (simulationId) {
-      conditions.push(eq(simulations.id, simulationId));
+      conditions.push(eq(simulations.id, Number(simulationId)));
     }
 
     const whereClause = and(...conditions);
@@ -783,7 +787,7 @@ export async function getSimulationResults(params: GetSimulationResultsParams = 
       .leftJoin(strategies, eq(simulations.strategyId, strategies.id))
       .where(whereClause)
       .orderBy(desc(simulations.createdAt))
-      .limit(simulationId ? 1 : limit);
+      .limit(simulationId ? 1 : queryLimit);
 
     if (results.length === 0) {
       return {
@@ -815,11 +819,13 @@ export async function getSimulationResults(params: GetSimulationResultsParams = 
 
     // Get daily results for all simulations
     const simIds = formattedSims.map((s) => s.id);
-    const dailyData = await db
-      .select()
-      .from(simulationDailyResults)
-      .where(sql`simulation_id = ANY(${simIds})`)
-      .orderBy(desc(simulationDailyResults.date));
+    const dailyData = simIds.length > 0
+      ? await db
+          .select()
+          .from(simulationDailyResults)
+          .where(inArray(simulationDailyResults.simulationId, simIds))
+          .orderBy(desc(simulationDailyResults.date))
+      : [];
 
     // Format daily results - convert decimal strings to numbers
     const dailyResultsMap: Record<number, SimulationDailyData[]> = {};

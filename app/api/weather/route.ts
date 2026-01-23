@@ -54,8 +54,11 @@ export async function GET(request: NextRequest) {
         cityList.forEach((city) => {
           const cityKey = cityFieldMap[city.toLowerCase()];
           if (cityKey) {
-            filteredRow[`${cityKey}Tmax`] = row[`${cityKey}Tmax` as keyof typeof row];
-            filteredRow[`${cityKey}Tmin`] = row[`${cityKey}Tmin` as keyof typeof row];
+            // Parse decimal strings to floats for Recharts compatibility
+            const tmax = row[`${cityKey}Tmax` as keyof typeof row];
+            const tmin = row[`${cityKey}Tmin` as keyof typeof row];
+            filteredRow[`${cityKey}Tmax`] = tmax ? parseFloat(String(tmax)) : null;
+            filteredRow[`${cityKey}Tmin`] = tmin ? parseFloat(String(tmin)) : null;
           }
         });
         return filteredRow;

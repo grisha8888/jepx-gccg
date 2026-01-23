@@ -2,7 +2,7 @@
  * Seed script to create a test user with properly hashed password
  *
  * This script creates a test user with:
- * - Email: test@nocodegdn.com
+ * - Email: gssg@nocodegdn.com
  * - Password: 123123123 (hashed via Better Auth's internal hashing)
  *
  * Usage:
@@ -44,7 +44,7 @@ async function seedTestUser() {
     const existingUsers = await db
       .select()
       .from(user)
-      .where(eq(user.email, 'test@nocodegdn.com'))
+      .where(eq(user.email, 'gssg@nocodegdn.com'))
       .limit(1);
 
     if (existingUsers.length > 0) {
@@ -56,13 +56,13 @@ async function seedTestUser() {
       console.log('\n⚠️  Deleting and recreating to ensure password works...');
 
       // Delete the existing user (will cascade to accounts)
-      await db.delete(user).where(eq(user.email, 'test@nocodegdn.com'));
+      await db.delete(user).where(eq(user.email, 'gssg@nocodegdn.com'));
       console.log('   ✅ Old user deleted');
     }
 
     // Create new user
     console.log('\n📧 Creating new test user...');
-    console.log('   Email: test@nocodegdn.com');
+    console.log('   Email: gssg@nocodegdn.com');
     console.log('   Password: 123123123');
 
     // Use our hashPassword function (compatible with Better Auth)
@@ -79,7 +79,7 @@ async function seedTestUser() {
     // Insert user
     await db.insert(user).values({
       id: userId,
-      email: 'test@nocodegdn.com',
+      email: 'gssg@nocodegdn.com',
       name: 'Test User',
       emailVerified: true,
       createdAt: new Date(),
@@ -101,7 +101,7 @@ async function seedTestUser() {
     console.log('✅ Email verified for testing');
 
     console.log('\n✨ Test user ready!');
-    console.log('   Email: test@nocodegdn.com');
+    console.log('   Email: gssg@nocodegdn.com');
     console.log('   Password: 123123123');
     console.log('   User ID:', userId);
     console.log('\n📝 Password hashed with scrypt - compatible with Better Auth sign-in');

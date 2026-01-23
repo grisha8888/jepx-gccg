@@ -28,10 +28,10 @@ interface AiChatProps {
 // Suggested prompts vary by context
 const SUGGESTED_PROMPTS: Record<ChatContext, string[]> = {
   general: [
+    "Tell me about my simulations",
+    "Tell me about this platform",
     "What was yesterday's price spread in Kyushu?",
     "Which hours are typically best for charging?",
-    "Explain JEPX trading basics",
-    "What's the average daily profit potential?",
   ],
   simulation: [
     "Explain why this simulation performed this way",
@@ -209,7 +209,7 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
   };
 
   return (
-    <Card className="flex flex-col h-[500px]">
+    <Card className="flex flex-col h-[520px]">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -307,7 +307,15 @@ export function AiChat({ context = 'general', contextId, contextData }: AiChatPr
           </div>
         ) : (
           <div className="space-y-4">
-            {messages.map((message) => (
+            {messages
+              .filter((message) => {
+                // Skip assistant messages with no content (tool-only intermediate messages)
+                if (message.role === 'assistant' && (!message.content || !message.content.trim())) {
+                  return false;
+                }
+                return true;
+              })
+              .map((message) => (
               <div
                 key={message.id}
                 className={`flex gap-3 group ${

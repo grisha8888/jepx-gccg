@@ -5,8 +5,7 @@ import { parse } from 'csv-parse/sync';
 import { eq } from 'drizzle-orm';
 
 // Expected CSV columns for JEPX spot prices
-// datetime, date, period_id, system_price, hokkaido_price, tohoku_price, tokyo_price,
-// chuubu_price, hokuriku_price, kansai_price, chuugoku_price, shikoku_price, kyushu_price, contracted_volume
+// Supports flexible header formats (case-insensitive, various naming conventions)
 
 interface CsvRow {
   datetime: string;
@@ -23,6 +22,81 @@ interface CsvRow {
   shikoku_price?: string;
   kyushu_price?: string;
   contracted_volume?: string;
+}
+
+// Header mapping for flexible CSV import
+const HEADER_MAPPINGS: Record<string, string> = {
+  // datetime variations
+  'datetime': 'datetime',
+  'date_time': 'datetime',
+  // date variations
+  'date': 'date',
+  // period_id variations
+  'period_id': 'period_id',
+  'periodid': 'period_id',
+  'period': 'period_id',
+  // system price variations
+  'system_price': 'system_price',
+  'systemprice': 'system_price',
+  'system price': 'system_price',
+  'system price yen/kwh': 'system_price',
+  // regional price variations (hokkaido)
+  'hokkaido_price': 'hokkaido_price',
+  'hokkaido': 'hokkaido_price',
+  'hokkaido yen/kwh': 'hokkaido_price',
+  // tohoku
+  'tohoku_price': 'tohoku_price',
+  'tohoku': 'tohoku_price',
+  'tohoku yen/kwh': 'tohoku_price',
+  // tokyo
+  'tokyo_price': 'tokyo_price',
+  'tokyo': 'tokyo_price',
+  'tokyo yen/kwh': 'tokyo_price',
+  // chuubu
+  'chuubu_price': 'chuubu_price',
+  'chuubu': 'chuubu_price',
+  'chuubu yen/kwh': 'chuubu_price',
+  // hokuriku
+  'hokuriku_price': 'hokuriku_price',
+  'hokuriku': 'hokuriku_price',
+  'hokuriku yen/kwh': 'hokuriku_price',
+  // kansai
+  'kansai_price': 'kansai_price',
+  'kansai': 'kansai_price',
+  'kansai yen/kwh': 'kansai_price',
+  // chuugoku
+  'chuugoku_price': 'chuugoku_price',
+  'chuugoku': 'chuugoku_price',
+  'chuugoku yen/kwh': 'chuugoku_price',
+  // shikoku
+  'shikoku_price': 'shikoku_price',
+  'shikoku': 'shikoku_price',
+  'shikoku yen/kwh': 'shikoku_price',
+  // kyushu
+  'kyushu_price': 'kyushu_price',
+  'kyushu': 'kyushu_price',
+  'kyushu yen/kwh': 'kyushu_price',
+  // contracted volume
+  'contracted_volume': 'contracted_volume',
+  'contractedvolume': 'contracted_volume',
+  'contracted volume': 'contracted_volume',
+  'contracted volume kwh': 'contracted_volume',
+};
+
+// Normalize a single header to standard format
+function normalizeHeader(header: string): string {
+  const normalized = header.toLowerCase().trim();
+  return HEADER_MAPPINGS[normalized] || normalized;
+}
+
+// Normalize all headers in a record
+function normalizeRecord(record: Record<string, string>): CsvRow {
+  const normalized: Record<string, string> = {};
+  for (const [key, value] of Object.entries(record)) {
+    const normalizedKey = normalizeHeader(key);
+    normalized[normalizedKey] = value;
+  }
+  return normalized as unknown as CsvRow;
 }
 
 function parsePrice(value: string | undefined): string | null {
@@ -63,9 +137,9 @@ export async function POST(request: NextRequest) {
 
     const csvContent = await file.text();
 
-    let records: CsvRow[];
+    let rawRecords: Record<string, string>[];
     try {
-      records = parse(csvContent, {
+      rawRecords = parse(csvContent, {
         columns: true,
         skip_empty_lines: true,
         trim: true,
@@ -78,23 +152,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (records.length === 0) {
+    if (rawRecords.length === 0) {
       return NextResponse.json(
         { error: 'Empty file', message: 'The CSV file contains no data rows' },
         { status: 400 }
       );
     }
 
-    // Validate required columns exist
+    // Normalize headers to standard format (handles case variations and different naming)
+    const records: CsvRow[] = rawRecords.map(normalizeRecord);
+
+    // Validate required columns exist (check normalized headers)
     const requiredColumns = ['datetime', 'date', 'period_id'];
     const firstRecord = records[0];
-    const missingColumns = requiredColumns.filter(col => !(col in firstRecord));
+    const missingColumns = requiredColumns.filter(col => !(col in firstRecord) || !firstRecord[col as keyof CsvRow]);
 
     if (missingColumns.length > 0) {
+      // Show what headers were found for debugging
+      const foundHeaders = Object.keys(rawRecords[0]).join(', ');
       return NextResponse.json(
         {
           error: 'Missing columns',
-          message: `CSV is missing required columns: ${missingColumns.join(', ')}`
+          message: `CSV is missing required columns: ${missingColumns.join(', ')}. Found headers: ${foundHeaders}`
         },
         { status: 400 }
       );

@@ -32,6 +32,24 @@ interface WeatherData {
   [key: string]: string | number | null | undefined;
 }
 
+// Map cities to their EPCO regions for price data
+const CITY_TO_REGION: Record<string, string> = {
+  sapporo: 'hokkaido',
+  sendai: 'tohoku',
+  tokyo: 'tokyo',
+  nagoya: 'chuubu',
+  kanazawa: 'hokuriku',
+  osaka: 'kansai',
+  hiroshima: 'chuugoku',
+  matsuyama: 'shikoku',
+  fukuoka: 'kyushu',
+};
+
+interface PriceData {
+  date: string;
+  avgPrice: number | null;
+}
+
 export default function WeatherPage() {
   const [selectedCities, setSelectedCities] = React.useState<string[]>(['fukuoka']);
   const [showPriceCorrelation, setShowPriceCorrelation] = React.useState(false);
@@ -39,14 +57,12 @@ export default function WeatherPage() {
   const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [weatherData, setWeatherData] = React.useState<WeatherData[]>([]);
+  const [priceData, setPriceData] = React.useState<PriceData[]>([]);
 
-  // Default date range: last 30 days
-  const today = new Date();
-  const thirtyDaysAgo = new Date(today);
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-  const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
-  const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
+  // Default date range: last 30 days of available data (ending Jan 22, 2026)
+  // Weather data covers 1995-01-01 to 2026-01-22
+  const [startDate, setStartDate] = React.useState('2025-12-23');
+  const [endDate, setEndDate] = React.useState('2026-01-22');
 
   const toggleCity = (city: string) => {
     setSelectedCities((prev) =>
@@ -93,22 +109,58 @@ export default function WeatherPage() {
     fetchWeatherData();
   }, [startDate, endDate, selectedCities]);
 
-  // Transform data for chart
+  // Fetch price data when correlation is enabled
+  React.useEffect(() => {
+    const fetchPriceData = async () => {
+      if (!showPriceCorrelation || selectedCities.length === 0) {
+        setPriceData([]);
+        return;
+      }
+
+      try {
+        // Use the first selected city's region for price data
+        const region = CITY_TO_REGION[selectedCities[0]] || 'tokyo';
+        const params = new URLSearchParams({
+          startDate,
+          endDate,
+          region,
+          resolution: 'daily',
+        });
+
+        const response = await fetch(`/api/prices/spot?${params}`);
+        if (response.ok) {
+          const result = await response.json();
+          setPriceData(result.data || []);
+        }
+      } catch (err) {
+        console.error('Error fetching price data:', err);
+        setPriceData([]);
+      }
+    };
+
+    fetchPriceData();
+  }, [showPriceCorrelation, startDate, endDate, selectedCities]);
+
+  // Transform data for chart - merge weather and price data
   const chartData = React.useMemo(() => {
-    return weatherData.map((row) => {
-      const dataPoint: any = {
-        date: new Date(row.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-      };
-
-      selectedCities.forEach((city) => {
-        const cityKey = city.toLowerCase();
-        dataPoint[`${cityKey}Max`] = row[`${cityKey}Tmax`];
-        dataPoint[`${cityKey}Min`] = row[`${cityKey}Tmin`];
-      });
-
-      return dataPoint;
+    // Create a map of price data by date for easy lookup
+    const priceMap = new Map<string, number>();
+    priceData.forEach((p) => {
+      const dateStr = new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      if (p.avgPrice != null) {
+        priceMap.set(dateStr, p.avgPrice);
+      }
     });
-  }, [weatherData, selectedCities]);
+
+    return weatherData.map((row) => {
+      const dateStr = new Date(row.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      return {
+        ...row,
+        date: dateStr,
+        avgPrice: priceMap.get(dateStr) ?? null,
+      };
+    });
+  }, [weatherData, priceData]);
 
   // Calculate stats
   const stats = React.useMemo(() => {
@@ -377,58 +429,93 @@ export default function WeatherPage() {
               </div>
             </div>
           ) : (
-            <ResponsiveContainer width="100%" height={320}>
-              <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
-                <XAxis
-                  dataKey="date"
-                  className="text-xs"
-                  stroke="hsl(var(--muted-foreground))"
-                />
-                <YAxis
-                  className="text-xs"
-                  stroke="hsl(var(--muted-foreground))"
-                  label={{ value: 'Temperature (°C)', angle: -90, position: 'insideLeft' }}
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: 'hsl(var(--background))',
-                    border: '1px solid hsl(var(--border))',
-                    borderRadius: '6px',
-                  }}
-                  labelStyle={{ color: 'hsl(var(--foreground))' }}
-                />
-                <Legend />
-                {selectedCities.map((city) => {
-                  const cityKey = city.toLowerCase();
-                  const cityLabel = WEATHER_CITIES.find(c => c.value === city)?.label || city;
-                  const colors = cityColors[cityKey] || { max: '#ef4444', min: '#3b82f6' };
-                  return (
-                    <React.Fragment key={`${city}-lines`}>
+            <div className="h-80">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartData} margin={{ top: 5, right: showPriceCorrelation ? 60 : 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                  <XAxis
+                    dataKey="date"
+                    tick={{ fontSize: 10 }}
+                    interval="preserveStartEnd"
+                  />
+                  <YAxis
+                    yAxisId="temp"
+                    tick={{ fontSize: 12 }}
+                    label={{
+                      value: 'Temperature (°C)',
+                      angle: -90,
+                      position: 'insideLeft',
+                      style: { textAnchor: 'middle' }
+                    }}
+                  />
+                  {showPriceCorrelation && (
+                    <YAxis
+                      yAxisId="price"
+                      orientation="right"
+                      tick={{ fontSize: 12 }}
+                      label={{
+                        value: 'Price (¥/kWh)',
+                        angle: 90,
+                        position: 'insideRight',
+                        style: { textAnchor: 'middle' }
+                      }}
+                    />
+                  )}
+                  <Tooltip />
+                  <Legend />
+                  {/* Render max temperature lines */}
+                  {selectedCities.map((city) => {
+                    const cityKey = city.toLowerCase();
+                    const cityLabel = WEATHER_CITIES.find(c => c.value === city)?.label || city;
+                    const colors = cityColors[cityKey] || { max: '#ef4444', min: '#3b82f6' };
+                    return (
                       <Line
+                        key={`${cityKey}-tmax`}
                         type="monotone"
-                        dataKey={`${cityKey}Max`}
-                        name={`${cityLabel} Max`}
+                        dataKey={`${cityKey}Tmax`}
                         stroke={colors.max}
                         strokeWidth={2}
                         dot={false}
-                        connectNulls={false}
+                        name={`${cityLabel} Max`}
+                        yAxisId="temp"
                       />
+                    );
+                  })}
+                  {/* Render min temperature lines */}
+                  {selectedCities.map((city) => {
+                    const cityKey = city.toLowerCase();
+                    const cityLabel = WEATHER_CITIES.find(c => c.value === city)?.label || city;
+                    const colors = cityColors[cityKey] || { max: '#ef4444', min: '#3b82f6' };
+                    return (
                       <Line
+                        key={`${cityKey}-tmin`}
                         type="monotone"
-                        dataKey={`${cityKey}Min`}
-                        name={`${cityLabel} Min`}
+                        dataKey={`${cityKey}Tmin`}
                         stroke={colors.min}
                         strokeWidth={2}
                         strokeDasharray="5 5"
                         dot={false}
-                        connectNulls={false}
+                        name={`${cityLabel} Min`}
+                        yAxisId="temp"
                       />
-                    </React.Fragment>
-                  );
-                })}
-              </LineChart>
-            </ResponsiveContainer>
+                    );
+                  })}
+                  {/* Render price line when correlation is enabled */}
+                  {showPriceCorrelation && (
+                    <Line
+                      key="avg-price"
+                      type="monotone"
+                      dataKey="avgPrice"
+                      stroke="#22c55e"
+                      strokeWidth={2}
+                      dot={false}
+                      name={`${WEATHER_CITIES.find(c => c.value === selectedCities[0])?.region || 'Region'} Avg Price`}
+                      yAxisId="price"
+                    />
+                  )}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
           )}
         </CardContent>
       </Card>

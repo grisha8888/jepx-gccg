@@ -70,3 +70,19 @@ temp/
 
 # Cache
 .cache/
+
+# Data files
+data/
+
+# Claude Code settings
+.claude/
+
+# Large files
+*.pdf
+
+# Dev scripts
+scripts/fast-import.mjs
+scripts/import-data.mjs
+
+# Internal docs
+docs/

@@ -393,6 +393,7 @@ export async function POST(req: Request) {
       system: fullSystemPrompt,
       messages,
       maxTokens: 1024,
+      maxSteps: 3, // Allow AI to continue after tool use
       tools: {
         get_spot_prices: {
           description: 'Get historical JEPX spot prices for analysis. Use this when users ask about prices, price trends, or specific date ranges.',
@@ -454,16 +455,35 @@ export async function POST(req: Request) {
           description: 'Get simulation results and backtest performance data. Use this when users ask about their simulations, backtest results, P&L performance, or want to analyze specific simulation outcomes.',
           parameters: z.object({
             simulationId: z.number().optional().describe('Specific simulation ID to retrieve. If not provided, returns recent simulations.'),
-            userId: z.string().optional().describe('User ID to filter simulations. Defaults to current user.'),
             limit: z.number().optional().default(5).describe('Maximum number of simulations to return (default: 5).'),
           }),
           execute: async (params: any) => {
-            console.log('Executing get_simulation_results with params:', params);
-            const result = await getSimulationResults(params);
-            if (result.success && result.simulations && result.summary) {
-              return formatSimulationResultsForAI(result.simulations, result.dailyResults || {}, result.summary);
+            try {
+              console.log('Executing get_simulation_results with params:', params);
+              console.log('User ID for simulation query:', user?.id);
+              // Always use the authenticated user's ID
+              const result = await getSimulationResults({ ...params, userId: user!.id });
+              console.log('Simulation results:', JSON.stringify(result, null, 2));
+              if (result.success && result.simulations) {
+                // Handle empty results
+                if (result.simulations.length === 0) {
+                  return 'No simulations found. You can create a new simulation from the Simulations page.';
+                }
+                // Format results with summary (generate one if missing)
+                const summary = result.summary || {
+                  count: result.simulations.length,
+                  totalNetPnl: result.simulations.reduce((sum, s) => sum + (s.netPnl || 0), 0),
+                  avgNetPnl: result.simulations.length > 0
+                    ? result.simulations.reduce((sum, s) => sum + (s.netPnl || 0), 0) / result.simulations.length
+                    : 0,
+                };
+                return formatSimulationResultsForAI(result.simulations, result.dailyResults || {}, summary);
+              }
+              return result.error || 'Failed to retrieve simulation results';
+            } catch (toolError) {
+              console.error('Error in get_simulation_results tool:', toolError);
+              return `Error: ${toolError instanceof Error ? toolError.message : 'Unknown error'}`;
             }
-            return result.error || 'Failed to retrieve simulation results';
           },
         },
       },

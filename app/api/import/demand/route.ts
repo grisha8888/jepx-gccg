@@ -4,7 +4,7 @@ import { db, demand, NewDemand } from '@/lib/db';
 import { parse } from 'csv-parse/sync';
 
 // Expected CSV columns for JEPX demand data
-// datetime, date, hour, hokkaido, tohoku, tokyo, chuubu, hokuriku, kansai, chuugoku, shikoku, kyushu
+// Supports flexible header formats (case-insensitive, various naming conventions)
 
 interface CsvRow {
   datetime: string;
@@ -21,10 +21,76 @@ interface CsvRow {
   kyushu?: string;
 }
 
+// Header mapping for flexible CSV import
+const HEADER_MAPPINGS: Record<string, string> = {
+  // datetime variations (can also construct from date + time)
+  'datetime': 'datetime',
+  'date_time': 'datetime',
+  // date variations
+  'date': 'date',
+  // hour/time variations
+  'hour': 'hour',
+  'time': 'time', // Will be converted to hour
+  // region variations (case-insensitive handled by toLowerCase)
+  'hokkaido': 'hokkaido',
+  'tohoku': 'tohoku',
+  'tokyo': 'tokyo',
+  'chuubu': 'chuubu',
+  'chubu': 'chuubu',
+  'hokuriku': 'hokuriku',
+  'kansai': 'kansai',
+  'chuugoku': 'chuugoku',
+  'chugoku': 'chuugoku',
+  'shikoku': 'shikoku',
+  'kyushu': 'kyushu',
+};
+
+// Normalize a single header to standard format
+function normalizeHeader(header: string): string {
+  const normalized = header.toLowerCase().trim();
+  return HEADER_MAPPINGS[normalized] || normalized;
+}
+
+// Parse time string like "0:00" or "13:00" to hour number
+function parseTimeToHour(timeStr: string): number {
+  const parts = timeStr.split(':');
+  return parseInt(parts[0], 10);
+}
+
+// Normalize all headers in a record and handle time -> hour conversion
+function normalizeRecord(record: Record<string, string>): CsvRow {
+  const normalized: Record<string, string> = {};
+  let hasTime = false;
+  let timeValue = '';
+
+  for (const [key, value] of Object.entries(record)) {
+    const normalizedKey = normalizeHeader(key);
+    if (normalizedKey === 'time') {
+      hasTime = true;
+      timeValue = value;
+    } else {
+      normalized[normalizedKey] = value;
+    }
+  }
+
+  // If we have 'time' but not 'hour', convert time to hour
+  if (hasTime && !normalized['hour']) {
+    normalized['hour'] = parseTimeToHour(timeValue).toString();
+  }
+
+  // If we have 'date' and 'time' but not 'datetime', construct datetime
+  if (normalized['date'] && hasTime && !normalized['datetime']) {
+    normalized['datetime'] = `${normalized['date']}T${timeValue.padStart(5, '0')}:00`;
+  }
+
+  return normalized as unknown as CsvRow;
+}
+
 function parseDemandValue(value: string | undefined): number | null {
   if (!value || value.trim() === '') return null;
-  const parsed = parseInt(value, 10);
-  return isNaN(parsed) ? null : parsed;
+  // Handle values with decimals like "12370.0"
+  const parsed = parseFloat(value);
+  return isNaN(parsed) ? null : Math.round(parsed);
 }
 
 export async function POST(request: NextRequest) {
@@ -51,9 +117,9 @@ export async function POST(request: NextRequest) {
 
     const csvContent = await file.text();
 
-    let records: CsvRow[];
+    let rawRecords: Record<string, string>[];
     try {
-      records = parse(csvContent, {
+      rawRecords = parse(csvContent, {
         columns: true,
         skip_empty_lines: true,
         trim: true,
@@ -66,23 +132,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    if (records.length === 0) {
+    if (rawRecords.length === 0) {
       return NextResponse.json(
         { error: 'Empty file', message: 'The CSV file contains no data rows' },
         { status: 400 }
       );
     }
 
-    // Validate required columns exist
+    // Normalize headers to standard format (handles case variations, time->hour conversion)
+    const records: CsvRow[] = rawRecords.map(normalizeRecord);
+
+    // Validate required columns exist (check normalized headers)
     const requiredColumns = ['datetime', 'date', 'hour'];
     const firstRecord = records[0];
-    const missingColumns = requiredColumns.filter(col => !(col in firstRecord));
+    const missingColumns = requiredColumns.filter(col => !(col in firstRecord) || !firstRecord[col as keyof CsvRow]);
 
     if (missingColumns.length > 0) {
+      // Show what headers were found for debugging
+      const foundHeaders = Object.keys(rawRecords[0]).join(', ');
       return NextResponse.json(
         {
           error: 'Missing columns',
-          message: `CSV is missing required columns: ${missingColumns.join(', ')}`
+          message: `CSV is missing required columns: ${missingColumns.join(', ')}. Found headers: ${foundHeaders}`
         },
         { status: 400 }
       );

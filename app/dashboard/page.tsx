@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { RecentSimulations } from '@/components/dashboard/recent-simulations';
 import { KpiStats } from '@/components/dashboard/kpi-stats';
-import { AiChat } from '@/components/dashboard/ai-chat';
+import { FloatingAiChat } from '@/components/dashboard/floating-ai-chat';
 import { getDefaultRegion } from '@/lib/user-settings';
 
 interface Simulation {
@@ -35,12 +35,7 @@ export default function DashboardPage() {
     async function fetchSimulations() {
       try {
         setIsLoading(true);
-        // Add dev mode header for development
-        const headers: Record<string, string> = {};
-        if (process.env.NODE_ENV === 'development') {
-          headers['x-dev-mode'] = 'true';
-        }
-        const response = await fetch('/api/simulations?limit=5', { headers });
+        const response = await fetch('/api/simulations?limit=5');
 
         if (!response.ok) {
           throw new Error('Failed to fetch simulations');
@@ -70,25 +65,21 @@ export default function DashboardPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Left Column - KPI Stats and Recent Simulations */}
-        <div className="space-y-6">
-          {/* KPI Stats Section */}
-          {isMounted && <KpiStats initialRegion={defaultRegion} />}
+      {/* Full width layout */}
+      <div className="space-y-6">
+        {/* KPI Stats Section */}
+        {isMounted && <KpiStats initialRegion={defaultRegion} />}
 
-          {/* Recent Simulations Section */}
-          <RecentSimulations
-            simulations={simulations}
-            isLoading={isLoading}
-            error={error || undefined}
-          />
-        </div>
-
-        {/* Right Column - AI Chat */}
-        <div className="lg:sticky lg:top-4">
-          <AiChat />
-        </div>
+        {/* Recent Simulations Section */}
+        <RecentSimulations
+          simulations={simulations}
+          isLoading={isLoading}
+          error={error || undefined}
+        />
       </div>
+
+      {/* Floating AI Chat */}
+      <FloatingAiChat defaultOpen={true} />
     </div>
   );
 }

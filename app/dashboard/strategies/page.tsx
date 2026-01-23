@@ -27,9 +27,9 @@ function filterStrategies(strategies: any[], searchQuery: string): any[] {
   return strategies.filter((strategy) => {
     const name = (strategy.name || '').toLowerCase();
     const description = (strategy.description || '').toLowerCase();
-    const type = (strategy.strategy_type || '').toLowerCase();
-    const minSpread = String(strategy.min_spread_threshold || '');
-    const maxCycles = String(strategy.max_cycles_per_day || '');
+    const type = (strategy.strategyType || '').toLowerCase();
+    const minSpread = String(strategy.minSpreadThreshold || '');
+    const maxCycles = String(strategy.maxCyclesPerDay || '');
 
     return (
       name.includes(sanitizedQuery) ||
@@ -216,11 +216,11 @@ export default function StrategiesPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                      strategy.is_active
+                      strategy.isActive
                         ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200'
                         : 'bg-gray-100 text-gray-800 dark:bg-gray-900 dark:text-gray-200'
                     }`}>
-                      {strategy.is_active ? 'Active' : 'Inactive'}
+                      {strategy.isActive ? 'Active' : 'Inactive'}
                     </span>
                   </div>
                 </div>
@@ -229,15 +229,15 @@ export default function StrategiesPage() {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground">Type:</span>
-                    <span className="ml-2 font-medium">{strategy.strategy_type}</span>
+                    <span className="ml-2 font-medium">{strategy.strategyType}</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Min Spread:</span>
-                    <span className="ml-2 font-medium">{strategy.min_spread_threshold} JPY/MWh</span>
+                    <span className="ml-2 font-medium">{strategy.minSpreadThreshold} JPY/MWh</span>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Max Cycles/Day:</span>
-                    <span className="ml-2 font-medium">{strategy.max_cycles_per_day}</span>
+                    <span className="ml-2 font-medium">{strategy.maxCyclesPerDay}</span>
                   </div>
                   <div className="flex justify-end">
                     <Link href={`/dashboard/strategies/${strategy.id}${isDevMode ? '?dev=true' : ''}`}>

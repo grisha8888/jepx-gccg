@@ -10,8 +10,8 @@ export const openrouter = createOpenAI({
   },
 });
 
-// Default model for chat
-export const DEFAULT_MODEL = 'anthropic/claude-3.5-sonnet';
+// Default model for chat (can be overridden via OPENROUTER_MODEL env var)
+export const DEFAULT_MODEL = process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet';
 
 // System prompt for the AI assistant
 export const SYSTEM_PROMPT = `You are an AI assistant for a JEPX (Japan Electric Power Exchange) shadow trading dashboard. Your role is to help users understand:

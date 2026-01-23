@@ -127,7 +127,7 @@ export function Sidebar({ collapsed = false, mobileOpen = false, onMobileClose, 
   return (
     <aside
       className={cn(
-        'h-screen bg-card border-r border-border flex flex-col transition-all duration-300 fixed lg:relative z-50',
+        'h-screen bg-card border-r border-border flex flex-col transition-all duration-300 fixed lg:sticky lg:top-0 z-50',
         // Desktop: collapsed vs expanded
         collapsed ? 'lg:w-16' : 'lg:w-64',
         // Mobile: hidden by default, shown when open with full width
@@ -256,6 +256,30 @@ export function Sidebar({ collapsed = false, mobileOpen = false, onMobileClose, 
           ))}
         </ul>
       </nav>
+
+      {/* Help Link */}
+      <div className="border-t border-border px-2 py-2 shrink-0">
+        <Link
+          href={getHref('/dashboard/help')}
+          className={cn(
+            'flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+            isActive('/dashboard/help')
+              ? 'bg-primary text-primary-foreground'
+              : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground',
+            collapsed && 'justify-center'
+          )}
+          title={collapsed ? 'Help' : undefined}
+        >
+          <span className="shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <path d="M12 17h.01" />
+            </svg>
+          </span>
+          {!collapsed && <span>Help</span>}
+        </Link>
+      </div>
 
       {/* Collapse Toggle Button */}
       <div className="border-t border-border p-2 shrink-0">

@@ -48,6 +48,11 @@ interface HourlyProfile {
   avgDemand: number;
 }
 
+interface PriceData {
+  date: string;
+  avgPrice: number | null;
+}
+
 export default function DemandPage() {
   const [selectedRegions, setSelectedRegions] = React.useState<string[]>(['kyushu']);
   const [showCorrelation, setShowCorrelation] = React.useState(false);
@@ -55,6 +60,7 @@ export default function DemandPage() {
   const [isExporting, setIsExporting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [demandData, setDemandData] = React.useState<DemandData[]>([]);
+  const [priceData, setPriceData] = React.useState<PriceData[]>([]);
   const [stats, setStats] = React.useState<DemandStats>({
     peakDemand: null,
     minDemand: null,
@@ -63,13 +69,10 @@ export default function DemandPage() {
   });
   const [hourlyProfile, setHourlyProfile] = React.useState<HourlyProfile[]>([]);
 
-  // Default date range: last 30 days
-  const today = new Date();
-  const thirtyDaysAgo = new Date(today);
-  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-
-  const [startDate, setStartDate] = React.useState(thirtyDaysAgo.toISOString().split('T')[0]);
-  const [endDate, setEndDate] = React.useState(today.toISOString().split('T')[0]);
+  // Default date range: use last month of available data (March-April 2023)
+  // Data covers 2016-04-01 to 2023-04-02
+  const [startDate, setStartDate] = React.useState('2023-03-01');
+  const [endDate, setEndDate] = React.useState('2023-04-02');
 
   const toggleRegion = (region: string) => {
     setSelectedRegions((prev) =>
@@ -124,21 +127,66 @@ export default function DemandPage() {
     fetchDemandData();
   }, [selectedRegions, startDate, endDate]);
 
-  // Format the data for the chart
+  // Fetch price data when correlation is enabled
+  React.useEffect(() => {
+    const fetchPriceData = async () => {
+      if (!showCorrelation || selectedRegions.length === 0) {
+        setPriceData([]);
+        return;
+      }
+
+      try {
+        // Use the first selected region for price data
+        const region = selectedRegions[0];
+        const params = new URLSearchParams({
+          startDate,
+          endDate,
+          region,
+          resolution: 'daily',
+        });
+
+        const response = await fetch(`/api/prices/spot?${params}`);
+        if (response.ok) {
+          const result = await response.json();
+          setPriceData(result.data || []);
+        }
+      } catch (err) {
+        console.error('Error fetching price data:', err);
+        setPriceData([]);
+      }
+    };
+
+    fetchPriceData();
+  }, [showCorrelation, startDate, endDate, selectedRegions]);
+
+  // Format the data for the chart - merge demand and price data
   const chartData = React.useMemo(() => {
-    return demandData.map(d => ({
-      ...d,
-      displayDate: new Date(d.datetime).toLocaleString('en-US', {
-        month: 'short',
-        day: 'numeric',
-        hour: '2-digit',
-      }),
-    }));
-  }, [demandData]);
+    // Create a map of price data by date for easy lookup
+    const priceMap = new Map<string, number>();
+    priceData.forEach((p) => {
+      const dateKey = new Date(p.date).toISOString().split('T')[0];
+      if (p.avgPrice != null) {
+        priceMap.set(dateKey, p.avgPrice);
+      }
+    });
+
+    return demandData.map(d => {
+      const dateKey = new Date(d.datetime).toISOString().split('T')[0];
+      return {
+        ...d,
+        displayDate: new Date(d.datetime).toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+        }),
+        avgPrice: priceMap.get(dateKey) ?? null,
+      };
+    });
+  }, [demandData, priceData]);
 
   // Format demand value
-  const formatDemand = (value: number | null) => {
-    if (value === null) return '--';
+  const formatDemand = (value: number | null | undefined) => {
+    if (value === null || value === undefined) return '--';
     return value.toLocaleString();
   };
 
@@ -372,7 +420,7 @@ export default function DemandPage() {
           ) : (
             <div className="h-80" data-testid="demand-chart">
               <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={chartData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
+                <LineChart data={chartData} margin={{ top: 5, right: showCorrelation ? 60 : 30, left: 20, bottom: 5 }}>
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis
                     dataKey="displayDate"
@@ -381,6 +429,7 @@ export default function DemandPage() {
                     className="text-muted-foreground"
                   />
                   <YAxis
+                    yAxisId="demand"
                     tick={{ fontSize: 12 }}
                     className="text-muted-foreground"
                     label={{
@@ -390,11 +439,30 @@ export default function DemandPage() {
                       style: { textAnchor: 'middle' }
                     }}
                   />
+                  {showCorrelation && (
+                    <YAxis
+                      yAxisId="price"
+                      orientation="right"
+                      tick={{ fontSize: 12 }}
+                      className="text-muted-foreground"
+                      label={{
+                        value: 'Price (¥/kWh)',
+                        angle: 90,
+                        position: 'insideRight',
+                        style: { textAnchor: 'middle' }
+                      }}
+                    />
+                  )}
                   <Tooltip
-                    formatter={(value: number, name: string) => [
-                      `${value?.toLocaleString()} MW`,
-                      EPCO_REGIONS.find(r => r.value === name)?.label || name
-                    ]}
+                    formatter={(value: number, name: string) => {
+                      if (name === 'avgPrice') {
+                        return [`¥${value?.toFixed(2)}/kWh`, 'Avg Price'];
+                      }
+                      return [
+                        `${value?.toLocaleString()} MW`,
+                        EPCO_REGIONS.find(r => r.value === name)?.label || name
+                      ];
+                    }}
                     labelFormatter={(label) => label}
                     contentStyle={{
                       backgroundColor: 'hsl(var(--background))',
@@ -403,7 +471,10 @@ export default function DemandPage() {
                     }}
                   />
                   <Legend
-                    formatter={(value) => EPCO_REGIONS.find(r => r.value === value)?.label || value}
+                    formatter={(value) => {
+                      if (value === 'avgPrice') return 'Avg Price';
+                      return EPCO_REGIONS.find(r => r.value === value)?.label || value;
+                    }}
                   />
                   {selectedRegions.map((region) => {
                     const regionConfig = EPCO_REGIONS.find(r => r.value === region);
@@ -416,9 +487,22 @@ export default function DemandPage() {
                         strokeWidth={2}
                         dot={false}
                         name={region}
+                        yAxisId="demand"
                       />
                     );
                   })}
+                  {showCorrelation && (
+                    <Line
+                      key="avg-price"
+                      type="monotone"
+                      dataKey="avgPrice"
+                      stroke="#22c55e"
+                      strokeWidth={2}
+                      dot={false}
+                      name="avgPrice"
+                      yAxisId="price"
+                    />
+                  )}
                 </LineChart>
               </ResponsiveContainer>
             </div>

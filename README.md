@@ -1,10 +1,14 @@
-# JEPX Shadow Trading POC
+# JEPX Shadow Trading
 
-A proof-of-concept shadow trading dashboard for battery energy storage system (BESS) arbitrage simulation in the Japan Electric Power Exchange (JEPX) wholesale electricity market.
+[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8)](https://tailwindcss.com/)
+
+A shadow trading dashboard for battery energy storage system (BESS) arbitrage simulation in the Japan Electric Power Exchange (JEPX) wholesale electricity market.
 
 ## Overview
 
-This application helps GSSG Solar evaluate whether to bring electricity trading operations in-house vs. using third-party aggregators by providing:
+This application provides tools for evaluating battery storage arbitrage opportunities in Japan's wholesale electricity market:
 
 - **Market Data Visualization**: View historical JEPX spot prices, regional demand, and weather data
 - **Battery Asset Management**: Configure virtual battery storage assets with custom specifications
@@ -43,8 +47,8 @@ This application helps GSSG Solar evaluate whether to bring electricity trading 
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd shadow-trading-poc
+   git clone https://github.com/nocodegdn/jepx-gccg.git
+   cd jepx-gccg
    ```
 
 2. **Run the setup script**
@@ -68,10 +72,17 @@ This application helps GSSG Solar evaluate whether to bring electricity trading 
 
    # OpenRouter AI
    OPENROUTER_API_KEY="your-api-key"
+   OPENROUTER_MODEL="openai/gpt-4o-mini"  # Optional: defaults to anthropic/claude-3.5-sonnet
 
    # Auth Secret (generate a secure random string)
    BETTER_AUTH_SECRET="your-secure-secret"
    ```
+
+   **Available AI Models** (via OpenRouter):
+   - `anthropic/claude-3.5-sonnet` (default)
+   - `openai/gpt-4o-mini`
+   - `deepseek/deepseek-r1-0528-qwen3-8b:free` (free tier)
+   - See [OpenRouter Models](https://openrouter.ai/models) for full list
 
 4. **Start the development server**
    ```bash
@@ -199,10 +210,24 @@ docker stop jepx-postgres
 docker logs jepx-postgres
 ```
 
+## Changelog
+
+### 2026-01-23 (Latest)
+- **Fix**: Dashboard now correctly displays user's simulations (removed dev-mode bypass)
+- **Fix**: AI Assistant can now retrieve and discuss user's simulation results
+- **Fix**: Strategy list page now correctly shows Active/Inactive status
+- **Fix**: Fixed postgres array query error in AI tools (use `inArray` instead of raw SQL)
+- **Enhancement**: Added pre-defined AI chat prompts: "Tell me about my simulations", "Tell me about this platform"
+
+### 2026-01-23
+- **Fix**: AI model now reads from `OPENROUTER_MODEL` environment variable instead of being hardcoded
+- **Enhancement**: Import APIs now support flexible CSV headers (case-insensitive, various naming conventions)
+- **Feature**: Weather data import is now enabled
+
 ## License
 
-Proprietary - GSSG Solar
+MIT License - See [LICENSE](LICENSE) for details.
 
 ## Support
 
-For questions or issues, please contact the development team.
+For questions or issues, please [open an issue](https://github.com/nocodegdn/jepx-gccg/issues) on GitHub.

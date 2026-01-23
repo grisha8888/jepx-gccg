@@ -20,7 +20,8 @@
     </backend>
     <ai>
       <provider>OpenRouter via Vercel AI SDK</provider>
-      <model>anthropic/claude-3.5-sonnet (configurable)</model>
+      <model>anthropic/claude-3.5-sonnet (default, configurable via OPENROUTER_MODEL env var)</model>
+      <model_config>Set OPENROUTER_MODEL in .env to use a different model (e.g., openai/gpt-4o-mini)</model_config>
       <features>Function calling / tool use for database queries</features>
     </ai>
     <communication>
@@ -40,7 +41,8 @@
       <requirement>Node.js 20+ with pnpm package manager</requirement>
       <requirement>Docker for PostgreSQL database</requirement>
       <requirement>Google OAuth credentials for authentication</requirement>
-      <requirement>OpenRouter API key for AI features</requirement>
+      <requirement>OpenRouter API key for AI features (OPENROUTER_API_KEY)</requirement>
+      <requirement optional="true">OPENROUTER_MODEL env var to configure AI model (defaults to anthropic/claude-3.5-sonnet)</requirement>
     </environment_setup>
     <starter_kit>
       <base>leonvanzyl/agentic-coding-starter-kit</base>
@@ -189,12 +191,13 @@
     </ai_analysis>
 
     <data_import>
-      - CSV import for spot prices
-      - CSV import for demand data
-      - CSV import for weather data
+      - CSV import for spot prices (flexible headers: case-insensitive, accepts "PeriodID", "System Price Yen/kWh", etc.)
+      - CSV import for demand data (flexible headers: auto-converts Time to hour, auto-generates datetime)
+      - CSV import for weather data (flexible headers: accepts "Sapporo_47412_TMax" with station IDs)
       - Import validation and error reporting
       - Duplicate detection on import
       - Import progress indicator
+      - Header normalization for common CSV format variations
     </data_import>
 
     <charts_and_visualization>

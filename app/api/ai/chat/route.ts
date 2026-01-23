@@ -65,7 +65,7 @@ async function saveMessagesToDatabase(
         chatId,
         role: message.role,
         content: message.content,
-        toolCalls: message.toolCalls ? JSON.stringify(message.toolCalls) : null,
+        toolCalls: (message as any).tool_calls ? JSON.stringify((message as any).tool_calls) : null,
       });
     }
 

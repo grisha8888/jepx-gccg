@@ -1230,8 +1230,9 @@ export async function generateSimulationExplanation(
       return { success: true, explanation };
     }
 
-    // Import OpenAI for generating explanation
-    const { openrouter } = await import('@/lib/ai');
+    // Import AI SDK for generating explanation
+    const { generateText } = await import('ai');
+    const { openrouter, DEFAULT_MODEL } = await import('@/lib/ai');
 
     // Create prompt for AI
     const prompt = `Analyze this JEPX BESS arbitrage simulation and provide a comprehensive explanation:
@@ -1253,24 +1254,14 @@ Be specific with numbers and provide actionable insights.
 Keep the analysis concise but comprehensive (aim for 300-500 words).`;
 
     // Generate explanation using AI
-    const response = await openrouter.chat.completions.create({
-      model: process.env.OPENROUTER_MODEL || 'anthropic/claude-3.5-sonnet',
-      messages: [
-        {
-          role: 'system',
-          content:
-            'You are an expert energy trading analyst specializing in JEPX (Japan Electric Power Exchange) battery arbitrage. Provide clear, data-driven insights with specific numbers and actionable recommendations.',
-        },
-        {
-          role: 'user',
-          content: prompt,
-        },
-      ],
-      temperature: 0.7,
-      max_tokens: 1500,
+    const response = await generateText({
+      model: openrouter(DEFAULT_MODEL),
+      system: 'You are an expert energy trading analyst specializing in JEPX (Japan Electric Power Exchange) battery arbitrage. Provide clear, data-driven insights with specific numbers and actionable recommendations.',
+      prompt: prompt,
+      maxTokens: 1500,
     });
 
-    const explanation = response.choices[0]?.message?.content || 'Unable to generate explanation';
+    const explanation = response.text || 'Unable to generate explanation';
 
     return { success: true, explanation };
   } catch (error) {
